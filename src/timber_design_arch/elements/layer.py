@@ -13,10 +13,8 @@ from compas.geometry import Polyline
 from compas.geometry import Transformation
 from compas.geometry import Vector
 from compas_model.elements import Element
-
 from compas_timber.base import MODEL_CACHE
 from compas_timber.base import clear_element_cache
-
 from compas_timber.elements.plate_geometry import PlateGeometry
 from compas_timber.elements.plate_geometry import RigidPlacement
 from compas_timber.elements.plate_geometry import global_outlines_to_local

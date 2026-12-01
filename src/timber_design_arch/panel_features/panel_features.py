@@ -14,7 +14,6 @@ from compas.geometry import Frame
 from compas.geometry import Geometry
 from compas.geometry import Transformation
 from compas_model.elements import Element
-
 from compas_timber.utils import StrEnum
 
 

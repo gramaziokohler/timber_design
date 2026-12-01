@@ -4,7 +4,6 @@ from compas.geometry import Frame
 from compas.geometry import Plane
 from compas.geometry import Polyline
 from compas.geometry import distance_line_line
-
 from compas_timber.utils import StrEnum
 
 from .panel_features import PanelFeature

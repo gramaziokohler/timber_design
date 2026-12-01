@@ -11,7 +11,6 @@ from compas.geometry import Vector
 from compas.geometry import intersection_line_plane
 from compas_brep import Brep
 from compas_brep import NurbsCurve
-
 from compas_timber.errors import FeatureApplicationError
 from compas_timber.geometry import brep_difference_first
 from compas_timber.utils import StrEnum

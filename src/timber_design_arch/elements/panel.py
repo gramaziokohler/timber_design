@@ -22,13 +22,12 @@ from compas.geometry import angle_vectors
 from compas.geometry import is_colinear_line_line
 from compas.tolerance import TOL
 from compas_model.elements import Element
-
 from compas_timber.base import MODEL_CACHE
 from compas_timber.base import clear_element_cache
+from compas_timber.elements.plate_geometry import PlateGeometry
+from compas_timber.elements.plate_geometry import RigidPlacement
+from compas_timber.elements.plate_geometry import global_outlines_to_local
 from compas_timber.errors import FeatureApplicationError
-from timber_design_arch.panel_features import Opening
-from timber_design_arch.panel_features import OpeningType
-from timber_design_arch.panel_features import PanelFeatureType
 from compas_timber.utils import combine_parallel_segments
 from compas_timber.utils import get_interior_segment_indices
 from compas_timber.utils import get_plate_geometry_outlines_from_brep
@@ -36,11 +35,12 @@ from compas_timber.utils import get_polyline_normal_vector
 from compas_timber.utils import join_polyline_segments
 from compas_timber.utils import polylines_from_brep_face
 
+from timber_design_arch.panel_features import Opening
+from timber_design_arch.panel_features import OpeningType
+from timber_design_arch.panel_features import PanelFeatureType
+
 from .layer import Layer
 from .layer import LayerStructure
-from compas_timber.elements.plate_geometry import PlateGeometry
-from compas_timber.elements.plate_geometry import RigidPlacement
-from compas_timber.elements.plate_geometry import global_outlines_to_local
 
 
 class PanelType(object):

@@ -1,6 +1,7 @@
 from compas_timber.connections import JointTopology
-from .panel_joint import PanelJoint
 from compas_timber.connections import PlateMiterJoint
+
+from .panel_joint import PanelJoint
 
 
 class PanelMiterJoint(PanelJoint, PlateMiterJoint):

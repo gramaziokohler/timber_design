@@ -5,12 +5,11 @@ from compas.geometry import Polyline
 from compas.geometry import Transformation
 from compas.geometry import Vector
 from compas.geometry import dot_vectors
+from compas_timber.connections import JointTopology
+from compas_timber.connections import PlateJoint
 
 from timber_design_arch.elements import Panel
 from timber_design_arch.panel_features import PanelConnectionInterface
-
-from compas_timber.connections import JointTopology
-from compas_timber.connections import PlateJoint
 
 
 def _get_edge_face_outline(panel: Panel, edge_index: int) -> Polyline:

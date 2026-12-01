@@ -1,9 +1,10 @@
-from timber_design_arch.elements import Panel
-
 from compas_timber.connections import JointTopology
-from .panel_joint import PanelJoint
 from compas_timber.connections import PlateLButtJoint
 from compas_timber.connections import PlateTButtJoint
+
+from timber_design_arch.elements import Panel
+
+from .panel_joint import PanelJoint
 
 
 class PanelLButtJoint(PanelJoint, PlateLButtJoint):

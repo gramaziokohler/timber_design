@@ -86,6 +86,8 @@ def test_json_round_trip_keeps_arch_types():
 def test_protobuf_refuses_arch_types_instead_of_losing_them(model_cls):
     # compas_timber's protobuf wrappers have no slot for timber_design_arch types, so writing one
     # would silently fall back to a compas_timber base class. The guard must raise instead.
+    import timber_design_arch.proto.conversions  # noqa: F401  (registered by entry point when installed; load it for any env)
+
     model = model_cls()
     panel_a, _ = _corner_panels()
     model.add_element(panel_a)

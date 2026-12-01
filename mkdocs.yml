@@ -162,5 +162,11 @@ nav:
   - Guides:
       - 2D Connection Solving: connections_2d.md
   - API Reference:
-      - workflow: api/timber_design.workflow.md
+      - timber_design_arch:
+          - model: api/timber_design_arch.model.md
+          - elements: api/timber_design_arch.elements.md
+          - connections: api/timber_design_arch.connections.md
+          - panel_features: api/timber_design_arch.panel_features.md
+      - timber_design_rules: api/timber_design_rules.md
+      - timber_design_populator: api/timber_design_populator.md
   - License: license.md

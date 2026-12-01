@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Migrated the Grasshopper plugin documentation from `compas_timber` (per [compas_timber#825](https://github.com/gramaziokohler/compas_timber/issues/825)): tutorial pages, images, and a new "Grasshopper Plugin" section in the docs navigation. API cross-references now point to the compas_timber documentation site.
 * `create_instance()` method on `DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`.
 * `pairwise_fallback` parameter on `joints_from_rules_and_clusters`, so a caller driving its own pairwise pass can stop the solver recursing into pairwise sub-clusters. Defaults to `True`, preserving existing behaviour.
+* Added the `timber_design_arch` package: the panel code removed from compas_timber, moved here unchanged apart from import paths. `Panel`, `Layer`, `LayerDefinition` and `LayerStructure` (`timber_design_arch.elements`); `PanelFeature`, `Opening` and `PanelConnectionInterface` (`timber_design_arch.panel_features`); `PanelJoint`, `PanelLButtJoint`, `PanelTButtJoint`, `PanelMiterJoint` and `PanelLLayerButtJoint` (`timber_design_arch.connections`).
+* Added `ArchModel` (`timber_design_arch.model`), a `TimberModel` whose `panels` / `layers` return the `timber_design_arch` types and which has `connect_adjacent_panels()`. Importing `timber_design_arch.connections` registers the panel pair with compas_timber's candidate dispatch.
+* Added a `compas_pb` plugin that makes protobuf serialization of `timber_design_arch` types raise, instead of writing them as their compas_timber base classes. JSON serialization is unaffected.
+* Added `invoke install-gh-components`, which builds the components and installs each Yak package into its own folder, `UserObjects/compas_timber` and `UserObjects/timber_arch`.
+* Added `manage_cpython_dynamic_output_params`, `panel_joint_classes`, `panel_joint_flag_names` and `kwargs_by_input_name` GH helpers.
 
 ### Changed
 
@@ -25,10 +30,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * `_joints_from_rules_and_clusters` renamed to `joints_from_rules_and_clusters` (now public).
 * `CompositeRule.create_instance` returns a joint (or `None`) rather than a `(joint, error)` tuple, and lets `BeamJoiningError` propagate; `try_create_joint` wraps it and registers the joint in the model.
 * `CT: Model` no longer saves and re-appends `element._features` around `element.reset()`. `reset()` already drops joinery features and keeps user ones, so the save/restore duplicated every opening on each Grasshopper solve.
-* compas_timber dependency: requires a release providing `CompositeJoint`. **TODO:** set the exact version here and in `pyproject.toml` once that release lands — they currently disagree (`pyproject.toml` pins `>=2.1.1`).
+* Split the `timber_design` package into four top-level packages in `src/`, all shipped in the `timber_design` distribution: `timber_design_arch` (new), `timber_design_rules` (was `timber_design.workflow`), `timber_design_populator` (holds `connections_2d`, was `timber_design.connections_2d`) and `timber_design_gh` (was `timber_design.ghpython`). `timber_design_rules.__version__` is the distribution version.
+* Grasshopper components are split into two Yak packages: `compas_timber` (core components, `components/core`) and `timber_arch` (panel components, `components/timber_arch`, an add-on that requires `compas_timber`). The panel components are under the `Timber Arch` tab.
+* The panel GH components use `timber_design_arch`. The panel joint rule components list the joints of `timber_design_arch.connections` and offer a joint's extra constructor arguments as inputs, like the plate joint rule components.
+* `CT: Model` builds an `ArchModel`.
+* `CT: ShowJointTypes` places labels at `joint.location`.
+* Replaced `invoke build-cpython-ghuser-components` / `yakerize` with `invoke build-gh-components`, `update-gh-headers` and `yakerize-gh`, each taking `--target compas_timber|timber_arch`.
+* Bumped the `compas_timber` dependency to `>=3.0, <4.0` and pinned `compas >=2.15.1, <2.16`, `compas_model == 0.9.2`, `compas_brep >= 0.3.1` and `compas_pb >= 1.2.0, < 2.0`.
 
 ### Removed
 
+* Removed the old wall populator modules (`wall_details.py`, `wall_from_surface.py`, `wall_populator.py`).
 * `ContainerDefinition` class (dead code).
 * `max_cluster_size` parameter from `get_clusters_from_model`.
 

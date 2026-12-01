@@ -1,6 +1,15 @@
 # timber_design
 
-Automation toolkit for the design of timber structures based on COMPAS timber
+Automation toolkit for the design of timber structures based on COMPAS timber.
+
+The `timber_design` distribution contains four top-level packages:
+
+| Package | Contents |
+|---|---|
+| [`timber_design_arch`](src/timber_design_arch) | Architectural elements: `Panel`, `Layer`/`LayerStructure`, panel features (`Opening`) and panel joints, plus `ArchModel` |
+| [`timber_design_rules`](src/timber_design_rules) | Joint-rule workflow (`DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`, `JointRuleSolver`) |
+| [`timber_design_populator`](src/timber_design_populator) | 2D connection solver (`connections_2d`) |
+| [`timber_design_gh`](src/timber_design_gh) | Grasshopper helpers and the sources of the **compas_timber** and **timber_arch** Yak packages |
 
 ## Installation
 
@@ -10,12 +19,24 @@ Stable releases can be installed from PyPI.
 pip install timber_design
 ```
 
+In Rhino 8, install the `compas_timber` package (core components) from the Package Manager, and additionally
+`timber_arch` for the panel components (panels and panel joint rules). `timber_arch` requires `compas_timber`.
+
 To install the latest version for development, do:
 
 ```bash
 git clone https://github.com/gramaziokohler/timber_design.git
 cd timber_design
 pip install -e ".[dev]"
+```
+
+Grasshopper tasks:
+
+```bash
+invoke build-gh-components --target compas_timber|timber_arch  # build .ghuser files into src/timber_design_gh/ghuser/<package>
+invoke install-gh-components                                   # build, then install them into UserObjects/<package>
+invoke update-gh-headers --target compas_timber|timber_arch    # rewrite `# r:` headers (use --dev for the local src folder)
+invoke yakerize-gh --target compas_timber|timber_arch          # build a Yak package
 ```
 
 ## Documentation

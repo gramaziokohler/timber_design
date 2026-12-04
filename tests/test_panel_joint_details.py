@@ -18,6 +18,7 @@ from compas_timber.utils import get_polyline_segment_perpendicular_vector
 from timber_design_arch.connections import PanelJoint
 from timber_design_arch.connections import PanelLButtJoint
 from timber_design_arch.connections import PanelMiterJoint
+from timber_design_arch.elements import Layer
 from timber_design_arch.elements import LayerDefinition
 from timber_design_arch.elements import LayerStructure
 from timber_design_arch.elements import Panel
@@ -171,10 +172,39 @@ def test_the_model_needs_no_layers_or_panel_types():
     assert panel_a.layers == [] and len(panel_a.interfaces) == 1
 
 
+def test_the_panel_type_replaces_other_layers_in_the_model_with_a_warning():
+    """The model's panels carry a core-only structure; the panel type (three role layers) wins, and says so."""
+    model, panel_a, panel_b = _ct_model(structure=False)
+    wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
+    populators = [PanelPopulator(panel, wall) for panel in (panel_a, panel_b)]
+    copy = _ct_populate_model(model, populators)
+    for pop in populators:
+        messages = [error.message for error in pop.debug_info.feature_errors]
+        assert len(messages) == 1 and "were replaced by the type's layers" in messages[0]
+    assert len(copy.find_all_elements_of_type(Layer)) == 6  # the replaced layers are gone, sublayers included
+    old_main, old_cross = _old_layer_butt()
+    for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
+        for role in ROLES:
+            _assert_same_outlines(getattr(copy[str(panel.guid)], role), getattr(old, role))
+
+
+def test_layers_that_are_the_types_are_kept_without_a_warning():
+    panel, _ = _corner_panels(structure=False)
+    wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
+    wall.apply(panel)
+    model = _model([panel])
+    before = [str(layer.guid) for layer in panel.layers]
+    pop = wall.populator(panel)
+    pop.update_panel_from_model(model)
+    assert [str(layer.guid) for layer in model[str(panel.guid)].layers] == before
+    pop.populate_elements()
+    assert pop.debug_info.feature_errors == []
+
+
 def test_the_detail_gives_each_interface_its_half_as_a_detail_set():
     copy, _, panel_a, panel_b = _populate_both()
     for panel in (panel_a, panel_b):
-        (interface,) = copy.element_by_guid(str(panel.guid)).interfaces
+        (interface,) = copy[str(panel.guid)].interfaces
         assert isinstance(interface.detail_set, LGenericPanelJointDetailSet)
         assert len(interface.detail_set.extensions) == 3  # exterior, core, interior
         assert interface.detail_set.messages == []
@@ -186,7 +216,7 @@ def test_a_joint_without_a_detail_leaves_the_layers_in_the_joint_envelope():
     for pop in populators:
         assert _extension_agents(pop) == []
         assert pop.debug_info.feature_errors == []
-    populated = copy.element_by_guid(str(panel_a.guid))
+    populated = copy[str(panel_a.guid)]
     assert populated.interfaces[0].detail_set is None
     _assert_layers_in_envelope(populated)
 
@@ -204,7 +234,7 @@ def test_a_panel_without_a_panel_type_is_reported_and_the_detail_skipped():
     errors = []
     copy = _ct_populate_model(model, [_stud_panel(panel_a)], errors)  # no populator for panel_b
     assert len(errors) == 1 and "no panel type" in errors[0].message
-    assert copy.element_by_guid(str(panel_a.guid)).interfaces[0].detail_set is None
+    assert copy[str(panel_a.guid)].interfaces[0].detail_set is None
 
 
 def test_the_halves_are_in_each_panels_local_frame():
@@ -213,7 +243,7 @@ def test_the_halves_are_in_each_panels_local_frame():
     old_main, old_cross = _old_layer_butt()
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
-            _assert_same_outlines(getattr(copy.element_by_guid(str(panel.guid)), role), getattr(old, role))
+            _assert_same_outlines(getattr(copy[str(panel.guid)], role), getattr(old, role))
 
 
 def test_the_stagger_actually_moves_the_layers():
@@ -223,8 +253,8 @@ def test_the_stagger_actually_moves_the_layers():
     moved = 0
     for staggered_panel, plain_panel in zip(staggered_panels, plain_panels):
         for role in ROLES:
-            a = getattr(staggered.element_by_guid(str(staggered_panel.guid)), role).outline_a.points
-            b = getattr(plain.element_by_guid(str(plain_panel.guid)), role).outline_a.points
+            a = getattr(staggered[str(staggered_panel.guid)], role).outline_a.points
+            b = getattr(plain[str(plain_panel.guid)], role).outline_a.points
             moved += not all(TOL.is_allclose(p, q, atol=1e-3) for p, q in zip(a, b))
     assert moved >= 2
 
@@ -234,7 +264,7 @@ def test_without_stagger_the_layers_keep_the_joint_envelope():
     for pop in populators:
         assert _extension_agents(pop) == []
         assert pop.debug_info.feature_errors == []
-    _assert_layers_in_envelope(copy.element_by_guid(str(panel_a.guid)))
+    _assert_layers_in_envelope(copy[str(panel_a.guid)])
 
 
 def _assert_layers_in_envelope(populated):
@@ -263,7 +293,7 @@ def test_a_populator_built_from_explicit_agents_builds_the_detail_too():
         assert len(_extension_agents(pop)) == 1
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
-            _assert_same_outlines(getattr(copy.element_by_guid(str(panel.guid)), role), getattr(old, role))
+            _assert_same_outlines(getattr(copy[str(panel.guid)], role), getattr(old, role))
 
 
 def test_stagger_and_backing_studs_combine():
@@ -273,8 +303,8 @@ def test_stagger_and_backing_studs_combine():
         assert pop.debug_info.feature_errors == []
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
-            _assert_same_outlines(getattr(copy.element_by_guid(str(panel.guid)), role), getattr(old, role))
-    cross = copy.element_by_guid(str(panel_b.guid))
+            _assert_same_outlines(getattr(copy[str(panel.guid)], role), getattr(old, role))
+    cross = copy[str(panel_b.guid)]
     backing = [e for layer in cross.layers for e in layer.children if e.attributes.get("category") == "backing_stud"]
     assert len(backing) == 1
 
@@ -286,7 +316,7 @@ def test_repeated_solves_give_the_same_layers():
     second = _ct_populate_model(model, populators)
     for panel in (panel_a, panel_b):
         for role in ROLES:
-            _assert_same_outlines(getattr(second.element_by_guid(str(panel.guid)), role), getattr(first.element_by_guid(str(panel.guid)), role))
+            _assert_same_outlines(getattr(second[str(panel.guid)], role), getattr(first[str(panel.guid)], role))
 
 
 def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them():
@@ -305,8 +335,8 @@ def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them(
     old_main, old_cross = _old_layer_butt()
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
-            _assert_same_outlines(getattr(copy.element_by_guid(str(panel.guid)), role), getattr(old, role))
-    assert model.element_by_guid(str(panel_a.guid)).layers == []  # the input model is left alone
+            _assert_same_outlines(getattr(copy[str(panel.guid)], role), getattr(old, role))
+    assert model[str(panel_a.guid)].layers == []  # the input model is left alone
 
 
 def test_the_detail_serializes_with_its_joint():

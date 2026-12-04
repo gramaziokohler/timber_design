@@ -92,7 +92,7 @@ def _t_junction(detail=True, **kwargs):
 
 def _beams(model, panel, category):
     """Beams of *category* under *panel* in *model*."""
-    panel = model.element_by_guid(str(panel.guid))
+    panel = model[str(panel.guid)]
     result = []
 
     def walk(element):

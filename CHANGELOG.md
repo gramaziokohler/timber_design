@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* The panel type always decides a panel's layers: `PanelPopulator.apply_layer_structure()` (called by `update_panel_from_model()` and `populate_elements()`) replaces layers a panel already has in the model with its panel type's when they differ, and reports it in `debug_info`. Layers that are already the type's are kept, with their joint extensions.
 * `get_clusters_from_model` no longer calls `connect_adjacent_beams` / `connect_adjacent_plates` internally. Callers must connect the model before calling `apply_rules_to_model`.
 * `_joints_from_rules_and_clusters` renamed to `joints_from_rules_and_clusters` (now public).
 * `CompositeRule.create_instance` returns a joint (or `None`) rather than a `(joint, error)` tuple, and lets `BeamJoiningError` propagate; `try_create_joint` wraps it and registers the joint in the model.

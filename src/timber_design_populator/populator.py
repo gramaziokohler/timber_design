@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+
+from compas.data import json_dumps
 from timber_design_arch.elements import Layer
 from compas_timber.connections import Cluster
 from compas_timber.errors import BeamJoiningError
@@ -130,6 +133,7 @@ class PanelPopulator:
         self.model = None
         self.layer_structure = panel_type.layer_structure.copy()
         self.debug_info = DebugInfomation()
+        self._layer_warnings = []  # from apply_layer_structure, reported by the next populate_elements
         self.max_distance = panel_type.max_distance if panel_type.max_distance is not None else 0.1
         self.panel = panel
         self.panel_guid = panel.guid if is_panel else panel
@@ -178,25 +182,36 @@ class PanelPopulator:
         ----------
         model : :class:`compas_timber.model.TimberModel`
         """
-        self.panel = model.element_by_guid(str(self.panel_guid))
+        self.panel = model[str(self.panel_guid)]
         self.apply_layer_structure()
 
     def apply_layer_structure(self):
-        """Give :attr:`panel` :attr:`layer_structure`, and add its layers to the panel's model, if it has none there.
+        """Give :attr:`panel` the panel type's :attr:`layer_structure`, and add its layers to the panel's model.
 
-        A panel whose layers are already in its model (e.g. from
-        :meth:`~timber_design_populator.PanelType.apply` and
-        :meth:`~timber_design_arch.elements.Panel.merge_layer_structure`) keeps them.  Call it
-        before the panel joints re-run their extensions, so the layers follow the joint envelope.
+        The panel type always wins: layers the panel already has in its model are replaced
+        when they are not the type's (with a warning in :attr:`debug_info`, reported by the next
+        :meth:`populate_elements`), and kept when they are, e.g. after
+        :meth:`~timber_design_populator.PanelType.apply` or an earlier call.  Keeping them keeps
+        the joint extensions already applied to them.  Call it before the panel joints re-run
+        their extensions, so the layers follow the joint envelope.
 
         Returns
         -------
         bool
-            Whether the layers were applied.
+            Whether the layers were (re)built.
         """
         panel = self.panel
-        if panel is None or panel.model is None or panel.layers:
+        if panel is None or panel.model is None:
             return False
+        if panel.layers:
+            if _structure_key(panel.layer_structure) == _structure_key(self.layer_structure):
+                return False
+            message = "Panel {!r} had layers in the model that are not those of its panel type {!r}; they were replaced by the type's layers.".format(
+                panel.name, self.panel_type.name
+            )
+            self._layer_warnings.append(FeatureApplicationError(None, None, message))
+            for layer in list(panel.layers):
+                _remove_subtree(panel.model, layer)
         panel.layer_structure = self.layer_structure.copy()
         panel.merge_layer_structure(panel.model)
         return True
@@ -278,6 +293,8 @@ class PanelPopulator:
         # a fresh record for this run; the populator is reused across Grasshopper solves
         self.debug_info = DebugInfomation()
         self.apply_layer_structure()
+        self.debug_info.add_feature_error(self._layer_warnings)
+        self._layer_warnings = []
         # model extracted here to ensure the latest version of panel and layer geometry
         self.debug_info.add_feature_error(self._agent_errors)
         self.debug_info.add_feature_error(self._bind_feature_agents())
@@ -520,6 +537,26 @@ def _cannot_build(detail_set, feature):
         names = ", ".join(t.__name__ for t in detail_set.FEATURE_TYPES)
         return "{} builds {} features, not {}; skipped.".format(type(detail_set).__name__, names, type(feature).__name__)
     return None
+
+
+def _structure_key(layer_structure):
+    """*layer_structure*'s data without guids, to compare two structures by content."""
+
+    def strip(value):
+        if isinstance(value, dict):
+            return {key: strip(item) for key, item in value.items() if key != "guid"}
+        if isinstance(value, list):
+            return [strip(item) for item in value]
+        return value
+
+    return strip(json.loads(json_dumps(layer_structure.__data__)))
+
+
+def _remove_subtree(model, element):
+    """Remove *element* and everything below it from *model*, children first."""
+    for child in list(element.children):
+        _remove_subtree(model, child)
+    model.remove_element(element)
 
 
 def _extension_planes(layer_tree):

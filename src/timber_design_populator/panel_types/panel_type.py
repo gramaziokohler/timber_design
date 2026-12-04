@@ -196,8 +196,9 @@ class PanelType(Data):
         """A :class:`~timber_design_populator.PanelPopulator` that builds *panel* as this type: ``PanelPopulator(panel, self)``.
 
         The populator carries the type's layer structure and gives it to the panel when it
-        populates (or rebinds to a model), unless the panel's layers are already in its model,
-        e.g. after :meth:`apply`.  So the panel may enter the model without layers.
+        populates (or rebinds to a model).  The type always wins: layers the panel already has
+        in its model are kept only if they are the type's (e.g. after :meth:`apply`), and
+        otherwise replaced, with a warning.  So the panel may enter the model without layers.
 
         Raises
         ------

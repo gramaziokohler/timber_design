@@ -695,8 +695,8 @@ _PANEL_JOINT_STANDARD_ARGS = ("panel_a", "panel_b", "topology", "a_segment_index
 def panel_joint_classes(topology=None, max_element_count=None):
     """Concrete panel joints offered by the panel joint rule components, by class name.
 
-    Lists the joints of :mod:`timber_design_arch.connections` (envelope only) and of
-    :mod:`timber_design_populator.panel_joints` (which also build a connection detail).
+    Lists the joints of :mod:`timber_design_arch.connections`.  How a joint is built inside the
+    panels is its ``detail`` (see :func:`panel_joint_detail_classes`), not its class.
 
     Parameters
     ----------
@@ -710,26 +710,50 @@ def panel_joint_classes(topology=None, max_element_count=None):
     dict[str, type]
     """
     import timber_design_arch.connections as arch_connections
-    import timber_design_populator.panel_joints as detail_joints
     from timber_design_arch.connections import PanelJoint
 
     result = {}
-    for module in (arch_connections, detail_joints):
-        for name in dir(module):
-            cls = getattr(module, name)
-            if not (isinstance(cls, type) and issubclass(cls, PanelJoint) and cls is not PanelJoint):
-                continue
-            supported = getattr(cls, "SUPPORTED_TOPOLOGY", 0)
-            if not supported or (topology is not None and supported != topology):
-                continue
-            if max_element_count is not None and getattr(cls, "MAX_ELEMENT_COUNT", 0) != max_element_count:
-                continue
-            result[cls.__name__] = cls
+    for name in dir(arch_connections):
+        cls = getattr(arch_connections, name)
+        if not (isinstance(cls, type) and issubclass(cls, PanelJoint) and cls is not PanelJoint):
+            continue
+        supported = getattr(cls, "SUPPORTED_TOPOLOGY", 0)
+        if not supported or (topology is not None and supported != topology):
+            continue
+        if max_element_count is not None and getattr(cls, "MAX_ELEMENT_COUNT", 0) != max_element_count:
+            continue
+        result[cls.__name__] = cls
+    return result
+
+
+def panel_joint_detail_classes():
+    """Concrete panel joint details offered by ``CT: Panel Joint Detail``, by class name.
+
+    The subclasses of :class:`~timber_design_populator.PanelJointDetail` (recursively), so a
+    detail defined elsewhere appears once its module is imported.
+
+    Returns
+    -------
+    dict[str, type]
+    """
+    import inspect
+
+    from timber_design_populator.panel_joint_details import PanelJointDetail
+
+    result = {}
+
+    def walk(cls):
+        for subclass in cls.__subclasses__():
+            if not inspect.isabstract(subclass):
+                result[subclass.__name__] = subclass
+            walk(subclass)
+
+    walk(PanelJointDetail)
     return result
 
 
 def panel_joint_flag_names(joint_type):
-    """The constructor arguments of *joint_type* a rule passes on as joint flags (e.g. ``backing_studs``)."""
+    """The constructor arguments of *joint_type* a rule passes on to the joint (e.g. ``detail``)."""
     import inspect
 
     return [name for name in inspect.getfullargspec(joint_type.__init__).args[1:] if name not in _PANEL_JOINT_STANDARD_ARGS]

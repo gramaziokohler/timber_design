@@ -25,8 +25,10 @@ from .detail_sets import PanelJointDetailSet
 from .detail_sets import LGenericPanelJointDetailSet
 from .detail_sets import TGenericPanelJointDetailSet
 
-from .panel_joints import LGenericPanelJoint
-from .panel_joints import TGenericPanelJoint
+from .panel_joint_details import PanelJointDetail
+from .panel_joint_details import LGenericPanelJointDetail
+from .panel_joint_details import TGenericPanelJointDetail
+from .panel_joint_details import add_panel_joint_details
 
 from .panel_types import PanelType
 from .panel_types import framed_detail_sets
@@ -83,6 +85,8 @@ __all__ = [
     "PanelJointDetailSet",
     "LGenericPanelJointDetailSet",
     "TGenericPanelJointDetailSet",
-    "LGenericPanelJoint",
-    "TGenericPanelJoint",
+    "PanelJointDetail",
+    "LGenericPanelJointDetail",
+    "TGenericPanelJointDetail",
+    "add_panel_joint_details",
 ]

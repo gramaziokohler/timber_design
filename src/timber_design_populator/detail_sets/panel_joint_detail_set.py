@@ -14,18 +14,19 @@ from .detail_agent_set import DetailAgentSet
 
 
 class PanelJointDetailSet(DetailAgentSet):
-    """Base class of the detail sets panel joints create: one panel's half of a connection detail.
+    """Base class of the detail sets panel joint details create: one panel's half of a connection detail.
 
-    A panel joint that builds a connection detail does the cross-panel calculation once, with
-    both panels in view, and puts each panel's half on that panel's
-    :class:`~timber_design_arch.panel_features.PanelConnectionInterface` as one of these sets.  Its
-    inputs are already in that panel's local frame (populator space), so expanding it needs
-    nothing from the other panel.
+    A :class:`~timber_design_populator.panel_joint_details.PanelJointDetail` on a panel joint does
+    the cross-panel calculation once, with both panels and their panel types in view, and
+    :func:`~timber_design_populator.add_panel_joint_details` puts each panel's half on that
+    panel's :class:`~timber_design_arch.panel_features.PanelConnectionInterface` as one of these
+    sets.  Its inputs are already in that panel's local frame (populator space), so expanding it
+    needs nothing from the other panel.
 
     It expands into a :class:`~timber_design_populator.LayerExtensionDetailAgent` when there
     are layer extensions (or problems to report), and a
     :class:`~timber_design_populator.BackingStudDetailAgent` on the core when there are backing
-    stud positions.  Subclasses pair with a joint class and say which inputs it fills.
+    stud positions.  Subclasses pair with a panel joint detail and say which inputs it fills.
 
     Parameters
     ----------

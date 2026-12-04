@@ -1,4 +1,4 @@
-"""Tests for backing studs (``backing_studs=True`` on the generic panel joints), end to end through the Grasshopper sequence."""
+"""Tests for backing studs (``backing_studs=True`` on the generic panel joint details), end to end through the Grasshopper sequence."""
 
 import pytest
 
@@ -11,13 +11,15 @@ from compas_timber.connections import JointTopology
 from compas_timber.elements import Beam
 
 from timber_design_arch.connections import PanelJoint
+from timber_design_arch.connections import PanelLButtJoint
 from timber_design_arch.connections import PanelTButtJoint
 from timber_design_arch.elements import Panel
 from timber_design_arch.model import ArchModel
 
 from timber_design_populator import BackingStudDetailAgent
-from timber_design_populator import LGenericPanelJoint
-from timber_design_populator import TGenericPanelJoint
+from timber_design_populator import LGenericPanelJointDetail
+from timber_design_populator import TGenericPanelJointDetail
+from timber_design_populator import add_panel_joint_details
 from timber_design_populator import stud_panel
 
 WIDTH = 60.0  # standard_beam_width
@@ -51,17 +53,18 @@ def _corner_walls():
 # =============================================================================
 
 
-def _solve(main, cross, joint_type, **joint_kwargs):
+def _solve(main, cross, joint_type, detail=None, **joint_kwargs):
     """CT: Model then CT: Populate Model on *main* and *cross*; returns the populated copy and the populators."""
     model = ArchModel()
     for panel in (main, cross):
-        model.add_element(panel)
-        panel.merge_layer_structure(model)
-    joint_type.create(model, main, cross, **joint_kwargs)
+        model.add_element(panel)  # the model only joins panels: no layers
+    joint_type.create(model, main, cross, detail=detail, **joint_kwargs)
     model.process_joinery()
 
     populators = [stud_panel(panel, standard_beam_width=WIDTH, stud_spacing=600.0) for panel in (main, cross)]
     copy = json_loads(json_dumps(model))
+    for pop in populators:
+        pop.update_panel_from_model(copy)
     panel_joints = [joint for joint in copy.joints if isinstance(joint, PanelJoint)]
     for joint in panel_joints:
         joint.add_extensions()
@@ -69,8 +72,8 @@ def _solve(main, cross, joint_type, **joint_kwargs):
         panel.apply_edge_extensions()
     for joint in panel_joints:
         joint.add_features()
+    assert add_panel_joint_details(copy, {str(pop.panel.guid): pop.panel_type for pop in populators}) == []
     for pop in populators:
-        pop.update_panel_from_model(copy)
         pop.populate_elements()
         pop.join_elements()
         pop.process_joinery()
@@ -78,11 +81,12 @@ def _solve(main, cross, joint_type, **joint_kwargs):
     return copy, populators
 
 
-def _t_junction(joint_type=TGenericPanelJoint, **kwargs):
+def _t_junction(detail=True, **kwargs):
+    """A partition landing on a through-wall, with a TGenericPanelJointDetail (backing studs on by default) unless *detail* is False."""
     cross, main = _through_wall(), _partition(**{k: kwargs.pop(k) for k in ("x", "thickness") if k in kwargs})
-    if joint_type is TGenericPanelJoint:
-        kwargs.setdefault("backing_studs", True)
-    copy, populators = _solve(main, cross, joint_type, topology=JointTopology.TOPO_EDGE_FACE, a_segment_index=0, b_segment_index=None, **kwargs)
+    kwargs.setdefault("backing_studs", True)
+    detail = TGenericPanelJointDetail(**kwargs) if detail else None
+    copy, populators = _solve(main, cross, PanelTButtJoint, detail=detail, topology=JointTopology.TOPO_EDGE_FACE, a_segment_index=0, b_segment_index=None)
     return copy, populators, main, cross
 
 
@@ -128,8 +132,8 @@ def test_backing_studs_are_off_by_default():
     assert _beams(copy, cross, "backing_stud") == []
 
 
-def test_a_plain_panel_joint_carries_no_detail():
-    copy, populators, _, cross = _t_junction(joint_type=PanelTButtJoint)
+def test_a_panel_joint_without_a_detail_builds_nothing_extra():
+    copy, populators, _, cross = _t_junction(detail=False)
     assert _beams(copy, cross, "backing_stud") == []
     for pop in populators:
         assert pop.debug_info.feature_errors == []
@@ -212,7 +216,8 @@ def _floor(z=1200.0, thickness=220.0):
 
 def _floor_on_wall(backing_studs=True):
     wall, floor = _through_wall(), _floor()
-    copy, _ = _solve(floor, wall, TGenericPanelJoint, backing_studs=backing_studs, topology=JointTopology.TOPO_EDGE_FACE, a_segment_index=0, b_segment_index=None)
+    detail = TGenericPanelJointDetail(backing_studs=backing_studs)
+    copy, _ = _solve(floor, wall, PanelTButtJoint, detail=detail, topology=JointTopology.TOPO_EDGE_FACE, a_segment_index=0, b_segment_index=None)
     return copy, wall
 
 
@@ -238,9 +243,8 @@ def test_backing_studs_across_the_studs_do_not_remove_them():
 
 def test_l_corner_backs_only_the_inside_corner():
     main, cross = _corner_walls()
-    copy, populators = _solve(
-        main, cross, LGenericPanelJoint, stagger_layers=False, backing_studs=True, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=0, b_segment_index=0
-    )
+    detail = LGenericPanelJointDetail(stagger_layers=False, backing_studs=True)
+    copy, populators = _solve(main, cross, PanelLButtJoint, detail=detail, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=0, b_segment_index=0)
 
     backing = _beams(copy, cross, "backing_stud")
     # the main wall spans y=0..200; the y=0 face is the outer corner, already backed by the edge stud

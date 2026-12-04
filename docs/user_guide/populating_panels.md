@@ -40,10 +40,13 @@ For a diagram overview first, see [Panels, Joints, Features and the Populator at
   feature only states design intent (where the opening is, door or window); the
   set holds the construction decisions.  The built-in sets are one possible way
   to build each feature, not the only one.
-- **Panel joints do all cross-panel calculation.**  A joint that builds a
-  connection detail (e.g. `LGenericPanelJoint`) sees both panels, works out
-  each panel's half, and hands it to that panel's interface feature as a ready
-  detail set.  So a populator only ever needs its own panel.
+- **Panel joints only join panels; their details do the cross-panel
+  calculation.**  In the model a panel joint finds how two panels meet and
+  shapes their envelopes, without layers.  It can carry a *detail* (e.g.
+  `LGenericPanelJointDetail`).  Once the panels' types are known, the detail
+  sees both panels and both types, works out each panel's half, and hands it to
+  that panel's interface feature as a ready detail set.  So a populator only
+  ever needs its own panel.
 - **`PanelPopulator` runs the pipeline** and is the only thing that writes to
   the model.  `stud_panel()` is a factory that builds one with the usual agents
   and default detail sets.
@@ -459,17 +462,19 @@ The same workflow as components:
    its `available` output).
 3. `CT: Create Populator` (panel, panel type) makes the populator that
    builds the panel as its type.  The panel itself goes into `CT: Model`
-   without layers: `CT: Populate Model` gives it the type's layers before it
-   re-runs the panel joints (layer-aware joints read them) and populates.
+   without layers: `CT: Populate Model` gives it the type's layers, re-runs
+   the panel joints, resolves their details from the panel types, and
+   populates.
    For a custom stack, `CT: Layer Agent` makes the agents for
    `CT: Custom Panel Type`; `CT: Decompose LayerStructure` gives the layer
    paths.  `CT: Detail Agent Set` makes detail sets for a panel type's
-   `detail_sets` or a feature component's `detail_set`.  The panel
-   joint rule components offer the detail joints (`LGenericPanelJoint`,
-   `TGenericPanelJoint`) with their flags as inputs.
+   `detail_sets` or a feature component's `detail_set`.  `CT: Panel Joint
+   Detail` makes a connection detail (`LGenericPanelJointDetail`,
+   `TGenericPanelJointDetail`) for a panel joint rule's `detail` input.
 4. `CT: Model` → `CT: Populate Model` with the populators.  `CT: Populate Model`
-   gives each panel its type's layers, re-runs the panel joints, and frames
-   the layers as the panel joints and connection details shaped them.
+   gives each panel its type's layers, re-runs the panel joints, resolves
+   their details, and frames the layers as the joints and their details shaped
+   them.
 5. `CT: Filter Display` to show the result by layer.
 
 ## Detail sets
@@ -534,40 +539,62 @@ it from JSON (e.g. a feature's `detail_set`).
 
 ## Connection details
 
-A panel joint shapes the panel envelope; a *detail joint* also builds a
-connection detail.  It does all cross-panel calculation while it sees both
-panels, and gives each panel's
-:class:`~timber_design_arch.panel_features.PanelConnectionInterface` that panel's
-half as a ready detail set, in the panel's own frame.  The populator builds
-the interface like any other feature, so nothing is configured on the
-populator and it never sees the other panel.  Pick the joint and set its
-flags through a joint rule (in Grasshopper: any panel joint rule component;
-the flags appear as inputs):
+What a panel joint does depends on the stage:
+
+- **In the model** (`CT: Model`), a panel joint (`PanelLButtJoint`,
+  `PanelTButtJoint`, `PanelMiterJoint` from `timber_design_arch.connections`)
+  only joins two panels: it records how they meet, shapes their envelopes and
+  creates a `PanelConnectionInterface` on each.  It knows nothing about layers
+  or populators.  It can carry a *detail*, which it only stores and serializes.
+- **When populating** (`CT: Populate Model`), the panels' types are known.
+  `add_panel_joint_details(model, panel_types)` asks each joint's detail for
+  each panel's half, computed from both panels' envelopes and both types' layer
+  slots (`LayerStructure.resolve`), in each panel's own frame, and puts it on
+  that panel's interface as a detail set.  The populator builds the interface
+  like any other feature, so nothing is configured on the populator and it
+  never sees the other panel.
+
+A joint without a detail gets no detail set: its panels' layers are slices of
+the joint envelope.  Set a detail through a joint rule (in Grasshopper: any
+panel joint rule component's `detail` input, from `CT: Panel Joint Detail`):
 
 ```python
 from compas_timber.connections import JointTopology
-from timber_design_populator import LGenericPanelJoint, TGenericPanelJoint
+from timber_design_arch.connections import PanelLButtJoint, PanelTButtJoint
+from timber_design_populator import LGenericPanelJointDetail, TGenericPanelJointDetail
 from timber_design_rules import TopologyRule
 
 rules = [
-    TopologyRule(JointTopology.TOPO_EDGE_EDGE, LGenericPanelJoint, backing_studs=True, backing_stud_width=45),
-    TopologyRule(JointTopology.TOPO_EDGE_FACE, TGenericPanelJoint, backing_studs=True),
+    TopologyRule(JointTopology.TOPO_EDGE_EDGE, PanelLButtJoint, detail=LGenericPanelJointDetail(backing_studs=True, backing_stud_width=45)),
+    TopologyRule(JointTopology.TOPO_EDGE_FACE, PanelTButtJoint, detail=TGenericPanelJointDetail(backing_studs=True)),
 ]
 ```
 
-Built-in detail joints (`timber_design_populator.panel_joints`), each with its
+Without the Grasshopper components, resolve the details yourself between the
+joints and the populators:
+
+```python
+from timber_design_populator import add_panel_joint_details
+
+errors = add_panel_joint_details(model, {str(pop.panel.guid): pop.panel_type for pop in populators})
+```
+
+Built-in details (`timber_design_populator.panel_joint_details`), each with its
 detail set:
 
-- `LGenericPanelJoint` → `LGenericPanelJointDetailSet`, at an L-butt corner:
+- `LGenericPanelJointDetail` (on a `PanelLButtJoint`) → `LGenericPanelJointDetailSet`:
     - `stagger_layers=True`: staggers exterior, core and interior.  The main
       panel's core butts against the cross panel's core, while the cladding
-      layers wrap the corner the other way round.  Both panels need all three
-      role layers; a missing one is reported by the populator.
+      layers wrap the corner the other way round.  Both panel types need all
+      three role layers; a missing one is reported by the populator.
     - `backing_studs=False`: gives the cross panel a backing stud under the
       inside corner.
-- `TGenericPanelJoint` → `TGenericPanelJointDetailSet`, at a T junction:
+- `TGenericPanelJointDetail` (on a `PanelTButtJoint`) → `TGenericPanelJointDetailSet`:
     - `backing_studs=False`: gives the cross panel (the one the other panel's
       edge lands on) a backing stud centred on each inside corner.
+
+A detail on a joint it does not build (`SUPPORTED_JOINTS`), or a joint whose
+panel has no panel type, is reported and skipped.
 
 Backing studs: `backing_stud_width` defaults to the populator's
 `standard_beam_width`; `backing_stud_inset` moves the studs from the partner's
@@ -577,11 +604,12 @@ studs running alongside a backing stud are removed.
 
 The detail set expands into a `LayerExtensionDetailAgent`, which moves the
 layer edges before anything is generated, and a `BackingStudDetailAgent` on
-the core, which then places its studs against the staggered layers.  The plain
-`timber_design_arch` joints (`PanelLButtJoint`, `PanelTButtJoint`, `PanelMiterJoint`)
-carry no detail: their layers stay as the envelope shaped them.
+the core, which then places its studs against the staggered layers.
 
-A new connection detail is a new joint/detail set pair: subclass a panel joint,
-compute each panel's half in `add_features()` (after `super().add_features()`)
-in that panel's local frame, and set it on `self.interface_a.detail_set` /
-`self.interface_b.detail_set` as your own detail set.
+A new connection detail is a new detail/detail set pair: subclass
+`PanelJointDetail`, list the joints it builds in `SUPPORTED_JOINTS`, take its
+parameters as constructor arguments (returned from `__data__`), and implement
+`detail_sets(joint, panel_type_a, panel_type_b)` to return each panel's half,
+in that panel's local frame, as your own `PanelJointDetailSet`.  Export it from
+`timber_design_populator/panel_joint_details/__init__.py`, so it loads from
+JSON with its joint.

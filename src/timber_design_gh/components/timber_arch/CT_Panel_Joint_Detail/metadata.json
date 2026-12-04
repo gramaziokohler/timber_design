@@ -1,0 +1,19 @@
+{
+    "name": "Panel Joint Detail",
+    "nickname": "PanelJointDetail",
+    "category": "Timber Arch",
+    "subcategory": "04 Panel Joint Rules",
+    "description": "Creates a panel joint detail: how a panel joint is built inside its two panels (layer stagger, backing studs). Right-click to choose the detail; its parameters appear as inputs. Connect it to a panel joint rule's 'detail'. The model only stores it on the joint; CT: Populate Model resolves it from the two panels' panel types into a detail set on each panel's interface.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [],
+        "outputParameters": [
+            {
+                "name": "Detail",
+                "description": "Panel joint detail. Connect to a panel joint rule's 'detail'."
+            }
+        ]
+    }
+}

@@ -23,7 +23,7 @@ class EdgeEdgeTopologyPanelJointRule(Grasshopper.Kernel.GH_ScriptInstance):
         if not self.joint_type:
             ghenv.Component.Message = "Default: PanelMiterJoint"
             ghenv.Component.AddRuntimeMessage(Grasshopper.Kernel.GH_RuntimeMessageLevel.Warning, "PanelMiterJoint is default, change in context menu (right click)")
-            return TopologyRule(JointTopology.TOPO_EDGE_EDGE, PanelMiterJoint)
+            return TopologyRule(JointTopology.TOPO_EDGE_EDGE, PanelMiterJoint, **kwargs_by_input_name(ghenv, args, ["max_distance"] + panel_joint_flag_names(PanelMiterJoint)))
         ghenv.Component.Message = self.joint_type.__name__
         return TopologyRule(JointTopology.TOPO_EDGE_EDGE, self.joint_type, **kwargs_by_input_name(ghenv, args, self.arg_names()))
 
@@ -35,7 +35,7 @@ class EdgeEdgeTopologyPanelJointRule(Grasshopper.Kernel.GH_ScriptInstance):
         menu.Items.Add(ToolStripSeparator())
 
     def arg_names(self):
-        # the joint's flags (e.g. backing_studs on the generic joints) become inputs
+        # the joint's constructor arguments (e.g. detail, from CT: Panel Joint Detail) become inputs
         return ["max_distance"] + panel_joint_flag_names(self.joint_type)
 
     def on_item_click(self, sender, event_info):

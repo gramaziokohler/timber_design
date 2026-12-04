@@ -495,37 +495,51 @@ classDiagram
     PanelJointDetailSet ..> BackingStudDetailAgent : expands into
 ```
 
-### Panel Joints with Connection Details
+### Panel Joints and their Details
 
-A detail joint does all cross-panel calculation in `add_features()`, with both
-panels in view, and sets each panel's half (in that panel's local frame) as the
-`detail_set` of the panel's `PanelConnectionInterface`.  One module per joint
-in `timber_design_populator/panel_joints/`.
+A panel joint (`timber_design_arch.connections`) only joins panels: it shapes their
+envelopes and creates a `PanelConnectionInterface` on each, without layers.  It
+carries an optional `detail`, which it only stores and serializes.  At the populate
+stage, `add_panel_joint_details(model, panel_types)` asks each detail for each panel's
+half, computed from both panels and both panel types, and sets it (in that panel's
+local frame) as the `detail_set` of the panel's interface.  One module per detail in
+`timber_design_populator/panel_joint_details/`.
 
 ```mermaid
 classDiagram
     direction TB
 
+    class PanelJoint {
+        +detail : PanelJointDetail
+        +interface_a, interface_b
+        +add_features()
+    }
     class PanelLButtJoint
     class PanelTButtJoint
-    class LGenericPanelJoint {
+    class PanelJointDetail {
+        +SUPPORTED_JOINTS
+        +detail_sets(joint, panel_type_a, panel_type_b)
+    }
+    class LGenericPanelJointDetail {
         +stagger_layers : bool
         +backing_studs : bool
         +backing_stud_width : float
         +backing_stud_inset : float
-        +add_features()
     }
-    class TGenericPanelJoint {
+    class TGenericPanelJointDetail {
         +backing_studs : bool
         +backing_stud_width : float
         +backing_stud_inset : float
-        +add_features()
     }
 
-    PanelLButtJoint <|-- LGenericPanelJoint
-    PanelTButtJoint <|-- TGenericPanelJoint
-    LGenericPanelJoint ..> LGenericPanelJointDetailSet : creates per panel
-    TGenericPanelJoint ..> TGenericPanelJointDetailSet : creates per panel
+    PanelJoint <|-- PanelLButtJoint
+    PanelJoint <|-- PanelTButtJoint
+    PanelJoint o-- PanelJointDetail : detail
+    PanelJointDetail <|-- LGenericPanelJointDetail
+    PanelJointDetail <|-- TGenericPanelJointDetail
+    PanelJointDetail ..> PanelType : reads layer slots
+    LGenericPanelJointDetail ..> LGenericPanelJointDetailSet : creates per panel
+    TGenericPanelJointDetail ..> TGenericPanelJointDetailSet : creates per panel
     LGenericPanelJointDetailSet --o PanelConnectionInterface : detail_set
 ```
 

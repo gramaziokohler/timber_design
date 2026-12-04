@@ -102,12 +102,16 @@ Each built-in set is one way to build a feature, not the only one.
 
 ## Connection details
 
-A panel joint and its detail set form a pair: the joint computes each panel's half, the set
-expands it in that panel's populator.
+A panel joint carries a detail; at the populate stage the detail computes each panel's half
+from both panel types, and its detail set expands it in that panel's populator.
 
-::: timber_design_populator.panel_joints.LGenericPanelJoint
+::: timber_design_populator.panel_joint_details.add_panel_joint_details
 
-::: timber_design_populator.panel_joints.TGenericPanelJoint
+::: timber_design_populator.panel_joint_details.PanelJointDetail
+
+::: timber_design_populator.panel_joint_details.LGenericPanelJointDetail
+
+::: timber_design_populator.panel_joint_details.TGenericPanelJointDetail
 
 ::: timber_design_populator.detail_sets.PanelJointDetailSet
 

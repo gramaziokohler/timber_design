@@ -1,4 +1,4 @@
-"""Tests for connection details built by panel joints: LGenericPanelJoint's layer stagger, priorities.
+"""Tests for panel joint details: LGenericPanelJointDetail's layer stagger, where details are resolved, priorities.
 
 The stagger replaces the removed ``PanelLLayerButtJoint``.  Its reference result is that joint's
 algorithm, replayed in :func:`_old_layer_butt`: one ``PanelLButtJoint`` per same-role layer pair,
@@ -17,6 +17,7 @@ from compas_timber.utils import get_polyline_segment_perpendicular_vector
 
 from timber_design_arch.connections import PanelJoint
 from timber_design_arch.connections import PanelLButtJoint
+from timber_design_arch.connections import PanelMiterJoint
 from timber_design_arch.elements import LayerDefinition
 from timber_design_arch.elements import LayerStructure
 from timber_design_arch.elements import Panel
@@ -25,11 +26,12 @@ from timber_design_arch.panel_features import PanelConnectionInterface
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import LayerExtensionDetailAgent
-from timber_design_populator import LGenericPanelJoint
+from timber_design_populator import LGenericPanelJointDetail
 from timber_design_populator import PanelPopulator
 from timber_design_populator import PanelType
 from timber_design_populator import PlateAgent
 from timber_design_populator import StudAgent
+from timber_design_populator import add_panel_joint_details
 from timber_design_populator import stud_panel
 from timber_design_populator.detail_sets import DetailAgentSet
 from timber_design_populator.detail_sets import LGenericPanelJointDetailSet
@@ -72,17 +74,19 @@ def _model(panels):
     return model
 
 
-def _ct_model(structure=True, joint_type=LGenericPanelJoint, **joint_kwargs):
-    """What CT: Model does: add panels with layers, create the joint, process joinery."""
+def _ct_model(structure=True, joint_type=PanelLButtJoint, detail=True, **detail_kwargs):
+    """What CT: Model does: add panels with layers, create the joint (with an LGenericPanelJointDetail unless *detail* is False), process joinery."""
     panel_a, panel_b = _corner_panels(structure)
     model = _model([panel_a, panel_b])
-    joint_type.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B, **joint_kwargs)
+    detail = LGenericPanelJointDetail(**detail_kwargs) if detail else None
+    joint_type.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B, detail=detail)
     model.process_joinery()
     return model, panel_a, panel_b
 
 
-def _ct_populate_model(model, populators):
-    """What CT: Populate Model does: copy the model, bind the populators (they bring their layers), re-run the panel joints on the copy, populate."""
+def _ct_populate_model(model, populators, errors=None):
+    """What CT: Populate Model does: copy the model, bind the populators (they bring their layers), re-run the panel joints on the copy,
+    resolve the joint details from the populators' panel types, populate.  Detail errors go to *errors*."""
     copy = json_loads(json_dumps(model))
     for pop in populators:
         pop.update_panel_from_model(copy)
@@ -93,6 +97,9 @@ def _ct_populate_model(model, populators):
         panel.apply_edge_extensions()
     for joint in panel_joints:
         joint.add_features()
+    detail_errors = add_panel_joint_details(copy, {str(pop.panel.guid): pop.panel_type for pop in populators})
+    if errors is not None:
+        errors.extend(detail_errors)
     for pop in populators:
         pop.populate_elements()
         pop.join_elements()
@@ -105,8 +112,8 @@ def _stud_panel(panel):
     return stud_panel(panel, standard_beam_width=60.0, stud_spacing=625.0)
 
 
-def _populate_both(structure=True, make_populator=_stud_panel, joint_type=LGenericPanelJoint, **joint_kwargs):
-    model, panel_a, panel_b = _ct_model(structure, joint_type, **joint_kwargs)
+def _populate_both(structure=True, make_populator=_stud_panel, **detail_kwargs):
+    model, panel_a, panel_b = _ct_model(structure, **detail_kwargs)
     populators = [make_populator(panel) for panel in (panel_a, panel_b)]
     copy = _ct_populate_model(model, populators)
     return copy, populators, panel_a, panel_b
@@ -140,18 +147,64 @@ def _extension_agents(pop):
 
 
 # =============================================================================
-# the joint hands each panel its half
+# the model only carries the detail; the populate stage resolves it
 # =============================================================================
 
 
-def test_the_joint_gives_each_interface_its_half_as_a_detail_set():
+def test_at_model_level_the_joint_carries_the_detail_and_the_interfaces_have_no_detail_set():
     model, panel_a, panel_b = _ct_model()
+    (joint,) = [j for j in model.joints if isinstance(j, PanelJoint)]
+    assert isinstance(joint.detail, LGenericPanelJointDetail)
     for panel in (panel_a, panel_b):
         (interface,) = panel.interfaces
+        assert interface.detail_set is None
+
+
+def test_the_model_needs_no_layers_or_panel_types():
+    """CT: Model only joins the panels: a joint with a detail is made on bare panels."""
+    panel_a, panel_b = _corner_panels(structure=False)
+    model = ArchModel()
+    for panel in (panel_a, panel_b):
+        model.add_element(panel)
+    PanelLButtJoint.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B, detail=LGenericPanelJointDetail())
+    model.process_joinery()
+    assert panel_a.layers == [] and len(panel_a.interfaces) == 1
+
+
+def test_the_detail_gives_each_interface_its_half_as_a_detail_set():
+    copy, _, panel_a, panel_b = _populate_both()
+    for panel in (panel_a, panel_b):
+        (interface,) = copy.element_by_guid(str(panel.guid)).interfaces
         assert isinstance(interface.detail_set, LGenericPanelJointDetailSet)
         assert len(interface.detail_set.extensions) == 3  # exterior, core, interior
         assert interface.detail_set.messages == []
         assert interface.detail_set.backing_positions == []  # backing studs off by default
+
+
+def test_a_joint_without_a_detail_leaves_the_layers_in_the_joint_envelope():
+    copy, populators, panel_a, _ = _populate_both(detail=False)
+    for pop in populators:
+        assert _extension_agents(pop) == []
+        assert pop.debug_info.feature_errors == []
+    populated = copy.element_by_guid(str(panel_a.guid))
+    assert populated.interfaces[0].detail_set is None
+    _assert_layers_in_envelope(populated)
+
+
+def test_a_detail_on_a_joint_it_does_not_build_is_reported_and_skipped():
+    model, panel_a, panel_b = _ct_model(joint_type=PanelMiterJoint)
+    errors = []
+    copy = _ct_populate_model(model, [_stud_panel(panel) for panel in (panel_a, panel_b)], errors)
+    assert len(errors) == 1 and "PanelMiterJoint" in errors[0].message
+    assert all(i.detail_set is None for panel in copy.panels for i in panel.interfaces)
+
+
+def test_a_panel_without_a_panel_type_is_reported_and_the_detail_skipped():
+    model, panel_a, _ = _ct_model()
+    errors = []
+    copy = _ct_populate_model(model, [_stud_panel(panel_a)], errors)  # no populator for panel_b
+    assert len(errors) == 1 and "no panel type" in errors[0].message
+    assert copy.element_by_guid(str(panel_a.guid)).interfaces[0].detail_set is None
 
 
 def test_the_halves_are_in_each_panels_local_frame():
@@ -181,7 +234,10 @@ def test_without_stagger_the_layers_keep_the_joint_envelope():
     for pop in populators:
         assert _extension_agents(pop) == []
         assert pop.debug_info.feature_errors == []
-    populated = copy.element_by_guid(str(panel_a.guid))
+    _assert_layers_in_envelope(copy.element_by_guid(str(panel_a.guid)))
+
+
+def _assert_layers_in_envelope(populated):
     envelope = populated.edge_planes[EDGE_A]
     for role in ROLES:
         layer_plane = getattr(populated, role).edge_planes[EDGE_A]
@@ -239,13 +295,13 @@ def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them(
     model = ArchModel()
     for panel in (panel_a, panel_b):
         model.add_element(panel)  # no layers in the model
-    LGenericPanelJoint.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B)
+    PanelLButtJoint.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B, detail=LGenericPanelJointDetail())
     model.process_joinery()
     wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
     populators = [wall.populator(panel) for panel in (panel_a, panel_b)]
     copy = _ct_populate_model(model, populators)
     for pop in populators:
-        assert pop.debug_info.feature_errors == []  # the joint saw all three role layers
+        assert pop.debug_info.feature_errors == []  # the detail found all three role layers in the panel type
     old_main, old_cross = _old_layer_butt()
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
@@ -253,10 +309,12 @@ def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them(
     assert model.element_by_guid(str(panel_a.guid)).layers == []  # the input model is left alone
 
 
-def test_the_joint_serializes_its_flags():
+def test_the_detail_serializes_with_its_joint():
     model, _, _ = _ct_model(backing_studs=True, backing_stud_width=45.0)
-    (joint,) = [j for j in json_loads(json_dumps(model)).joints if isinstance(j, LGenericPanelJoint)]
-    assert joint.stagger_layers and joint.backing_studs and joint.backing_stud_width == 45.0
+    (joint,) = [j for j in json_loads(json_dumps(model)).joints if isinstance(j, PanelLButtJoint)]
+    detail = joint.detail
+    assert isinstance(detail, LGenericPanelJointDetail)
+    assert detail.stagger_layers and detail.backing_studs and detail.backing_stud_width == 45.0
 
 
 # =============================================================================
@@ -317,7 +375,7 @@ def _edge(layer, edge_index):
 
 def _core_edge_reach(first, second):
     """Populate panel_a with two competing core extensions; return the errors and how far the core edge moved out."""
-    model, panel_a, _ = _ct_model(stagger_layers=False)
+    model, panel_a, _ = _ct_model(detail=False)
     edge_index = panel_a.interfaces[0].edge_index
     core_path = panel_a.layer_structure.get_path_for_role("core")
     panel_a.interfaces[0].detail_set = _TwoExtensions(first, second)
@@ -344,15 +402,23 @@ def test_two_details_moving_the_same_layer_edge_are_reported_and_priority_decide
 # =============================================================================
 
 
-def test_gh_joint_rules_offer_the_detail_joints_and_their_flags():
+def test_gh_joint_rules_offer_the_arch_joints_with_a_detail_input():
     from timber_design_gh.ghcomponent_helpers import panel_joint_classes
     from timber_design_gh.ghcomponent_helpers import panel_joint_flag_names
 
-    from timber_design_populator import TGenericPanelJoint
-
     edge_edge = panel_joint_classes(JointTopology.TOPO_EDGE_EDGE)
     edge_face = panel_joint_classes(JointTopology.TOPO_EDGE_FACE)
-    assert edge_edge["LGenericPanelJoint"] is LGenericPanelJoint and "PanelMiterJoint" in edge_edge
-    assert edge_face["TGenericPanelJoint"] is TGenericPanelJoint and "LGenericPanelJoint" not in edge_face
-    assert panel_joint_flag_names(LGenericPanelJoint) == ["stagger_layers", "backing_studs", "backing_stud_width", "backing_stud_inset"]
-    assert panel_joint_flag_names(PanelLButtJoint) == []
+    assert edge_edge["PanelLButtJoint"] is PanelLButtJoint and "PanelMiterJoint" in edge_edge
+    assert "PanelTButtJoint" in edge_face and "PanelLButtJoint" not in edge_face
+    assert all(cls.__module__.startswith("timber_design_arch") for cls in list(edge_edge.values()) + list(edge_face.values()))
+    assert panel_joint_flag_names(PanelLButtJoint) == ["detail"]
+
+
+def test_gh_panel_joint_detail_offers_the_details():
+    from timber_design_gh.ghcomponent_helpers import panel_joint_detail_classes
+
+    from timber_design_populator import TGenericPanelJointDetail
+
+    details = panel_joint_detail_classes()
+    assert details["LGenericPanelJointDetail"] is LGenericPanelJointDetail
+    assert details["TGenericPanelJointDetail"] is TGenericPanelJointDetail

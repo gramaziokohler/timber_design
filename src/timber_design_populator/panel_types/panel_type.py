@@ -20,8 +20,10 @@ class PanelType(Data):
     - the populator settings (beam width, joint rules) that go with them.
 
     It is panel-agnostic, so one type serves every panel of that type.  :meth:`apply` gives a
-    panel the cross-section (a design step: panel joints then see the real layers), and
-    :meth:`populator` makes the populator that builds it.
+    panel the cross-section, and :meth:`populator` makes the populator that builds it.  Panel
+    joint details read the type's layer slots (see
+    :func:`~timber_design_populator.add_panel_joint_details`), so the panels need no layers in
+    the model.
 
     Parameters
     ----------

@@ -40,6 +40,13 @@ class PanelJoint(PlateJoint):
         The index of the segment in panel_a's outline where the plates are connected.
     b_segment_index : int
         The index of the segment in panel_b's outline where the plates are connected.
+    detail : :class:`compas.data.Data`, optional
+        How the connection is built inside the panels, e.g. a
+        ``timber_design_populator.LGenericPanelJointDetail``.  The joint only carries and
+        serializes it: at this level a panel joint shapes the panel envelopes and creates the
+        interfaces, without knowing the panels' layers.  Whatever populates the panels, once it
+        knows their panel types, turns the detail into a detail set on each interface.  Without
+        a detail, the interfaces get no detail set and the layers just fill the joint envelope.
     **kwargs : dict, optional
         Additional keyword arguments to pass to the parent class.
 
@@ -55,6 +62,8 @@ class PanelJoint(PlateJoint):
         The interface of panel_a where it meets panel_b.
     interface_b : :class:`~timber_design_arch.panel_features.PanelConnectionInterface`
         The interface of panel_b where it meets panel_a.
+    detail : :class:`compas.data.Data` or None
+        See the parameter.
 
     """
 
@@ -64,6 +73,7 @@ class PanelJoint(PlateJoint):
     def __data__(self) -> dict:
         data = super(PanelJoint, self).__data__
         data["interfaces"] = self.interfaces
+        data["detail"] = self.detail
         return data
 
     def __init__(
@@ -73,11 +83,13 @@ class PanelJoint(PlateJoint):
         topology: Optional[JointTopology] = None,
         a_segment_index: Optional[int] = None,
         b_segment_index: Optional[int] = None,
+        detail=None,
         **kwargs,
     ):
         super(PanelJoint, self).__init__(panel_a, panel_b, topology, a_segment_index, b_segment_index, **kwargs)
         self.interface_a = None
         self.interface_b = None
+        self.detail = detail
 
     def __repr__(self) -> str:
         return "PanelJoint({0}, {1}, {2})".format(self.panel_a, self.panel_b, JointTopology.get_name(self.topology))

@@ -187,7 +187,7 @@ class PanelPopulator:
         A panel whose layers are already in its model (e.g. from
         :meth:`~timber_design_populator.PanelType.apply` and
         :meth:`~timber_design_arch.elements.Panel.merge_layer_structure`) keeps them.  Call it
-        before the panel joints compute their features: layer-aware joints read the layers.
+        before the panel joints re-run their extensions, so the layers follow the joint envelope.
 
         Returns
         -------
@@ -204,9 +204,9 @@ class PanelPopulator:
     def _bind_feature_agents(self):
         """Pick the detail set for every feature :attr:`panel` has now, dropping the previous run's agents.
 
-        Each feature is built by exactly one detail set: its own ``detail_set`` (e.g. the half
-        of a connection detail a panel joint put on its interface), or else this populator's
-        default for its type.  The sets are expanded by :meth:`_expand_feature_sets` once the
+        Each feature is built by exactly one detail set: its own ``detail_set`` (e.g. the half of
+        a panel joint detail that :func:`~timber_design_populator.add_panel_joint_details` put on
+        its interface), or else this populator's default for its type.  The sets are expanded by :meth:`_expand_feature_sets` once the
         layers are in populator space.  Runs on every :meth:`populate_elements`: joint-generated
         features are recreated on every model solve, and :meth:`update_panel_from_model` may swap
         :attr:`panel` for a copy.

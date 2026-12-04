@@ -37,7 +37,7 @@ class DirectPanelJointRule(Grasshopper.Kernel.GH_ScriptInstance):
         return DirectRule(self.joint_type, [a, b], **kwargs)
 
     def arg_names(self):
-        # the joint's flags (e.g. backing_studs on the generic joints) become inputs
+        # the joint's constructor arguments (e.g. detail, from CT: Panel Joint Detail) become inputs
         return _FIRST_NAMES + ["max_distance"] + panel_joint_flag_names(self.joint_type)
 
     def AppendAdditionalMenuItems(self, menu):

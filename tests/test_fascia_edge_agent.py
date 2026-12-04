@@ -22,7 +22,7 @@ from timber_design_populator import PanelPopulator
 from timber_design_populator import PanelType
 from timber_design_populator import StudAgent
 from timber_design_populator.connections_2d import Beam2D
-from timber_design_populator.connections_2d import FasciaBeam
+from timber_design_populator.connections_2d import TiltedBeam2D
 
 THICKNESS = 200.0
 RISE = 100.0  # the top edge of the b face is this much higher: the top edge plane tilts by atan(RISE / THICKNESS)
@@ -64,7 +64,7 @@ def _beams(model, category=None):
 
 
 def _fascia(model):
-    (fascia,) = [b for b in _beams(model) if isinstance(b, FasciaBeam)]
+    (fascia,) = [b for b in _beams(model) if isinstance(b, TiltedBeam2D)]
     return fascia
 
 
@@ -81,7 +81,7 @@ def test_a_flat_beam_footprint_is_its_frame_and_width():
 
 def test_a_tilted_beam_footprint_is_its_level_section():
     tilted_up = Vector(0, math.sin(TILT), math.cos(TILT))
-    beam = FasciaBeam.from_centerline(Line(Point(0, 0, 0), Point(1000, 0, 0)), width=60, height=300, z_vector=tilted_up)
+    beam = TiltedBeam2D.from_centerline(Line(Point(0, 0, 0), Point(1000, 0, 0)), width=60, height=300, z_vector=tilted_up)
     frame = beam.footprint_frame
     assert abs(frame.yaxis[2]) < 1e-9 and abs(dot_vectors(frame.yaxis, frame.xaxis)) < 1e-9  # level, across the beam
     assert beam.footprint_width == pytest.approx(60 / math.cos(TILT))
@@ -89,9 +89,9 @@ def test_a_tilted_beam_footprint_is_its_level_section():
 
 
 def test_a_split_fascia_stays_a_fascia():
-    beam = FasciaBeam.from_centerline(Line(Point(0, 0, 0), Point(1000, 0, 0)), width=60, height=300, z_vector=Vector(0, math.sin(TILT), math.cos(TILT)))
+    beam = TiltedBeam2D.from_centerline(Line(Point(0, 0, 0), Point(1000, 0, 0)), width=60, height=300, z_vector=Vector(0, math.sin(TILT), math.cos(TILT)))
     segment = beam.get_beam_segment(100, 400)
-    assert type(segment) is FasciaBeam and segment.length == pytest.approx(300)
+    assert type(segment) is TiltedBeam2D and segment.length == pytest.approx(300)
     assert segment.footprint_width == pytest.approx(beam.footprint_width)
 
 
@@ -156,7 +156,7 @@ def test_a_square_panel_is_framed_like_the_edge_agent_frames_it():
 
 def test_the_edge_agent_still_uses_a_flat_beam_on_a_sloped_edge():
     _, model = _populate(EdgeAgent)
-    assert not any(isinstance(b, FasciaBeam) for b in _beams(model))
+    assert not any(isinstance(b, TiltedBeam2D) for b in _beams(model))
 
 
 def test_merging_turns_the_fascia_into_a_plain_beam():

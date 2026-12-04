@@ -353,7 +353,7 @@ classDiagram
     }
     class FasciaEdgeAgent {
         flush_cuts
-        FasciaBeam on sloped edges
+        TiltedBeam2D on sloped edges
     }
     class BoardAgent {
         NONE
@@ -577,19 +577,19 @@ classDiagram
         +from_points(points)$
     }
 
-    class FasciaBeam {
+    class TiltedBeam2D {
         +footprint_frame : level section frame
         +footprint_width : level section width
     }
 
     Beam <|-- Beam2D
-    Beam2D <|-- FasciaBeam
+    Beam2D <|-- TiltedBeam2D
     Beam2D ..> AABB2D : computes
 ```
 
 All 2D geometry (edges, outline, containment, AABB) is computed on the
 *footprint*: the beam's section in the panel plane.  For a flat beam that is its
-frame and width; `FasciaBeam`, rotated about its axis onto a sloped edge plane,
+frame and width; `TiltedBeam2D`, rotated about its axis onto a sloped edge plane,
 uses its level section through the centerline instead.
 
 `to_beam()` swaps the instance's class to `Beam` in place, so joints and model

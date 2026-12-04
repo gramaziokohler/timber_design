@@ -10,7 +10,7 @@ from compas.geometry import dot_vectors
 from compas_timber.fabrication import LongitudinalCutProxy
 from compas_timber.utils import get_polyline_segment_perpendicular_vector
 
-from timber_design_populator.connections_2d.fascia_beam import FasciaBeam
+from timber_design_populator.connections_2d.tilted_beam2d import TiltedBeam2D
 from timber_design_populator.populator_agents.edge_agent import EdgeAgent
 
 
@@ -19,7 +19,7 @@ class FasciaEdgeAgent(EdgeAgent):
 
     On an edge whose edge plane is perpendicular to the panel, the edge beam is the same as
     :class:`EdgeAgent`'s.  On a sloped edge (e.g. the plumb-cut eave of a roof panel) the beam
-    is a :class:`~timber_design_populator.connections_2d.FasciaBeam`: rotated about its axis so
+    is a :class:`~timber_design_populator.connections_2d.TiltedBeam2D`: rotated about its axis so
     its outer face lies on the edge plane, as wide as its category width, and high enough to
     cover the layer's thickness on both of its faces, so it is higher than the layer is thick.
     Its inner face is sloped too, so the studs and other beams butted against it get angled
@@ -92,7 +92,7 @@ class FasciaEdgeAgent(EdgeAgent):
         normal, along_plane = self._fascia_axes(segment_index)
         thickness = self.layer.thickness
         height = self._rounded((thickness + width * abs(normal[2])) / abs(along_plane[2]))
-        fascia = FasciaBeam.from_centerline(
+        fascia = TiltedBeam2D.from_centerline(
             centerline,
             width=width,
             height=height,

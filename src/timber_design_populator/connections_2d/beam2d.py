@@ -78,7 +78,7 @@ class Beam2D(Beam):
     :attr:`footprint_frame` (``xaxis`` along the centerline, ``yaxis`` the width
     direction in the panel plane) and :attr:`footprint_width`.  For a beam lying
     flat in the panel these are its frame and width; a subclass whose 3D frame is
-    rotated (e.g. :class:`FasciaBeam`) overrides them with its section in the
+    rotated (e.g. :class:`TiltedBeam2D`) overrides them with its section in the
     panel plane, so the 2D logic is unchanged.
 
     Parameters

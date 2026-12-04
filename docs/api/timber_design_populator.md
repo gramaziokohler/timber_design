@@ -125,7 +125,7 @@ finds joint candidates with the 2D solver; see
 
 ::: timber_design_populator.connections_2d.beam2d.Beam2D
 
-::: timber_design_populator.connections_2d.fascia_beam.FasciaBeam
+::: timber_design_populator.connections_2d.tilted_beam2d.TiltedBeam2D
 
 ::: timber_design_populator.connections_2d.beam2d.AABB2D
 

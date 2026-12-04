@@ -248,7 +248,10 @@ def test_core_drilling_drills_through_every_crossed_stud():
         assert not drilling.depth_limited  # through the stud
         assert drilling.diameter == 30
         assert drilling.start_y == pytest.approx(beam.height / 2)  # on the core mid-plane
-        assert drilling.start_x == pytest.approx(1000 - beam.centerline.start.z)  # at the service height
+        # at the service height: BTLx measures start_x from the blank's reference side, which starts
+        # below the centerline where the butt joints extend the stud's blank into the plates
+        reference_side = beam.ref_sides[drilling.ref_side_index]
+        assert drilling.start_x == pytest.approx(1000 - reference_side.point.z)
     assert warnings == []
     # the drillings survive copying the model
     copy = json_loads(json_dumps(model))

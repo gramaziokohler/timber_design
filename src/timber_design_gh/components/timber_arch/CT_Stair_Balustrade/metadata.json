@@ -1,0 +1,68 @@
+{
+    "name": "Stair Balustrade",
+    "nickname": "StairBalustrade",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Newel posts and handrails on one or both sides of a stair.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "sides",
+                "description": "(Optional) both, left or right, seen walking up. Default: both.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "newel_size",
+                "description": "(Optional) Square newel section. Default: 100.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "notch_depth",
+                "description": "(Optional) Overlap of the newels with housed stringers and landing trimmers. Default: 20.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "newel_overrun",
+                "description": "(Optional) Newel length above the handrail. Default: 100.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "handrail_width",
+                "description": "(Optional) Default: 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "handrail_height_section",
+                "description": "(Optional) Height of the handrail section. Default: 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "handrail_height",
+                "description": "(Optional) Height of the handrail top above the nosing line. Unset: the middle of the rules' range.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "rail_joint",
+                "description": "(Optional) Handrail to newel joint: tenon or butt. Default: tenon.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "balustrade",
+                "description": "Balustrade. Connect to CT: Stair."
+            }
+        ]
+    }
+}

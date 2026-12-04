@@ -1,0 +1,138 @@
+{
+    "name": "Stair",
+    "nickname": "Stair",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Builds a timber stair as a TimberModel: stringers, treads, risers, landings, newels and handrails as beams, with compas_timber joints and BTLx processings. All lengths in mm.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "plane",
+                "description": "(Optional) Stair plane: origin on the bottom floor at the front face of the first riser, on the right edge of the clear width; x in walking direction, y to the left. Default: world XY.",
+                "typeHintID": "plane",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "total_rise",
+                "description": "Floor to floor height.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "width",
+                "description": "Clear walking width: between the stringers (housed) or of the treads (cut / mono stringers).",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "layout",
+                "description": "(Optional) Plan layout from CT: Stair Layout. Default: straight.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "stringers",
+                "description": "(Optional) Stringers from CT: Housed Stringers, CT: Cut Stringers or CT: Mono Stringer. Default: housed.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "rules",
+                "description": "(Optional) Rules from CT: Stair Rules. Default: generic.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "balustrade",
+                "description": "(Optional) Newels and handrails from CT: Stair Balustrade. Unset: none.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "landing",
+                "description": "(Optional) Landing framing from CT: Stair Landing Frame. Default framing when unset.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "risers",
+                "description": "(Optional) True: closed risers, False: open risers. Default: True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "tread_thickness",
+                "description": "(Optional) Default: 40.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_thickness",
+                "description": "(Optional) Default: 20.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "nosing",
+                "description": "(Optional) Tread overhang over the riser below. Default: 30.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_groove_depth",
+                "description": "(Optional) Depth of the groove under each tread that takes the riser. Default: 10.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_count",
+                "description": "(Optional) Force the number of risers. Unset: solved from the rules.",
+                "typeHintID": "int",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "going",
+                "description": "(Optional) Force the going. Unset: solved from the step length rule.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "strict",
+                "description": "(Optional) True: do not build a stair that breaks its rules. Default: False (violations are warnings).",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "CreateGeometry",
+                "description": "(Optional) True: geometry with all joints and processings. False: the beams' blanks only (fast). Default: True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "Model",
+                "description": "TimberModel holding the stair. Every beam has attributes['category']: stringer, tread, riser, newel, handrail, landing_trimmer, landing_joist or landing_board."
+            },
+            {
+                "name": "Geometry",
+                "description": "Geometry of the stair's beams."
+            },
+            {
+                "name": "Stair",
+                "description": "The Stair object, with its solved geometry, parts and debug info."
+            },
+            {
+                "name": "Info",
+                "description": "Solved step geometry, part counts, rule violations and warnings."
+            },
+            {
+                "name": "DebugInfo",
+                "description": "Joint and feature errors, for CT: Show Joining Errors and CT: Show Feature Errors."
+            }
+        ]
+    }
+}

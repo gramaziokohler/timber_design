@@ -1,0 +1,68 @@
+{
+    "name": "Stair Landing Frame",
+    "nickname": "StairLandingFrame",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Framing of the stair's landings: perimeter trimmers, joists and deck boards.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "trimmer_width",
+                "description": "(Optional) Trimmer width. Unset: the thickness of housed stringers, otherwise 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "trimmer_height",
+                "description": "(Optional) Default: 200.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "joist_width",
+                "description": "(Optional) Default: 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "joist_height",
+                "description": "(Optional) Default: 160.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "joist_spacing",
+                "description": "(Optional) On-centre joist spacing. Default: 420.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "board_width",
+                "description": "(Optional) Deck board width. Default: 200.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "deck_thickness",
+                "description": "(Optional) Deck board thickness. Unset: the tread thickness.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "joist_mill_depth",
+                "description": "(Optional) Depth of the joist housings in the trimmers. Default: 10.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "landing",
+                "description": "LandingFrame. Connect to CT: Stair."
+            }
+        ]
+    }
+}

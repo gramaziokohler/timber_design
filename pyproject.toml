@@ -145,6 +145,11 @@ search = "{current_version}"
 replace = "{new_version}"
 
 [[tool.bumpversion.files]]
+filename = "src/timber_design_stairs/__init__.py"
+search = "{current_version}"
+replace = "{new_version}"
+
+[[tool.bumpversion.files]]
 filename = "src/timber_design_gh/__init__.py"
 search = "{current_version}"
 replace = "{new_version}"
@@ -177,7 +182,7 @@ select = ["E", "F", "I"]
 
 [tool.ruff.lint.isort]
 force-single-line = true
-known-first-party = ["timber_design_arch", "timber_design_rules", "timber_design_populator", "timber_design_gh"]
+known-first-party = ["timber_design_arch", "timber_design_rules", "timber_design_populator", "timber_design_stairs", "timber_design_gh"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"

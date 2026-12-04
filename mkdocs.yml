@@ -171,6 +171,7 @@ nav:
           - panel_features: api/timber_design_arch.panel_features.md
       - timber_design_rules: api/timber_design_rules.md
       - timber_design_populator: api/timber_design_populator.md
+      - timber_design_stairs: api/timber_design_stairs.md
   - Contribution:
       - Class Diagrams: contribution/class_diagrams.md
   - License: license.md

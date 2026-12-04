@@ -1,0 +1,38 @@
+{
+    "name": "Mono Stringer",
+    "nickname": "MonoStringer",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "A single central cut stringer under the middle of the treads.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "thickness",
+                "description": "(Optional) Stringer thickness. Default: 140.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "depth",
+                "description": "(Optional) Stringer depth. Unset: from the waist.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "waist",
+                "description": "(Optional) Material between the notch roots and the underside. Default: 160.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "stringers",
+                "description": "MonoStringer. Connect to CT: Stair."
+            }
+        ]
+    }
+}

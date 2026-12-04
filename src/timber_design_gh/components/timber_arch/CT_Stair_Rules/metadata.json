@@ -1,0 +1,120 @@
+{
+    "name": "Stair Rules",
+    "nickname": "StairRules",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Geometric stair rules (Eurocode style, all lengths in mm): a preset with any value overridden. Unset inputs keep the preset's value.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "preset",
+                "description": "(Optional) generic, residential or public. Default: generic.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_min",
+                "description": "(Optional) Minimum riser height.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_max",
+                "description": "(Optional) Maximum riser height.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "riser_target",
+                "description": "(Optional) Preferred riser height, used to pick the number of risers.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "going_min",
+                "description": "(Optional) Minimum going.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "going_max",
+                "description": "(Optional) Maximum going.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "step_length_min",
+                "description": "(Optional) Minimum step length 2R+G.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "step_length_max",
+                "description": "(Optional) Maximum step length 2R+G.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "step_length_target",
+                "description": "(Optional) Preferred step length 2R+G, used to solve the going.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "max_risers_per_flight",
+                "description": "(Optional) Maximum number of risers between landings.",
+                "typeHintID": "int",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "min_clear_width",
+                "description": "(Optional) Minimum clear walking width.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "handrail_height_min",
+                "description": "(Optional) Minimum handrail height above the nosing line.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "handrail_height_max",
+                "description": "(Optional) Maximum handrail height above the nosing line.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "max_open_riser_gap",
+                "description": "(Optional) Maximum opening between the treads of an open-riser stair.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "min_nosing_open_riser",
+                "description": "(Optional) Minimum nosing of an open-riser stair.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "landing_min_length",
+                "description": "(Optional) Minimum landing length in walking direction.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "rules",
+                "description": "StairRules. Connect to CT: Stair."
+            },
+            {
+                "name": "info",
+                "description": "The rule values."
+            }
+        ]
+    }
+}

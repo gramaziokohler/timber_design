@@ -1,0 +1,56 @@
+{
+    "name": "Housed Stringers",
+    "nickname": "HousedStringers",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Two closed stringers outside the clear width; treads and risers are housed into them.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "thickness",
+                "description": "(Optional) Stringer thickness. Default: 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "depth",
+                "description": "(Optional) Stringer depth. Unset: the smallest that covers the housings with the margins, rounded up to 10.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "housing_depth",
+                "description": "(Optional) Depth of the tread and riser housings. Default: 15.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "margin_above",
+                "description": "(Optional) Stringer material above the nosings. Default: 50.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "margin_below",
+                "description": "(Optional) Stringer material below the housings. Default: 40.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "end_margin",
+                "description": "(Optional) Stringer length past the first and last step. Default: 20.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "stringers",
+                "description": "HousedStringers. Connect to CT: Stair."
+            }
+        ]
+    }
+}

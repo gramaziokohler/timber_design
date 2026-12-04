@@ -1,0 +1,50 @@
+{
+    "name": "Stair Layout",
+    "nickname": "StairLayout",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Plan layout of a stair: straight, L (quarter landing) or U (half landing).",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "shape",
+                "description": "(Optional) straight, L or U. Default: straight.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "turn",
+                "description": "(Optional) L and U: left or right, seen walking up. Default: left.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "split",
+                "description": "(Optional) L and U: number of risers up to the landing. Unset: half of all risers.",
+                "typeHintID": "int",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "gap",
+                "description": "(Optional) U: plan gap between the two flights. Unset: the smallest that fits the newels and stringers.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "landing_depth",
+                "description": "(Optional) U: landing depth in walking direction. Unset: the stair width.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "layout",
+                "description": "StairLayout. Connect to CT: Stair."
+            }
+        ]
+    }
+}

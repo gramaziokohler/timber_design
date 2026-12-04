@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+* Added the `timber_design_stairs` package: `Stair` builds buildable timber stairs as compas_timber beams, joints and BTLx processings. Straight, L (quarter landing) and U (half landing) layouts; housed, cut and mono stringers; treads, closed or open risers, framed landings, newel posts and handrails; pluggable `StairRules` (generic, residential and public presets) with `solve_steps()` and rule checks.
+* Added the GH stair components (Timber Arch > 07 Stairs): `CT: Stair`, `CT: Stair Rules`, `CT: Stair Layout`, `CT: Housed Stringers`, `CT: Cut Stringers`, `CT: Mono Stringer`, `CT: Stair Landing Frame` and `CT: Stair Balustrade`.
 * Added `PanelType` (`timber_design_populator.panel_types`): a named, panel-agnostic buildup bundling a `LayerStructure`, the panel-wide agents that build each layer (by layer path, name or role), default detail sets and populator settings, with a `reference` and source-stated `attributes`. `apply(panel)` sets the panel's cross-section; `populator(panel, ...)` builds a `PanelPopulator`. JSON round-trip, `save_panel_type()` / `load_panel_type()`.
 * Added `stud_wall_layers()` and the `exterior_sheeting_thickness` / `interior_sheeting_thickness` parameters of `stud_wall_type()`: a stud wall cross-section of sheeting and a core that fills the rest.
 * Added the dataholz.eu panel types as JSON files (`timber_design_populator/panel_types/data/`), loaded by name with `load_panel_type()` and listed by `list_panel_type_files()`; `write_panel_type_files()` regenerates them from their factories.

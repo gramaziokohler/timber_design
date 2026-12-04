@@ -1,0 +1,50 @@
+{
+    "name": "Cut Stringers",
+    "nickname": "CutStringers",
+    "category": "Timber Arch",
+    "subcategory": "07 Stairs",
+    "description": "Open (cut) stringers under the treads, with a seat notch for every step.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "thickness",
+                "description": "(Optional) Stringer thickness. Default: 60.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "depth",
+                "description": "(Optional) Stringer depth. Unset: from the waist.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "waist",
+                "description": "(Optional) Material between the notch roots and the underside. Default: 120.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "count",
+                "description": "(Optional) Number of stringers, spread across the width. Default: 2.",
+                "typeHintID": "int",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "inset",
+                "description": "(Optional) Distance of the outer stringers from the clear edges. Default: 0.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "stringers",
+                "description": "CutStringers. Connect to CT: Stair."
+            }
+        ]
+    }
+}

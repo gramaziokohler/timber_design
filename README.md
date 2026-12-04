@@ -8,6 +8,7 @@ The `timber_design` distribution contains three top-level packages:
 |---|---|
 | [`timber_design_rules`](src/timber_design_rules) | Joint-rule workflow (`DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`, `JointRuleSolver`) |
 | [`timber_design_populator`](src/timber_design_populator) | `PanelPopulator`, populator agents, 2D connection solver (depends on `timber_design_rules`) |
+| [`timber_design_stairs`](src/timber_design_stairs) | `Stair` generator: straight, L and U stairs with housed, cut or mono stringers, treads, risers, landings, newels and handrails as compas_timber beams, joints and BTLx processings |
 | [`timber_design_gh`](src/timber_design_gh) | Grasshopper helpers and the sources of the **compas_timber** and **timber_arch** Yak packages |
 
 ## Installation

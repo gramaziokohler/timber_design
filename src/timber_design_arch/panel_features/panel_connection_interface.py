@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import Optional
 
 from compas.geometry import Frame
@@ -30,6 +32,28 @@ class InterfaceRole(StrEnum):
 
 
 class PanelConnectionInterface(PanelFeature):
+    """One panel's side of a :class:`~timber_design_arch.connections.PanelJoint`: the edge where it connects.
+
+    A panel joint creates one interface on each of its two panels.  A joint that builds a
+    connection detail does all cross-panel calculation itself and puts this panel's half,
+    ready to build, in the interface's ``detail_set``, so whatever populates the panel needs
+    no knowledge of the other panel.
+
+    Parameters
+    ----------
+    polyline : :class:`~compas.geometry.Polyline`
+        The edge face of the panel, in the coordinates of *frame*.
+    frame : :class:`~compas.geometry.Frame`
+        The interface frame, in the coordinates of the containing panel.
+    edge_index : int or None
+        Index of the panel outline segment the interface lies on.  ``None`` on the
+        cross panel of a T-joint, where the interface lies on a face, not an edge.
+    interface_role : :class:`InterfaceRole`, optional
+        The panel's role in the joint.
+    detail_set : object, optional
+        This panel's half of the joint's connection detail, see :class:`PanelFeature`.
+    """
+
     def __init__(
         self,
         polyline: Polyline,
@@ -42,7 +66,7 @@ class PanelConnectionInterface(PanelFeature):
         super(PanelConnectionInterface, self).__init__(frame=frame, panel_feature_type=PanelFeatureType.CONNECTION_INTERFACE, name=name, **kwargs)
         self._polyline = polyline
         self.edge_index = edge_index  # index of the edge in the plate outline where the interface is located
-        self.interface_role = interface_role if interface_role else InterfaceRole.NONE
+        self.interface_role = InterfaceRole(interface_role) if interface_role else InterfaceRole.NONE
 
     @property
     def __data__(self) -> dict:
@@ -69,9 +93,7 @@ class PanelConnectionInterface(PanelFeature):
         return self._polyline
 
     def __repr__(self) -> str:
-        return "PanelConnectionInterface({0})".format(
-            self.interface_role,
-        )
+        return "PanelConnectionInterface({0}, detail_set={1})".format(self.interface_role, type(self.detail_set).__name__ if self.detail_set is not None else None)
 
     def as_plane(self) -> Plane:
         """Returns the interface as a plane."""

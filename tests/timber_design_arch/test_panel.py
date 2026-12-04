@@ -22,7 +22,7 @@ from brep_mocks import make_single_face_brep
 
 @pytest.fixture
 def model():
-    """Create a basic TimberModel with two panels."""
+    """Create a basic ArchModel with two panels."""
 
     model = ArchModel()
 

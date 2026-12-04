@@ -577,6 +577,113 @@ def curve_to_compas_polyline(obj, closed=False):
     return polyline_to_compas(polyline)
 
 
+def add_panel_feature_definitions(ghenv, panel, definitions):
+    """Add the features of every definition that lies on *panel*, reporting problems on the component.
+
+    The panel's layers are not used: they may be set later, from the panel type (``CT: Populate Model``).
+
+    Parameters
+    ----------
+    ghenv : object
+        The component's ``ghenv``.
+    panel : :class:`timber_design_arch.elements.Panel`
+    definitions : list[:class:`timber_design_gh.panel_feature_helpers.PanelFeatureDefinition`]
+
+    Returns
+    -------
+    list[:class:`timber_design_arch.panel_features.PanelFeature`]
+        The added features.
+    """
+    from timber_design_gh.panel_feature_helpers import add_feature_definitions
+
+    if not definitions:
+        return []
+    added, skipped, messages = add_feature_definitions(panel, definitions)
+    for text in messages:
+        warning(ghenv.Component, text)
+    if skipped:
+        remark(ghenv.Component, "{} feature definition(s) do not lie on this panel and were skipped.".format(skipped))
+    return added
+
+
+def resolve_panel_type(ghenv, panel_type):
+    """The PanelType given to ``CT: Create Populator``, or ``None`` (with an error on the component).
+
+    Parameters
+    ----------
+    ghenv : object
+        The component's ``ghenv``.
+    panel_type : :class:`~timber_design_populator.PanelType`
+        From ``CT: Stud Wall Panel Type``, ``CT: Custom Panel Type`` or ``CT: Panel Type From JSON``.
+
+    Returns
+    -------
+    :class:`~timber_design_populator.PanelType` or None
+    """
+    from compas.data import json_dumps
+    from compas.data import json_loads
+    from timber_design_populator import PanelType
+
+    panel_type = getattr(panel_type, "Value", panel_type)
+    if isinstance(panel_type, PanelType):
+        return panel_type
+    if type(panel_type).__name__ == "PanelType" and hasattr(panel_type, "__data__"):
+        # made by a component that still holds an earlier import of the module (e.g. after the
+        # modules were reloaded): re-create it with the current classes
+        return json_loads(json_dumps(panel_type))
+    if panel_type is None:
+        error(ghenv.Component, "Give a panel type: from CT: Stud Wall Panel Type, CT: Custom Panel Type or CT: Panel Type From JSON.")
+    else:
+        error(ghenv.Component, "{!r} is not a PanelType: make one with a panel type component (a library type: CT: Panel Type From JSON).".format(panel_type))
+    return None
+
+
+def describe_panel_type(panel_type):
+    """A readable summary of *panel_type*: thickness, source, layers, agents and detail sets."""
+    lines = ["{} ({})".format(panel_type.name, "{} thick".format(panel_type.thickness) if panel_type.thickness else "fills the panel")]
+    if panel_type.reference:
+        lines.append("after: " + ", ".join(str(v) for v in panel_type.reference.values()))
+
+    def walk(defs, depth):
+        for d in defs:
+            extras = ", ".join("{}: {}".format(k, v) for k, v in sorted(d.attributes.items()))
+            text = "{}{} {} {}".format("  " * depth, d.name, d.thickness if d.thickness is not None else "(fill)", d.material or "")
+            lines.append((text + (" [{}]".format(extras) if extras else "")).rstrip())
+            walk(d.sublayer_defs, depth + 1)
+
+    walk(panel_type.layer_structure.layer_defs, 1)
+    for agent in panel_type.agents:
+        lines.append("  {} on {}".format(type(agent).__name__, agent.layer_path))
+    for feature_type, detail_set in panel_type.default_detail_sets.items():
+        lines.append("  {} -> {}".format(feature_type.__name__, type(detail_set).__name__))
+    return "\n".join(lines)
+
+
+def feature_defaults_by_type(defaults):
+    """Key populator default detail sets by the feature types they build.
+
+    A detail set declares ``FEATURE_TYPES`` (it may build several).  Later entries win for the
+    same type.
+
+    Parameters
+    ----------
+    defaults : list
+        Detail sets, e.g. from ``CT: Detail Agent Set``.
+
+    Returns
+    -------
+    dict[type, :class:`~timber_design_populator.detail_sets.DetailAgentSet`] or None
+    """
+    result = {}
+    for item in defaults or []:
+        item = getattr(item, "Value", item)  # CPython GH does not unwrap custom objects
+        if item is None:
+            continue
+        for feature_type in getattr(item, "FEATURE_TYPES", None) or ():
+            result[feature_type] = item
+    return result or None
+
+
 # ------------------------------------------------------------------
 # panel joint rules
 # ------------------------------------------------------------------
@@ -588,7 +695,8 @@ _PANEL_JOINT_STANDARD_ARGS = ("panel_a", "panel_b", "topology", "a_segment_index
 def panel_joint_classes(topology=None, max_element_count=None):
     """Concrete panel joints offered by the panel joint rule components, by class name.
 
-    Lists the joints of :mod:`timber_design_arch.connections`.
+    Lists the joints of :mod:`timber_design_arch.connections` (envelope only) and of
+    :mod:`timber_design_populator.panel_joints` (which also build a connection detail).
 
     Parameters
     ----------
@@ -602,19 +710,21 @@ def panel_joint_classes(topology=None, max_element_count=None):
     dict[str, type]
     """
     import timber_design_arch.connections as arch_connections
+    import timber_design_populator.panel_joints as detail_joints
     from timber_design_arch.connections import PanelJoint
 
     result = {}
-    for name in dir(arch_connections):
-        cls = getattr(arch_connections, name)
-        if not (isinstance(cls, type) and issubclass(cls, PanelJoint) and cls is not PanelJoint):
-            continue
-        supported = getattr(cls, "SUPPORTED_TOPOLOGY", 0)
-        if not supported or (topology is not None and supported != topology):
-            continue
-        if max_element_count is not None and getattr(cls, "MAX_ELEMENT_COUNT", 0) != max_element_count:
-            continue
-        result[cls.__name__] = cls
+    for module in (arch_connections, detail_joints):
+        for name in dir(module):
+            cls = getattr(module, name)
+            if not (isinstance(cls, type) and issubclass(cls, PanelJoint) and cls is not PanelJoint):
+                continue
+            supported = getattr(cls, "SUPPORTED_TOPOLOGY", 0)
+            if not supported or (topology is not None and supported != topology):
+                continue
+            if max_element_count is not None and getattr(cls, "MAX_ELEMENT_COUNT", 0) != max_element_count:
+                continue
+            result[cls.__name__] = cls
     return result
 
 

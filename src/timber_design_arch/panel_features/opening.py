@@ -84,7 +84,7 @@ class Opening(PanelFeature):
             raise FeatureApplicationError(panel_geometry, self.shape, f"Failed to apply opening to panel geometry: {e}")
 
     @classmethod
-    def from_outline_panel(cls, outline, panel, opening_type=None, project_horizontal=False, name=None):
+    def from_outline_panel(cls, outline, panel, opening_type=None, project_horizontal=False, name=None, detail_set=None):
         """Creates an opening from a single outline and a panel.
 
         The outline defined locally relative to the panel frame. The outline is projected
@@ -98,6 +98,8 @@ class Opening(PanelFeature):
             The panel in which the opening is located.
         name : str, optional
             The name of the opening.
+        detail_set : object, optional
+            How the opening is built, see :class:`PanelFeature`.
 
         Returns
         -------
@@ -130,7 +132,7 @@ class Opening(PanelFeature):
                 pts_b.append(Point(pt[0], pt[1], panel.thickness))
         pl_a = Polyline(pts_a).transformed(Transformation.from_frame(frame).inverse())
         pl_b = Polyline(pts_b).transformed(Transformation.from_frame(frame).inverse())
-        return cls(frame, pl_a, pl_b, opening_type=opening_type, name=name)
+        return cls(frame, pl_a, pl_b, opening_type=opening_type, name=name, detail_set=detail_set)
 
 
 class OpeningType(StrEnum):

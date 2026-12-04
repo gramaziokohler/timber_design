@@ -87,6 +87,9 @@ package-dir = { "" = "src" }
 include-package-data = true
 zip-safe = false
 
+[tool.setuptools.package-data]
+"timber_design_populator.panel_types" = ["data/*.json"]
+
 [tool.setuptools.dynamic]
 version = { attr = "timber_design_rules.__version__" }
 

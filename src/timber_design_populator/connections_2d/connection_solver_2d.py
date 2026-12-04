@@ -61,7 +61,7 @@ def aabb_overlap(a, b, tolerance: float = 0.0) -> bool:
 
     Parameters
     ----------
-    a, b : :class:`~timber_design.populators.Beam2D` or :class:`~timber_design.populators.populator_agents.LayerAgent`
+    a, b : :class:`~timber_design_populator.connections_2d.Beam2D` or :class:`~timber_design_populator.populator_agents.PopulatorAgent`
         Objects with an ``aabb`` attribute exposing ``xmin``, ``xmax``, ``ymin``, ``ymax``.
     tolerance : float
         Each AABB is expanded by this amount in every direction before the
@@ -147,9 +147,9 @@ class Beam2DSolverResult:
 
     Parameters
     ----------
-    beam_a : :class:`~timber_design.populators.Beam2D`
+    beam_a : :class:`~timber_design_populator.connections_2d.Beam2D`
         The first beam.  For ``TOPO_T``, this is always the *end* beam.
-    beam_b : :class:`~timber_design.populators.Beam2D`
+    beam_b : :class:`~timber_design_populator.connections_2d.Beam2D`
         The second beam.  For ``TOPO_T``, this is always the *body* beam.
     distance : float
         Separation between the blanks (0.0 when they overlap).
@@ -166,7 +166,7 @@ class Beam2DSolverResult:
 
     Attributes
     ----------
-    beam_a, beam_b : :class:`~timber_design.populators.Beam2D`
+    beam_a, beam_b : :class:`~timber_design_populator.connections_2d.Beam2D`
     distance : float
     topology : int
     location : :class:`~compas.geometry.Point`
@@ -206,7 +206,7 @@ class ConnectionSolver2D:
 
     Mirrors the interface of :class:`~compas_timber.connections.ConnectionSolver`
     but uses blank-outline containment and crossing tests on
-    :class:`~timber_design.populators.Beam2D` objects instead of 3D centerline distance.
+    :class:`~timber_design_populator.connections_2d.Beam2D` objects instead of 3D centerline distance.
 
     Parameters
     ----------
@@ -233,11 +233,11 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beams : list[:class:`~timber_design.populators.Beam2D`]
+        beams : list[:class:`~timber_design_populator.connections_2d.Beam2D`]
 
         Yields
         ------
-        tuple[:class:`~timber_design.populators.Beam2D`, :class:`~timber_design.populators.Beam2D`]
+        tuple[:class:`~timber_design_populator.connections_2d.Beam2D`, :class:`~timber_design_populator.connections_2d.Beam2D`]
         """
         for item_a, item_b in combinations(items, 2):
             if aabb_overlap(item_a, item_b, tolerance=self.max_distance):
@@ -247,7 +247,7 @@ class ConnectionSolver2D:
     # Topology classification
     # ------------------------------------------------------------------
 
-    def find_topology(self, beam_a, beam_b) -> Optional[Beam2DSolverResult]:
+    def find_topology(self, beam_a, beam_b, max_distance=None) -> Optional[Beam2DSolverResult]:
         """Return the 2D blank-overlap topology between *beam_a* and *beam_b*.
 
         Detection order:
@@ -256,7 +256,7 @@ class ConnectionSolver2D:
            long edge (``TOPO_FACE_FACE``).
         2. **Corner containment** — checks which end (start or end) of each
            beam is inside the other's blank via
-           :meth:`~timber_design.populators.Beam2D.contains_point`.
+           :meth:`~timber_design_populator.connections_2d.Beam2D.contains_point`.
         3. **Outline-outline intersections** — collects all segment crossings;
            end-cap crossings (indices 1 and 3) refine end detection for beams
            that only touch at their caps without corner overlap.
@@ -265,8 +265,8 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beam_a : :class:`~timber_design.populators.Beam2D`
-        beam_b : :class:`~timber_design.populators.Beam2D`
+        beam_a : :class:`~timber_design_populator.connections_2d.Beam2D`
+        beam_b : :class:`~timber_design_populator.connections_2d.Beam2D`
 
         Returns
         -------
@@ -280,34 +280,40 @@ class ConnectionSolver2D:
 
         # FACE_FACE: parallel beams on opposite sides of a shared long edge
         if abs(abs(dot_vectors(beam_a.frame.xaxis, beam_b.frame.xaxis)) - 1.0) < 1e-6:
-            perp_vec = beam_a.frame.yaxis
+            perp_vec = beam_a.footprint_frame.yaxis
             for ea, eb in product([beam_a.edge_a, beam_a.edge_b], [beam_b.edge_a, beam_b.edge_b]):
                 dist = distance_point_line(eb.start, ea)
                 if dist <= self.max_distance:
-                    dot_a = dot_vectors(Vector.from_start_end(ea.start, beam_a.frame.point), perp_vec)
-                    dot_b = dot_vectors(Vector.from_start_end(ea.start, beam_b.frame.point), perp_vec)
+                    dot_a = dot_vectors(Vector.from_start_end(ea.start, beam_a.footprint_frame.point), perp_vec)
+                    dot_b = dot_vectors(Vector.from_start_end(ea.start, beam_b.footprint_frame.point), perp_vec)
                     if dot_a * dot_b < 0:
                         dot_pts = [ea.start, ea.end, eb.start, eb.end]
                         return Beam2DSolverResult(
                             beam_a,
                             beam_b,
                             dist,
-                            JointTopology.TOPO_FACE_FACE,
+                            JointTopology.TOPO_UNKNOWN,  # TODO: change to TOPO_FACE_FACE once implemented
                             _average_point(dot_pts),
                             _dot_range(beam_a, dot_pts),
                             _dot_range(beam_b, dot_pts),
                         )
 
         # Corner containment: which end of each beam is at the joint?
-        b_contains_a_start = any(beam_b.contains_point(p) for p in (beam_a.edge_a.start, beam_a.edge_b.start))
-        b_contains_a_end = any(beam_b.contains_point(p) for p in (beam_a.edge_a.end, beam_a.edge_b.end))
-        a_contains_b_start = any(beam_a.contains_point(p) for p in (beam_b.edge_a.start, beam_b.edge_b.start))
-        a_contains_b_end = any(beam_a.contains_point(p) for p in (beam_b.edge_a.end, beam_b.edge_b.end))
+        # Use self.max_distance as tolerance so endpoints landing exactly on a face
+        # (e.g. after splitting) are not rejected by floating-point epsilon.
+        tol = max_distance or self.max_distance
+        b_contains_a_start = any(beam_b.contains_point(p, tolerance=tol) for p in (beam_a.edge_a.start, beam_a.edge_b.start))
+        b_contains_a_end = any(beam_b.contains_point(p, tolerance=tol) for p in (beam_a.edge_a.end, beam_a.edge_b.end))
+        a_contains_b_start = any(beam_a.contains_point(p, tolerance=tol) for p in (beam_b.edge_a.start, beam_b.edge_b.start))
+        a_contains_b_end = any(beam_a.contains_point(p, tolerance=tol) for p in (beam_b.edge_a.end, beam_b.edge_b.end))
 
-        if b_contains_a_start and b_contains_a_end:
-            raise ValueError("Both ends of a beam are inside another: {!r} / {!r}".format(beam_a, beam_b))
-        if a_contains_b_start and a_contains_b_end:
-            raise ValueError("Both ends of a beam are inside another: {!r} / {!r}".format(beam_b, beam_a))
+        # A beam swallowed whole by another is a degenerate leftover (e.g. a stud stub
+        # shorter than the plate it lands in), not a joint: neither end can be named as
+        # "the" end at the joint, so there is no topology to report.  Decline the pair
+        # rather than raising — one stub must not abort the whole panel's joining pass.
+        if (b_contains_a_start and b_contains_a_end) or (a_contains_b_start and a_contains_b_end):
+            return None
+
         beam_a_end: Optional[BeamEnd] = None
         if b_contains_a_start:
             beam_a_end = BeamEnd.START
@@ -325,7 +331,7 @@ class ConnectionSolver2D:
         points: list[Point] = []
         for i, seg_a in enumerate(beam_a.blank_outline.lines):
             for j, seg_b in enumerate(beam_b.blank_outline.lines):
-                result = intersection_segment_segment(seg_a, seg_b)
+                result = intersection_segment_segment(seg_a, seg_b, tol=tol)
                 if result[0]:
                     points.append(Point(*result[0]))
                     if beam_a_end is None:
@@ -381,7 +387,7 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beam : :class:`~timber_design.populators.Beam2D`
+        beam : :class:`~timber_design_populator.connections_2d.Beam2D`
         outline : :class:`~compas.geometry.Polyline`
         limit_to_segments : bool
             When ``False``, the long blank edges are treated as infinite lines
@@ -499,7 +505,7 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beam : :class:`~timber_design.populators.Beam2D`
+        beam : :class:`~timber_design_populator.connections_2d.Beam2D`
         outlines : list[:class:`~compas.geometry.Polyline` or None]
             Boundary outlines to extend toward.  ``None`` entries are skipped.
         only_start : bool
@@ -561,7 +567,7 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beams : list[:class:`~timber_design.populators.Beam2D`]
+        beams : list[:class:`~timber_design_populator.connections_2d.Beam2D`]
 
         Returns
         -------
@@ -582,7 +588,7 @@ class ConnectionSolver2D:
 
         Parameters
         ----------
-        beams : list[:class:`~timber_design.populators.Beam2D`]
+        beams : list[:class:`~timber_design_populator.connections_2d.Beam2D`]
 
         Returns
         -------

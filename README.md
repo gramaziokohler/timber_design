@@ -6,9 +6,9 @@ The `timber_design` distribution contains four top-level packages:
 
 | Package | Contents |
 |---|---|
-| [`timber_design_arch`](src/timber_design_arch) | Architectural elements: `Panel`, `Layer`/`LayerStructure`, panel features (`Opening`) and panel joints, plus `ArchModel` |
+| [`timber_design_arch`](src/timber_design_arch) | Architectural elements: `Panel`, `Layer`/`LayerStructure`, panel features (`Opening`, `MEPPenetration`, `LinearService`, `Niche`) and panel joints, plus `ArchModel` |
 | [`timber_design_rules`](src/timber_design_rules) | Joint-rule workflow (`DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`, `JointRuleSolver`) |
-| [`timber_design_populator`](src/timber_design_populator) | 2D connection solver (`connections_2d`) |
+| [`timber_design_populator`](src/timber_design_populator) | `PanelPopulator`, populator agents, 2D connection solver (depends on `timber_design_rules`) |
 | [`timber_design_gh`](src/timber_design_gh) | Grasshopper helpers and the sources of the **compas_timber** and **timber_arch** Yak packages |
 
 ## Installation
@@ -20,7 +20,7 @@ pip install timber_design
 ```
 
 In Rhino 8, install the `compas_timber` package (core components) from the Package Manager, and additionally
-`timber_arch` for the panel components (panels and panel joint rules). `timber_arch` requires `compas_timber`.
+`timber_arch` for the panel components (panels, layer structures, features, panel joints and the populator). `timber_arch` requires `compas_timber`.
 
 To install the latest version for development, do:
 

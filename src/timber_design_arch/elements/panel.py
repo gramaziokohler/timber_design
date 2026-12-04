@@ -40,6 +40,7 @@ from timber_design_arch.panel_features import OpeningType
 from timber_design_arch.panel_features import PanelFeatureType
 
 from .layer import Layer
+from .layer import LayerRole
 from .layer import LayerStructure
 
 
@@ -274,23 +275,34 @@ class Panel(RigidPlacement, Element):
             return [c for c in self.children if isinstance(c, Layer)]
         return self._root_layers
 
+    def layer_for_role(self, role):
+        """The root layer with *role* in this panel's :attr:`layer_structure`, or ``None``.
+
+        Parameters
+        ----------
+        role : :class:`~timber_design_arch.elements.LayerRole` | str
+
+        Returns
+        -------
+        :class:`~timber_design_arch.elements.Layer` or None
+        """
+        path = self._layer_structure.get_path_for_role(role)
+        return self._get_layer_at_path(path) if path is not None else None
+
     @property
     def exterior_layer(self):
-        """The layer named ``"exterior"`` in this panel's :attr:`layer_structure`, or ``None``."""
-        path = self._layer_structure.get_path_for_name("exterior")
-        return self._get_layer_at_path(path) if path is not None else None
+        """The root layer with role :attr:`LayerRole.EXTERIOR`, or ``None``."""
+        return self.layer_for_role(LayerRole.EXTERIOR)
 
     @property
     def core_layer(self):
-        """The layer named ``"core"`` in this panel's :attr:`layer_structure`, or ``None``."""
-        path = self._layer_structure.get_path_for_name("core")
-        return self._get_layer_at_path(path) if path is not None else None
+        """The root layer with role :attr:`LayerRole.CORE`, or ``None``."""
+        return self.layer_for_role(LayerRole.CORE)
 
     @property
     def interior_layer(self):
-        """The layer named ``"interior"`` in this panel's :attr:`layer_structure`, or ``None``."""
-        path = self._layer_structure.get_path_for_name("interior")
-        return self._get_layer_at_path(path) if path is not None else None
+        """The root layer with role :attr:`LayerRole.INTERIOR`, or ``None``."""
+        return self.layer_for_role(LayerRole.INTERIOR)
 
     def _get_layer_at_path(self, path):
         """Navigate the layer tree by index tuple and return the matching layer."""

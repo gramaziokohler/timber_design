@@ -38,12 +38,12 @@ GH_TARGETS = {
     },
 }
 # earlier target names, still accepted
-GH_TARGET_ALIASES = {"core": "compas_timber"}
+GH_TARGET_ALIASES = {"core": "compas_timber", "populator": "timber_arch"}
 
 # where older installs put the components, inside the UserObjects folder; removed on install
 OLD_USEROBJECTS_SUBFOLDER = "timber_design"
 # components that were removed from the sources; an install deletes copies left over from older installs
-GH_REMOVED_COMPONENTS = set()
+GH_REMOVED_COMPONENTS = {"CT_Feature_Agent", "CT_Detail_Agent"}
 
 # components that manage their own pinned `# r:` header and must not be touched
 GH_HEADER_SKIP = {"CT_Install"}
@@ -166,7 +166,7 @@ def install_gh_components(ctx, target="all", userobjects_folder=None, build=True
             stale.unlink()
             print("Removed old copy: {}".format(stale.name))
     old_folder = Path(userobjects_folder) / OLD_USEROBJECTS_SUBFOLDER
-    for old in ["core"] + list(GH_TARGETS):
+    for old in ["core", "populator"] + list(GH_TARGETS):
         if (old_folder / old).is_dir():
             shutil.rmtree(old_folder / old)
             print("Removed old install folder: {}".format(old_folder / old))

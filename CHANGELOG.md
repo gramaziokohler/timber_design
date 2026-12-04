@@ -23,6 +23,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added a `compas_pb` plugin that makes protobuf serialization of `timber_design_arch` types raise, instead of writing them as their compas_timber base classes. JSON serialization is unaffected.
 * Added `invoke install-gh-components`, which builds the components and installs each Yak package into its own folder, `UserObjects/compas_timber` and `UserObjects/timber_arch`.
 * Added `manage_cpython_dynamic_output_params`, `panel_joint_classes`, `panel_joint_flag_names` and `kwargs_by_input_name` GH helpers.
+* Added `PanelType` (`timber_design_populator.panel_types`): a named, panel-agnostic buildup bundling a `LayerStructure`, the panel-wide agents that build each layer (by layer path, name or role), default detail sets and populator settings, with a `reference` and source-stated `attributes`. `apply(panel)` sets the panel's cross-section; `populator(panel, ...)` builds a `PanelPopulator`. JSON round-trip, `save_panel_type()` / `load_panel_type()`.
+* Added `stud_wall_layers()` and the `exterior_sheeting_thickness` / `interior_sheeting_thickness` parameters of `stud_wall_type()`: a stud wall cross-section of sheeting and a core that fills the rest.
+* Added the dataholz.eu panel types as JSON files (`timber_design_populator/panel_types/data/`), loaded by name with `load_panel_type()` and listed by `list_panel_type_files()`; `write_panel_type_files()` regenerates them from their factories.
+* Added a panel type library: `stud_wall` and, after dataholz.eu, `awrhho05b`, `awrhhi01a`, `awmhhi01a` (`get_panel_type()`, `list_panel_types()`), plus `stud_wall_type()` and `framed_detail_sets()`.
+* Added `BoardAgent`: parallel members (battens, cladding, joists) at an on-centre spacing in any in-plane `direction`, on a grid anchored at the panel origin, clipped to the layer outline, with a per-instance `category`.
+* Added `CutThroughDetailSet`: openings and penetrations cut through every layer with no framing, for solid timber cores.
+* Added `material` and `attributes` to `LayerDefinition`; layers built from a definition carry them in their `attributes`.
+* Added the GH panel type components `CT: Stud Wall Panel Type`, `CT: Custom Panel Type` and `CT: Panel Type From JSON`, and `CT: Create Populator` (panel and panel type in, the populator out), and material inputs on `CT: Panel Layer Definition` and `CT: Subdivide Layer`. `CT: Layer Agent` converts vector inputs (a `BoardAgent`'s direction).
+* Added a generic panel-populator subsystem (`timber_design_populator`) that frames any `Panel` cross-section with beams and plates. `PanelPopulator` drives its agents through modify layers / generate / extend / split / cull / machine / join stages. Every agent is a `PopulatorAgent` with element and trimming layer paths (`layer=` sets both), one generation hook (`generate_elements_for_layer(layer)`) and a `priority` (lower runs first; equal priorities keep the given order). Panel-wide agents (one module each): `EdgeAgent`, `StudAgent`, `PlateAgent`, `LayerBoundaryAgent`.
+* Added `FasciaEdgeAgent`: an `EdgeAgent` that puts an angled fascia (`FasciaBeam`) on every sloped panel edge, rotated so one face lies on the edge plane and higher than the layer is thick; studs butted against it get angled jack rafter cuts from the usual rules. `flush_cuts=True` trims the fascia flush with the layer's faces with longitudinal cuts.
+* Added `Beam2D.footprint_frame` / `footprint_width`: the 2D connection logic works on a beam's section in the panel plane, so a beam rotated about its axis (`FasciaBeam`) takes part in topology finding, splitting and extension.
+* Added `stud_panel()` factory (`timber_design_populator.stud_panel`) that builds a `PanelPopulator` for a stud-framed wall from the panel's `exterior` / `core` / `interior` layers.
+* Added per-agent joint rules (`internal_joint_overrides`, `external_joint_overrides`, `composite_joint_overrides`; an override replaces the default with the same topology and categories, otherwise it is added) and panel-level fallback rules (`joint_rule_overrides`) on `PanelPopulator` / `stud_panel()`.
+* Added `max_distance` to `PanelPopulator` / `stud_panel()`, bounding the gap for all joint candidate finding and creation in `join_elements()`.
+* Added `PopulatorAgent.clone()` and `PopulatorAgent.beam_width()`. A missing beam width now raises a `ValueError` naming the agent and category.
+* Added `Beam2D.to_beam()` (in-place conversion to a plain `Beam`) and `AABB2D.aabb`.
+* Added GH components for the panel-populator workflow: `CT: Panel Layer Definition`, `CT: Subdivide Layer`, `CT: Decompose LayerStructure`, `CT: Layer Agent`, `CT: Detail Agent Set`, `CT: Stud Panel`, `CT: Panel Populator`, `CT: Populate Model`.
+* Added `CT: Filter Display` GH component to filter and display model elements by layer path or group.
+* Added `CT: Panel Viewer` GH component: like `CT: Filter Display`, but resolves `group_filter` elements in the model by guid and lays each group out at world XY in group space, with the corner of its trimmed outline at the origin.
+* Added `layer_structure` input to `CT: Panel` to attach a `LayerStructure` to the panel.
+* Added `CT: Panel Opening`, `CT: Panel MEP Penetration`, `CT: Panel Niche` and `CT: Panel Linear Service` GH components, which output world-space panel feature definitions.
+* Added `ServiceDrillingDetailAgent` and `ServiceNotchDetailAgent`: drill, or lap-notch from a given side, every core beam a service path crosses, and report oversized holes (> 40% of the beam depth) and notches (> 25%) as feature errors.
+* Added the `PopulatorAgent.machine_element()` hook, called by `PanelPopulator` after splitting and culling.
+* Added a `features` input to `CT: Panel`, `CT: Panel From Outline`, `CT: Panel From Brep`, `CT: Panel From Frame And Dimensions` and `CT: Panel From Top Bottom`. Each panel adds the feature definitions that lie on it, so one list can go to every panel.
+* Added detail sets (`timber_design_populator.detail_sets`, one module per set). Every panel feature is built by exactly one detail set: `feature.detail_set`, or else the populator's default for its type (`default_detail_sets`). A set reads the feature and the panel's layers and expands into detail agents with explicit inputs on every `populate_elements()`. The built-in sets are one possible way to build a feature, not the only one: `FramedOpeningDetailSet` (with `cut_offsets` per layer role), `FramedPenetrationDetailSet`, `FramedNicheDetailSet` and `LinearServiceDetailSet(mode="drilling" | "notching")`, the `stud_panel()` defaults. New behaviour is a new detail agent; a new combination of agents is a new detail set; a new connection detail is a new panel joint / detail set pair.
+* Added the detail agents `VoidFramingDetailAgent` (frames a void: header, king/jack studs, optional sill, door bottom-plate handling) and `LayerCutDetailAgent` (cuts one layer and its sublayers: splits and removes beams such as battens inside the cut, and cuts plates through, by a prism, or as a blind pocket). Detail agents (`IS_DETAIL = True`) take explicit inputs and are created by detail sets; given to `PanelPopulator(agents=...)` they are skipped and reported.
+* Added the `CT: Detail Agent Set` GH component (lists the feature detail sets), and the `feature_defaults_by_type()` GH helper that keys `default_detail_sets` by the feature types a set builds.
+* Added `PanelFeature.detail_set` (e.g. `Opening.from_outline_panel(..., detail_set=FramedOpeningDetailSet(header_width=200))`). Every `PanelPopulator` expands a clone of it in place of its default for the feature's type.
+* Added connection details built by panel joints (`timber_design_populator.panel_joints`, one module per joint): `LGenericPanelJoint` (flags `stagger_layers`, `backing_studs`, `backing_stud_width`, `backing_stud_inset`) and `TGenericPanelJoint` (flags `backing_studs`, `backing_stud_width`, `backing_stud_inset`). The joint does all cross-panel calculation with both panels in view and gives each panel's `PanelConnectionInterface` its half as an `LGenericPanelJointDetailSet` / `TGenericPanelJointDetailSet`, in that panel's local frame, so each populator still knows only its own panel. `PanelConnectionInterface` carries its edge, `interface_role` (`MAIN` / `CROSS` on butt joints) and `detail_set`.
+* Added `LayerStructure.resolve(thickness)` and `LayerSlot`: a layer structure's slots at absolute offsets, without building layers.
+* Added `LayerExtensionDetailAgent` (priority -100: moves layer edges onto given planes before anything is generated; two details moving the same layer edge are reported, and the later one by priority wins) and `BackingStudDetailAgent` (studs on given lines; merges studs closer than one width, drops one next to a parallel panel edge, and removes parallel overlapping regular studs).
+* Added the `PopulatorAgent.modify_layers()` hook, called by `PanelPopulator` before element generation; the populator applies the extension planes agents set there.
+* The panel joint rule GH components list the joints of `timber_design_arch.connections` and `timber_design_populator.panel_joints`, and offer a joint's flags (e.g. `backing_studs`) as inputs, mapped by name. Added a `detail_set` input to `CT: Panel Opening`, `CT: Panel MEP Penetration`, `CT: Panel Niche` and `CT: Panel Linear Service`.
+* `timber_design_populator.populator_agents`, `.detail_sets` and `.panel_joints` export their classes, so agents, sets and joints serialize; layer paths that come back from JSON as lists become tuples.
+* Grasshopper tabs: the core components are under `COMPAS Timber`, the panel components under `Timber Arch`, each with contiguous, renumbered subcategories (`COMPAS Timber`: Installation, Elements, Fasteners, Beam Joint Rules, Plate Joint Rules, Features, Model, Show, Fabrication, Utils; `Timber Arch`: Panels, Layers, Features, Panel Joint Rules, Populator, Model).
+* Added an optional `orientation` input (the panel's local y-axis) to `CT: Panel From Brep`, `CT: Panel From Outline` and `CT: Panel From Top Bottom`, like `CT: Panel`'s.
+* Added the "Populating Panels" user guide, the `timber_design_populator` API page and contributor class diagrams to the docs.
+* Added `LayerRole`, and the `MEPPenetration`, `LinearService` and `Niche` panel features (`timber_design_arch.panel_features`).
 
 ### Changed
 
@@ -37,12 +75,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * `CT: ShowJointTypes` places labels at `joint.location`.
 * Replaced `invoke build-cpython-ghuser-components` / `yakerize` with `invoke build-gh-components`, `update-gh-headers` and `yakerize-gh`, each taking `--target compas_timber|timber_arch`.
 * Bumped the `compas_timber` dependency to `>=3.0, <4.0` and pinned `compas >=2.15.1, <2.16`, `compas_model == 0.9.2`, `compas_brep >= 0.3.1` and `compas_pb >= 1.2.0, < 2.0`.
+* `CT: Panel Viewer` no longer re-runs `process_joinery()` on the model it displays: re-running the panel joints reset every layer's edges to the panel envelope, so populated layers (e.g. the corner stagger of `LGenericPanelJoint`) were shown unextended.
+* `PanelPopulator(panel, panel_type)` takes the panel and a `PanelType` only: the type supplies the agents, default detail sets, standard beam width, joint rule overrides, max distance and layer structure (`populator.panel_type`). For a populator without a predefined type, make one from the panel's layer structure: `PanelType(name, panel.layer_structure, agents=[...])`. `PanelType.populator(panel)` no longer takes overrides; use `PanelType.derive(...)` for a variant.
+* `LayerCutDetailAgent` removes every piece of a beam that overlaps its cut, not only pieces whose centerline midpoint lies inside it: a board or batten straddling an opening edge (the edge running inside its width) no longer runs across the opening. Applies in any board direction.
+* GH panel feature definitions no longer read the panel's layers: outlines go on the panel faces (niches) or mid-plane (services), and `FramedNicheDetailSet` and `LinearServiceDetailSet` project them onto the actual layers. A panel can get its layers after its features.
+* `StudAgent` is now a `BoardAgent` of category `"stud"` (same parameters, placement and output); `stud_panel()` builds the `stud_wall` panel type for the panel's layers.
+* `LayerBoundaryAgent`'s boundary is available as `layer_outer_boundary(layer)`.
+* `ConnectionSolver2D.find_topology` gained a `max_distance` parameter used as the containment tolerance, and returns `None` instead of raising when one beam lies entirely inside another.
+* `ConnectionSolver2D.find_topology` reports face-to-face overlaps as `TOPO_UNKNOWN` until `TOPO_FACE_FACE` is supported downstream.
+* Fixed `Beam2D.get_beam_segment` applying a parented beam's parent transformation twice, which offset segments along the panel normal.
+* `CT: Model` adds each panel's layers to the model (and resets them on every solve), so `CT: Populate Model` finds them.
+* `PanelPopulator` binds and expands the features' detail sets at the start of every `populate_elements()`, so joint-generated interfaces and the model copy in `CT: Populate Model` are picked up.
+* `CT: Populate Model` recreates the panel joints' connection interfaces on its model copy.
+* `PanelPopulator.populate_elements()` starts a fresh `debug_info`, so errors no longer accumulate across Grasshopper solves.
+* MEP penetrations and niches are framed like a window, with a sill (`FramedPenetrationDetailSet`, `FramedNicheDetailSet`).
+* A `Niche` without a `depth` goes through the side layer and the framing layer.
+* Removed the `openings` curve input from `CT: Panel`, `CT: Panel From Outline`, `CT: Panel From Frame And Dimensions` and `CT: Panel From Top Bottom`. Openings are features now: define them with `CT: Panel Opening` and connect them to `features`.
+* `Panel.exterior_layer` / `core_layer` / `interior_layer` look layers up by `LayerRole` (`Panel.layer_for_role()`) instead of by name. A root `LayerDefinition` named after a role gets that role.
+* The `invoke` GH tasks also accept `populator` as an alias for `timber_arch`.
 
 ### Removed
 
 * Removed the old wall populator modules (`wall_details.py`, `wall_from_surface.py`, `wall_populator.py`).
 * `ContainerDefinition` class (dead code).
 * `max_cluster_size` parameter from `get_clusters_from_model`.
+* Removed the `CT: Panel Populator` and `CT: Stud Panel` GH components: build a panel type (`CT: Custom Panel Type`, `CT: Stud Wall Panel Type`) and use `CT: Create Populator`.
+* Removed the `layer_structure` input of `CT: Panel`: layers come from the panel type (`CT: Create Populator`).
+* Removed the panel-specific code from `CT: Model`: panels enter the model without layers; `CT: Populate Model` gives each its panel type's layers (`PanelPopulator.layer_structure`) before re-running the panel joints and populating.
+* `PanelLLayerButtJoint`. Use `LGenericPanelJoint` (`stagger_layers=True` by default); the populator now does the layer stagger.
+* `instance_feature_configs` from `stud_panel()` and `CT: Stud Panel`: give the feature a `detail_set` instead.
 
 
 ## [0.3.1] 2026-07-09

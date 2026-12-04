@@ -3,6 +3,7 @@ from compas_timber.connections import PlateLButtJoint
 from compas_timber.connections import PlateTButtJoint
 
 from timber_design_arch.elements import Panel
+from timber_design_arch.panel_features import InterfaceRole
 
 from .panel_joint import PanelJoint
 
@@ -11,6 +12,7 @@ class PanelLButtJoint(PanelJoint, PlateLButtJoint):
     """Creates a plate-to-plate butt-joint connection."""
 
     SUPPORTED_TOPOLOGY = JointTopology.TOPO_EDGE_EDGE
+    INTERFACE_ROLES = (InterfaceRole.MAIN, InterfaceRole.CROSS)
 
     @property
     def main_panel(self) -> Panel:
@@ -30,6 +32,7 @@ class PanelTButtJoint(PanelJoint, PlateTButtJoint):
     """Creates a plate-to-plate butt-joint connection."""
 
     SUPPORTED_TOPOLOGY = JointTopology.TOPO_EDGE_FACE
+    INTERFACE_ROLES = (InterfaceRole.MAIN, InterfaceRole.CROSS)
 
     @property
     def main_panel(self) -> Panel:

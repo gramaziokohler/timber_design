@@ -9,6 +9,7 @@ from compas_timber.connections import JointTopology
 from compas_timber.connections import PlateJoint
 
 from timber_design_arch.elements import Panel
+from timber_design_arch.panel_features import InterfaceRole
 from timber_design_arch.panel_features import PanelConnectionInterface
 
 
@@ -50,12 +51,14 @@ class PanelJoint(PlateJoint):
         The second plate.
     panels : tuple of :class:`timber_design_arch.elements.Panel`
         The panels that are connected.
-    interface_a : :class:`compas.geometry.PlanarSurface`
-        The interface surface of panel_a where it meets panel_b.
-    interface_b : :class:`compas.geometry.PlanarSurface`
-        The interface surface of panel_b where it meets panel_a.
+    interface_a : :class:`~timber_design_arch.panel_features.PanelConnectionInterface`
+        The interface of panel_a where it meets panel_b.
+    interface_b : :class:`~timber_design_arch.panel_features.PanelConnectionInterface`
+        The interface of panel_b where it meets panel_a.
 
     """
+
+    INTERFACE_ROLES = (InterfaceRole.NONE, InterfaceRole.NONE)  # roles of panel_a's and panel_b's interfaces
 
     @property
     def __data__(self) -> dict:
@@ -105,11 +108,7 @@ class PanelJoint(PlateJoint):
         frame_a = Frame.from_points(a_interface_polyline.points[0], a_interface_polyline.points[1], a_interface_polyline.points[-2])
         if dot_vectors(frame_a.normal, Vector.from_start_end(self.b_planes[1].point, self.b_planes[0].point)) < 0:
             frame_a = Frame.from_points(a_interface_polyline.points[1], a_interface_polyline.points[0], a_interface_polyline.points[2])
-        interface_a = PanelConnectionInterface(
-            a_interface_polyline.transformed(Transformation.from_frame(frame_a).inverse()),
-            frame_a.transformed(self.panel_a.modeltransformation.inverse()),
-            self.a_segment_index,
-        )
+        interface_a = self._create_interface(self.panel_a, self.panel_b, a_interface_polyline, frame_a, self.a_segment_index, self.INTERFACE_ROLES[0])
 
         if self.b_segment_index is None:  # panel_b is the cross panel and therefor has no edge index
             b_interface_polyline = Polyline(a_interface_polyline[::-1])
@@ -118,12 +117,17 @@ class PanelJoint(PlateJoint):
         frame_b = Frame.from_points(b_interface_polyline.points[0], b_interface_polyline.points[1], b_interface_polyline.points[-2])
         if dot_vectors(frame_b.normal, Vector.from_start_end(self.b_planes[0].point, self.b_planes[1].point)) < 0:
             frame_b = Frame.from_points(b_interface_polyline.points[1], b_interface_polyline.points[0], b_interface_polyline.points[2])
-        interface_b = PanelConnectionInterface(
-            b_interface_polyline.transformed(Transformation.from_frame(frame_b).inverse()),
-            frame_b.transformed(self.panel_b.modeltransformation.inverse()),
-            self.b_segment_index,
-        )
+        interface_b = self._create_interface(self.panel_b, self.panel_a, b_interface_polyline, frame_b, self.b_segment_index, self.INTERFACE_ROLES[1])
         return interface_a, interface_b
+
+    def _create_interface(self, panel, partner, polyline, frame, edge_index, role) -> PanelConnectionInterface:
+        """Create *panel*'s interface from its world-space edge face *polyline* and *frame*."""
+        return PanelConnectionInterface(
+            polyline.transformed(Transformation.from_frame(frame).inverse()),
+            frame.transformed(panel.modeltransformation.inverse()),
+            edge_index,
+            interface_role=role,
+        )
 
     def add_features(self) -> None:
         assert self.panel_a is not None

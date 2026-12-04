@@ -27,14 +27,28 @@ class PanelFeatureType(StrEnum):
 
 
 class PanelFeature(Element, ABC):
-    def __init__(self, frame: Frame, panel_feature_type: Union[PanelFeatureType, str] = PanelFeatureType.NONE, **kwargs) -> None:
+    """Base class of the features of a :class:`~timber_design_arch.elements.Panel`.
+
+    Parameters
+    ----------
+    frame : :class:`~compas.geometry.Frame`
+        The feature's frame, in the coordinates of the containing panel.
+    panel_feature_type : :class:`PanelFeatureType` | str, optional
+    detail_set : object, optional
+        How this feature is built, e.g. a populator detail set.  Opaque here: whatever builds
+        the panel (e.g. a populator) uses it in place of its own default for the feature's type.
+    """
+
+    def __init__(self, frame: Frame, panel_feature_type: Union[PanelFeatureType, str] = PanelFeatureType.NONE, detail_set=None, **kwargs) -> None:
         super(PanelFeature, self).__init__(transformation=Transformation.from_frame(frame), **kwargs)
         self.panel_feature_type = panel_feature_type
+        self.detail_set = detail_set
 
     @property
     def __data__(self) -> dict:
         data = super(PanelFeature, self).__data__
         data["frame"] = Frame.from_transformation(data.pop("transformation"))
+        data["detail_set"] = self.detail_set
         return data
 
     @property

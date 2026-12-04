@@ -348,7 +348,7 @@ def test_get_leaf_layers_default_core(flat_panel):
 
 
 # ---------------------------------------------------------------------------
-# 13. TimberModel.layers
+# 13. ArchModel.layers
 # ---------------------------------------------------------------------------
 
 
@@ -467,7 +467,7 @@ def test_layer_json_roundtrip(flat_panel):
 
 
 # ---------------------------------------------------------------------------
-# 19. JSON round-trip of a Panel with layers inside a TimberModel
+# 19. JSON round-trip of a Panel with layers inside a ArchModel
 # ---------------------------------------------------------------------------
 
 

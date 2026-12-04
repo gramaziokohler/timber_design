@@ -34,15 +34,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added a generic panel-populator subsystem (`timber_design_populator`) that frames any `Panel` cross-section with beams and plates. `PanelPopulator` drives its agents through modify layers / generate / extend / split / cull / machine / join stages. Every agent is a `PopulatorAgent` with element and trimming layer paths (`layer=` sets both), one generation hook (`generate_elements_for_layer(layer)`) and a `priority` (lower runs first; equal priorities keep the given order). Panel-wide agents (one module each): `EdgeAgent`, `StudAgent`, `PlateAgent`, `LayerBoundaryAgent`.
 * Added `FasciaEdgeAgent`: an `EdgeAgent` that puts an angled fascia (`FasciaBeam`) on every sloped panel edge, rotated so one face lies on the edge plane and higher than the layer is thick; studs butted against it get angled jack rafter cuts from the usual rules. `flush_cuts=True` trims the fascia flush with the layer's faces with longitudinal cuts.
 * Added `Beam2D.footprint_frame` / `footprint_width`: the 2D connection logic works on a beam's section in the panel plane, so a beam rotated about its axis (`FasciaBeam`) takes part in topology finding, splitting and extension.
-* Added `stud_panel()` factory (`timber_design_populator.stud_panel`) that builds a `PanelPopulator` for a stud-framed wall from the panel's `exterior` / `core` / `interior` layers.
+* Added `stud_panel()` factory (`timber_design_populator.panel_types`, also importable from `timber_design_populator`) that builds a `PanelPopulator` for a stud-framed wall from the panel's `exterior` / `core` / `interior` layers.
 * Added per-agent joint rules (`internal_joint_overrides`, `external_joint_overrides`, `composite_joint_overrides`; an override replaces the default with the same topology and categories, otherwise it is added) and panel-level fallback rules (`joint_rule_overrides`) on `PanelPopulator` / `stud_panel()`.
 * Added `max_distance` to `PanelPopulator` / `stud_panel()`, bounding the gap for all joint candidate finding and creation in `join_elements()`.
 * Added `PopulatorAgent.clone()` and `PopulatorAgent.beam_width()`. A missing beam width now raises a `ValueError` naming the agent and category.
 * Added `Beam2D.to_beam()` (in-place conversion to a plain `Beam`) and `AABB2D.aabb`.
-* Added GH components for the panel-populator workflow: `CT: Panel Layer Definition`, `CT: Subdivide Layer`, `CT: Decompose LayerStructure`, `CT: Layer Agent`, `CT: Detail Agent Set`, `CT: Stud Panel`, `CT: Panel Populator`, `CT: Populate Model`.
+* Added GH components for the panel-populator workflow: `CT: Panel Layer Definition`, `CT: Subdivide Layer`, `CT: Decompose LayerStructure`, `CT: Layer Agent`, `CT: Detail Agent Set`, `CT: Populate Model`.
 * Added `CT: Filter Display` GH component to filter and display model elements by layer path or group.
 * Added `CT: Panel Viewer` GH component: like `CT: Filter Display`, but resolves `group_filter` elements in the model by guid and lays each group out at world XY in group space, with the corner of its trimmed outline at the origin.
-* Added `layer_structure` input to `CT: Panel` to attach a `LayerStructure` to the panel.
 * Added `CT: Panel Opening`, `CT: Panel MEP Penetration`, `CT: Panel Niche` and `CT: Panel Linear Service` GH components, which output world-space panel feature definitions.
 * Added `ServiceDrillingDetailAgent` and `ServiceNotchDetailAgent`: drill, or lap-notch from a given side, every core beam a service path crosses, and report oversized holes (> 40% of the beam depth) and notches (> 25%) as feature errors.
 * Added the `PopulatorAgent.machine_element()` hook, called by `PanelPopulator` after splitting and culling.
@@ -99,11 +98,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Removed the old wall populator modules (`wall_details.py`, `wall_from_surface.py`, `wall_populator.py`).
 * `ContainerDefinition` class (dead code).
 * `max_cluster_size` parameter from `get_clusters_from_model`.
-* Removed the `CT: Panel Populator` and `CT: Stud Panel` GH components: build a panel type (`CT: Custom Panel Type`, `CT: Stud Wall Panel Type`) and use `CT: Create Populator`.
-* Removed the `layer_structure` input of `CT: Panel`: layers come from the panel type (`CT: Create Populator`).
 * Removed the panel-specific code from `CT: Model`: panels enter the model without layers; `CT: Populate Model` gives each its panel type's layers (`PanelPopulator.layer_structure`) before re-running the panel joints and populating.
 * `PanelLLayerButtJoint`. Use `LGenericPanelJoint` (`stagger_layers=True` by default); the populator now does the layer stagger.
-* `instance_feature_configs` from `stud_panel()` and `CT: Stud Panel`: give the feature a `detail_set` instead.
 
 
 ## [0.3.1] 2026-07-09

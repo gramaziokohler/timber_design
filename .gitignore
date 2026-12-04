@@ -124,6 +124,7 @@ temp/**
 src/.build/**
 
 data/
+!src/timber_design_populator/panel_types/data/
 
 *.tar.gz
 

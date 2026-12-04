@@ -1,0 +1,344 @@
+{
+    "data": {
+        "agents": [
+            {
+                "data": {
+                    "board_width": 146,
+                    "category": "cladding",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "4e380a4d-e510-46f4-9da1-7b6b792debcc"
+                    },
+                    "element_layers": [
+                        [
+                            0,
+                            0
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 150,
+                    "trimming_layers": [
+                        [
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "1ebee0d8-28ae-4c79-bdb5-52491d0c27a0"
+            },
+            {
+                "data": {
+                    "board_width": 50,
+                    "category": "batten",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "6fb7fdac-993e-4175-9623-a72fbe4ea7f9"
+                    },
+                    "element_layers": [
+                        [
+                            0,
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 625,
+                    "trimming_layers": [
+                        [
+                            0,
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "1a55b8e9-2097-42b3-9cb9-202f638d52ca"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "element_layers": [
+                        [
+                            0,
+                            2
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "trimming_layers": [
+                        [
+                            0,
+                            2
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/PlateAgent",
+                "guid": "b105f549-3909-45a2-b5f7-ceec475d8fe2"
+            },
+            {
+                "data": {
+                    "bottom_plate_beam_width": null,
+                    "composite_joint_overrides": null,
+                    "edge_stud_width": null,
+                    "element_layers": [
+                        [
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "standard_beam_width_increment": null,
+                    "top_plate_beam_width": null,
+                    "trimming_layers": [
+                        [
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/EdgeAgent",
+                "guid": "d9fb0919-94eb-4c67-8724-2b86a4863f74"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "b7ebad0d-beb5-498a-8fc6-f676aea0b9c2"
+                    },
+                    "element_layers": [
+                        [
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "stud_spacing": 625,
+                    "stud_width": 60,
+                    "trimming_layers": [
+                        [
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/StudAgent",
+                "guid": "c0784065-55f4-41e7-a196-94e6afdbf3c8"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "element_layers": [
+                        [
+                            2
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "trimming_layers": [
+                        [
+                            2
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/PlateAgent",
+                "guid": "e4e94ce8-aebd-4b40-a5e6-93a5b7888852"
+            }
+        ],
+        "attributes": {
+            "U": 0.27
+        },
+        "default_detail_sets": [
+            [
+                "timber_design_arch.panel_features/Opening",
+                {
+                    "data": {
+                        "cut_offsets": null,
+                        "header_width": null,
+                        "jack_stud_width": null,
+                        "king_stud_width": null,
+                        "lintel_posts": false,
+                        "sill_width": null,
+                        "split_bottom_plate_beam": false
+                    },
+                    "dtype": "timber_design_populator.detail_sets/FramedOpeningDetailSet",
+                    "guid": "2412a56e-6013-4175-b971-e14ea5465b6d"
+                }
+            ],
+            [
+                "timber_design_arch.panel_features/MEPPenetration",
+                {
+                    "data": {
+                        "header_width": null,
+                        "jack_stud_width": null,
+                        "king_stud_width": null,
+                        "lintel_posts": false,
+                        "sill_width": null
+                    },
+                    "dtype": "timber_design_populator.detail_sets/FramedPenetrationDetailSet",
+                    "guid": "e3885fdf-3392-4d5a-b6e9-3a3085a37c32"
+                }
+            ],
+            [
+                "timber_design_arch.panel_features/Niche",
+                {
+                    "data": {
+                        "header_width": null,
+                        "jack_stud_width": null,
+                        "king_stud_width": null,
+                        "lintel_posts": false,
+                        "sill_width": null
+                    },
+                    "dtype": "timber_design_populator.detail_sets/FramedNicheDetailSet",
+                    "guid": "418c03a8-66fe-456b-b293-2249b4908fc2"
+                }
+            ],
+            [
+                "timber_design_arch.panel_features/LinearService",
+                {
+                    "data": {
+                        "mode": "drilling"
+                    },
+                    "dtype": "timber_design_populator.detail_sets/LinearServiceDetailSet",
+                    "guid": "0f2ee476-ca38-46d0-bf04-bb5b20b8421b"
+                }
+            ]
+        ],
+        "joint_rule_overrides": [],
+        "layer_structure": {
+            "data": {
+                "layer_defs": [
+                    {
+                        "data": {
+                            "attributes": {},
+                            "material": null,
+                            "name": "exterior",
+                            "role": "exterior",
+                            "sublayer_defs": [
+                                {
+                                    "data": {
+                                        "attributes": {},
+                                        "material": "spruce boards",
+                                        "name": "cladding",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 24
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "6977356c-35e0-4654-abc5-76b0864b54c4",
+                                    "name": "cladding"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {
+                                            "section": "30/50",
+                                            "use": "ventilation cavity"
+                                        },
+                                        "material": "spruce",
+                                        "name": "battens",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 30
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "6253e034-54f6-4616-bf4f-75f37ba98078",
+                                    "name": "battens"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {},
+                                        "material": "MDF",
+                                        "name": "sheathing",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 15
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "06002bc1-dd1e-4a6b-b84e-f577cc74c9f0",
+                                    "name": "sheathing"
+                                }
+                            ],
+                            "thickness": 69
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "663dfc5b-eec9-4e16-a620-1bfbe20af9ed",
+                        "name": "exterior"
+                    },
+                    {
+                        "data": {
+                            "attributes": {
+                                "fill": "mineral wool",
+                                "membrane_b": "vapour retarder, sd >= 1 m"
+                            },
+                            "material": "C24",
+                            "name": "core",
+                            "role": "core",
+                            "sublayer_defs": [],
+                            "thickness": 160
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "eba18ccd-0cd7-4f56-b683-e804f4caec9a",
+                        "name": "core"
+                    },
+                    {
+                        "data": {
+                            "attributes": {},
+                            "material": "gypsum fibre board",
+                            "name": "interior",
+                            "role": "interior",
+                            "sublayer_defs": [],
+                            "thickness": 18
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "6b604cfd-7fd0-46aa-9323-d3a4ecad9133",
+                        "name": "interior"
+                    }
+                ]
+            },
+            "dtype": "timber_design_arch.elements/LayerStructure",
+            "guid": "48fcbdd2-8ab4-4ff7-aadc-23e849159766"
+        },
+        "max_distance": null,
+        "name": "awrhho05b",
+        "reference": {
+            "id": "awrhho05b",
+            "source": "dataholz.eu",
+            "url": "https://www.dataholz.eu/bauteile/aussenwand/detail/kz/awrhho05b.htm"
+        },
+        "standard_beam_width": 60
+    },
+    "dtype": "timber_design_populator.panel_types/PanelType",
+    "guid": "77e51acf-f4d1-4e57-8da9-3c8b39780d3d",
+    "name": "awrhho05b"
+}

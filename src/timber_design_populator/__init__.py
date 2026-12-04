@@ -28,8 +28,6 @@ from .detail_sets import TGenericPanelJointDetailSet
 from .panel_joints import LGenericPanelJoint
 from .panel_joints import TGenericPanelJoint
 
-from .populator_configs.stud_panel_config import stud_panel
-
 from .panel_types import PanelType
 from .panel_types import framed_detail_sets
 from .panel_types import get_panel_type
@@ -40,6 +38,7 @@ from .panel_types import load_panel_type
 from .panel_types import save_panel_type
 from .panel_types import stud_wall_layers
 from .panel_types import stud_wall_type
+from .panel_types import stud_panel
 
 __author__ = ["Chen Kasirer"]
 __copyright__ = "Gramazio Kohler Research"

@@ -15,6 +15,7 @@ from .library import load_panel_type
 from .library import save_panel_type
 from .library import stud_wall_type
 from .library import stud_wall_layers
+from .library import stud_panel
 
 __all__ = [
     "PanelType",
@@ -28,4 +29,5 @@ __all__ = [
     "save_panel_type",
     "stud_wall_type",
     "stud_wall_layers",
+    "stud_panel",
 ]

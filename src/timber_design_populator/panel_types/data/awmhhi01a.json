@@ -1,0 +1,397 @@
+{
+    "data": {
+        "agents": [
+            {
+                "data": {
+                    "board_width": 146,
+                    "category": "cladding",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "fdf672eb-639c-4da9-9c3d-e4e47855fe35"
+                    },
+                    "element_layers": [
+                        [
+                            0,
+                            0
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 150,
+                    "trimming_layers": [
+                        [
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "2491ff35-b0bd-4173-99f5-e37808b71a86"
+            },
+            {
+                "data": {
+                    "board_width": 60,
+                    "category": "batten",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "bd58b2d3-f1b1-41fc-b6bc-c6a3b6b145e6"
+                    },
+                    "element_layers": [
+                        [
+                            0,
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 625,
+                    "trimming_layers": [
+                        [
+                            0,
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "db651729-2cbf-41b2-b7d4-3d9518ce382b"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "element_layers": [
+                        [
+                            0,
+                            2
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "trimming_layers": [
+                        [
+                            0,
+                            2
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/PlateAgent",
+                "guid": "6bdaacc5-82bc-4168-94e9-78ff785e52f2"
+            },
+            {
+                "data": {
+                    "board_width": 60,
+                    "category": "i_joist",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "d809752f-97fa-4021-b825-29d2dc8959c3"
+                    },
+                    "element_layers": [
+                        [
+                            0,
+                            3
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 625,
+                    "trimming_layers": [
+                        [
+                            0,
+                            3
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "4841deb6-c7de-40b2-a64a-b4a05a5da91b"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "element_layers": [
+                        [
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "trimming_layers": [
+                        [
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/PlateAgent",
+                "guid": "b1af4bc6-7e23-44ac-8905-dfc71dc0ed2c"
+            },
+            {
+                "data": {
+                    "board_width": 60,
+                    "category": "installation_batten",
+                    "composite_joint_overrides": null,
+                    "direction": {
+                        "data": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "dtype": "compas.geometry/Vector",
+                        "guid": "d3329af6-a30c-4c24-9c31-305b9b3b62df"
+                    },
+                    "element_layers": [
+                        [
+                            2,
+                            0
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "offset": 0.0,
+                    "priority": null,
+                    "spacing": 625,
+                    "trimming_layers": [
+                        [
+                            2,
+                            0
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/BoardAgent",
+                "guid": "ccbfa9e3-3a9a-42b2-a604-678e4b4bc783"
+            },
+            {
+                "data": {
+                    "composite_joint_overrides": null,
+                    "element_layers": [
+                        [
+                            2,
+                            1
+                        ]
+                    ],
+                    "external_joint_overrides": null,
+                    "feature": null,
+                    "internal_joint_overrides": null,
+                    "priority": null,
+                    "trimming_layers": [
+                        [
+                            2,
+                            1
+                        ]
+                    ]
+                },
+                "dtype": "timber_design_populator.populator_agents/PlateAgent",
+                "guid": "0523463e-97a6-4c95-b22c-d73cf3279450"
+            }
+        ],
+        "attributes": {
+            "REI": "REI 90 (inside), REI 60 (outside)",
+            "U": 0.12
+        },
+        "default_detail_sets": [
+            [
+                "timber_design_arch.panel_features/Opening",
+                {
+                    "data": {},
+                    "dtype": "timber_design_populator.detail_sets/CutThroughDetailSet",
+                    "guid": "5901229b-5829-45a0-a73d-539c2ae11842"
+                }
+            ],
+            [
+                "timber_design_arch.panel_features/MEPPenetration",
+                {
+                    "data": {},
+                    "dtype": "timber_design_populator.detail_sets/CutThroughDetailSet",
+                    "guid": "5901229b-5829-45a0-a73d-539c2ae11842"
+                }
+            ],
+            [
+                "timber_design_arch.panel_features/LinearService",
+                {
+                    "data": {
+                        "mode": "drilling"
+                    },
+                    "dtype": "timber_design_populator.detail_sets/LinearServiceDetailSet",
+                    "guid": "4ab92a60-18ca-49e2-8224-5f5397491597"
+                }
+            ]
+        ],
+        "joint_rule_overrides": [],
+        "layer_structure": {
+            "data": {
+                "layer_defs": [
+                    {
+                        "data": {
+                            "attributes": {},
+                            "material": null,
+                            "name": "exterior",
+                            "role": "exterior",
+                            "sublayer_defs": [
+                                {
+                                    "data": {
+                                        "attributes": {},
+                                        "material": "spruce boards",
+                                        "name": "cladding",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 24
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "01654137-f206-4fce-87a0-4d729f0be1ab",
+                                    "name": "cladding"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {
+                                            "section": "30/60",
+                                            "use": "ventilation cavity"
+                                        },
+                                        "material": "spruce",
+                                        "name": "battens",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 30
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "fc1cdcb4-c1f3-491d-994d-8d8d41fef922",
+                                    "name": "battens"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {},
+                                        "material": "MDF",
+                                        "name": "sheathing",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 15
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "0b42fc04-9e83-44fc-b732-07cc038591a8",
+                                    "name": "sheathing"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {
+                                            "fill": "mineral wool",
+                                            "section": "flanges 60/45, hardboard web"
+                                        },
+                                        "material": "timber I-joist",
+                                        "name": "insulation",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 300
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "e2e78071-d467-4c18-b9ee-8c59e0d79ead",
+                                    "name": "insulation"
+                                }
+                            ],
+                            "thickness": 369
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "eb691fc6-ea8f-4ab7-921f-f7a28c8e0c21",
+                        "name": "exterior"
+                    },
+                    {
+                        "data": {
+                            "attributes": {},
+                            "material": "CLT",
+                            "name": "core",
+                            "role": "core",
+                            "sublayer_defs": [],
+                            "thickness": 100
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "fff0b57b-bf8f-4061-84e7-f5d6c483ce13",
+                        "name": "core"
+                    },
+                    {
+                        "data": {
+                            "attributes": {},
+                            "material": null,
+                            "name": "interior",
+                            "role": "interior",
+                            "sublayer_defs": [
+                                {
+                                    "data": {
+                                        "attributes": {
+                                            "fill": "50 insulation",
+                                            "section": "60/60 on resilient bars"
+                                        },
+                                        "material": "spruce",
+                                        "name": "installation",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 70
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "19dcb247-0d57-4802-9482-811691bd2011",
+                                    "name": "installation"
+                                },
+                                {
+                                    "data": {
+                                        "attributes": {},
+                                        "material": "gypsum board type DF",
+                                        "name": "lining",
+                                        "role": null,
+                                        "sublayer_defs": [],
+                                        "thickness": 12.5
+                                    },
+                                    "dtype": "timber_design_arch.elements/LayerDefinition",
+                                    "guid": "7a7a2bcc-9bf8-4222-9c70-5f20a228a333",
+                                    "name": "lining"
+                                }
+                            ],
+                            "thickness": 82.5
+                        },
+                        "dtype": "timber_design_arch.elements/LayerDefinition",
+                        "guid": "2dcd8304-a851-4dd9-803c-36a23a169648",
+                        "name": "interior"
+                    }
+                ]
+            },
+            "dtype": "timber_design_arch.elements/LayerStructure",
+            "guid": "8d5105e9-a723-441f-8db1-ca3ef088a6da"
+        },
+        "max_distance": null,
+        "name": "awmhhi01a",
+        "reference": {
+            "id": "awmhhi01a",
+            "source": "dataholz.eu",
+            "url": "https://www.dataholz.eu/bauteile/aussenwand/detail/kz/awmhhi01a.htm"
+        },
+        "standard_beam_width": 60
+    },
+    "dtype": "timber_design_populator.panel_types/PanelType",
+    "guid": "75a8e38f-11c2-477b-8327-93dcec39dc31",
+    "name": "awmhhi01a"
+}

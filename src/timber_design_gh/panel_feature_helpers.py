@@ -2,7 +2,7 @@
 
 A feature component outputs a *definition*: the feature's world-space geometry and its
 parameters. A panel component turns each definition into an actual
-:class:`~timber_design_arch.panel_features.PanelFeature` while it creates the panel, via
+:class:`~comparch.panel_features.PanelFeature` while it creates the panel, via
 :func:`add_feature_definitions`. Since the panel is created fresh on every solve, features
 never accumulate, and they are in place before any populator is configured from the panel.
 
@@ -18,17 +18,17 @@ actual layers.
 Nothing here depends on Rhino, so it can be used and tested outside Grasshopper.
 """
 
+from comparch.elements import LayerRole
+from comparch.panel_features import LinearService
+from comparch.panel_features import MEPPenetration
+from comparch.panel_features import Niche
+from comparch.panel_features import Opening
+from comparch.panel_features import OpeningType
 from compas.geometry import Frame
 from compas.geometry import Point
 from compas.geometry import Polyline
 from compas.geometry import centroid_points
 from compas.geometry import is_point_in_polygon_xy
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.panel_features import LinearService
-from timber_design_arch.panel_features import MEPPenetration
-from timber_design_arch.panel_features import Niche
-from timber_design_arch.panel_features import Opening
-from timber_design_arch.panel_features import OpeningType
 
 TOLERANCE = 1e-6
 
@@ -93,12 +93,12 @@ class PanelFeatureDefinition(object):
 
         Parameters
         ----------
-        panel : :class:`timber_design_arch.elements.Panel`
+        panel : :class:`comparch.elements.Panel`
             The panel.  Its layers are not used.
 
         Returns
         -------
-        :class:`timber_design_arch.panel_features.PanelFeature`
+        :class:`comparch.panel_features.PanelFeature`
         """
         raise NotImplementedError
 
@@ -117,7 +117,7 @@ class PanelFeatureDefinition(object):
         thickness = panel.thickness
         if any(p[2] < -thickness or p[2] > 2 * thickness for p in points):
             return False
-        polygon = panel.plate_geometry.outline_a.points[:-1]
+        polygon = panel.local_outline_a.points[:-1]
         return is_point_in_polygon_xy(centroid_points(points), polygon)
 
 
@@ -128,7 +128,7 @@ class OpeningDefinition(PanelFeatureDefinition):
     ----------
     outline : :class:`compas.geometry.Polyline`
         Closed world-space outline, drawn on or parallel to the panel.
-    opening_type : :class:`timber_design_arch.panel_features.OpeningType`, optional
+    opening_type : :class:`comparch.panel_features.OpeningType`, optional
         Window (default) or door.
     project_horizontal : bool, optional
         Extrude sloped openings horizontally instead of along the panel normal.
@@ -197,7 +197,7 @@ class NicheDefinition(PanelFeatureDefinition):
     ----------
     outline : :class:`compas.geometry.Polyline`
         Closed world-space outline, drawn on or parallel to the panel.
-    side : :class:`timber_design_arch.elements.LayerRole` | str
+    side : :class:`comparch.elements.LayerRole` | str
         :attr:`LayerRole.EXTERIOR` or :attr:`LayerRole.INTERIOR`.
     depth : float, optional
         Depth of the recess, measured from the panel face. ``None`` (default) takes the
@@ -268,7 +268,7 @@ def add_feature_definitions(panel, definitions):
 
     Parameters
     ----------
-    panel : :class:`timber_design_arch.elements.Panel`
+    panel : :class:`comparch.elements.Panel`
     definitions : list[:class:`PanelFeatureDefinition`]
         Definitions that do not lie on *panel* are skipped, so the same list can be given
         to every panel.

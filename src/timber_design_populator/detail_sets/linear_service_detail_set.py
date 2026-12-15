@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.panel_features import LinearService
+from comparch.elements import LayerRole
+from comparch.panel_features import LinearService
 from compas_timber.errors import FeatureApplicationError
 
 from timber_design_populator.populator_agents.service_drilling_detail_agent import ServiceDrillingDetailAgent

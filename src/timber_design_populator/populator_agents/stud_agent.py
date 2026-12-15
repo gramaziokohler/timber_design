@@ -9,7 +9,7 @@ from timber_design_populator.populator_agents.board_agent import BoardAgent
 from timber_design_rules import CategoryRule
 
 if TYPE_CHECKING:
-    from timber_design_arch.elements import Layer  # noqa: F401
+    from comparch.elements import Layer  # noqa: F401
 
 
 class StudAgent(BoardAgent):
@@ -30,7 +30,7 @@ class StudAgent(BoardAgent):
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer` or tuple, optional
+    layer : :class:`~comparch.elements.Layer` or tuple, optional
         The framing layer to fill with studs, or its path.
     stud_width : float, optional
         Explicit stud width.  When unset it is filled with the panel-wide

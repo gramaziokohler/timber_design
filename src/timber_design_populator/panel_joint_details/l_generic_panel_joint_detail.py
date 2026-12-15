@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from timber_design_arch.connections import PanelLButtJoint
+from comparch.connections import PanelLButtJoint
+
 from timber_design_populator.detail_sets.l_generic_panel_joint_detail_set import LGenericPanelJointDetailSet
 
 from .panel_joint_detail import PanelJointDetail
@@ -11,7 +12,7 @@ from .panel_joint_geometry import layer_stagger
 
 
 class LGenericPanelJointDetail(PanelJointDetail):
-    """A generic detail for an L-butt corner (:class:`~timber_design_arch.connections.PanelLButtJoint`).
+    """A generic detail for an L-butt corner (:class:`~comparch.connections.PanelLButtJoint`).
 
     Gives each panel's interface an
     :class:`~timber_design_populator.detail_sets.LGenericPanelJointDetailSet`: the layer stagger

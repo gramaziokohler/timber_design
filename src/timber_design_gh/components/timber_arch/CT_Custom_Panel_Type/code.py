@@ -4,12 +4,12 @@
 import Grasshopper
 import System
 
-from timber_design_populator import PanelType
-from timber_design_populator import save_panel_type
 from timber_design_gh import describe_panel_type
 from timber_design_gh import error
 from timber_design_gh import feature_defaults_by_type
 from timber_design_gh import remark
+from timber_design_populator import PanelType
+from timber_design_populator import save_panel_type
 
 
 class CustomPanelTypeComponent(Grasshopper.Kernel.GH_ScriptInstance):

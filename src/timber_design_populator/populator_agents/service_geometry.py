@@ -8,10 +8,10 @@ being reset or serialized.
 
 from __future__ import annotations
 
+from comparch.elements import LayerRole
 from compas.geometry import Point
 from compas.geometry import dot_vectors
 from compas.geometry import intersection_segment_segment_xy
-from timber_design_arch.elements import LayerRole
 from compas_timber.fabrication import Drilling
 from compas_timber.fabrication import Lap
 

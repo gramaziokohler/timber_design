@@ -16,7 +16,7 @@ sets create.
 
 ```mermaid
 flowchart LR
-    subgraph design["Design (timber_design_arch)"]
+    subgraph design["Design (comparch)"]
         Panel["Panel"]
         Layers["Layers<br/>(LayerStructure)"]
         Feature["PanelFeature<br/>Opening · MEPPenetration · Niche<br/>LinearService · PanelConnectionInterface"]

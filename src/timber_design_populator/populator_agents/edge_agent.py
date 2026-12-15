@@ -23,8 +23,8 @@ from compas_timber.utils import get_polyline_segment_perpendicular_vector
 from compas_timber.utils import join_polyline_segments
 
 from timber_design_populator.connections_2d.beam2d import Beam2D
-from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_populator.populator_agents.populator_agent import AgentBoundaryType
+from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_rules import CategoryRule
 from timber_design_rules import CompositeRule
 from timber_design_rules import DirectRule
@@ -58,7 +58,7 @@ class EdgeAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer` or str, optional
+    layer : :class:`~comparch.elements.Layer` or str, optional
         The layer whose panel outline drives edge-beam placement, or its path.
     edge_stud_width, top_plate_beam_width, bottom_plate_beam_width : float, optional
         Explicit per-category beam widths.  Any left unset are filled with the

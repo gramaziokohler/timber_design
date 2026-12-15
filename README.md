@@ -2,14 +2,18 @@
 
 Automation toolkit for the design of timber structures based on COMPAS timber.
 
-The `timber_design` distribution contains four top-level packages:
+The `timber_design` distribution contains three top-level packages:
 
 | Package | Contents |
 |---|---|
-| [`timber_design_arch`](src/timber_design_arch) | Architectural elements: `Panel`, `Layer`/`LayerStructure`, panel features (`Opening`, `MEPPenetration`, `LinearService`, `Niche`) and panel joints, plus `ArchModel` |
 | [`timber_design_rules`](src/timber_design_rules) | Joint-rule workflow (`DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`, `JointRuleSolver`) |
 | [`timber_design_populator`](src/timber_design_populator) | `PanelPopulator`, populator agents, 2D connection solver (depends on `timber_design_rules`) |
 | [`timber_design_gh`](src/timber_design_gh) | Grasshopper helpers and the sources of the **compas_timber** and **timber_arch** Yak packages |
+
+The architectural elements (`Panel`, `Layer`/`LayerStructure`, panel features, panel joints and `ArchModel`) live in
+the separate **comparch** package (placeholder name). Both comparch and compas_timber build on **compas_joining**
+(placeholder name), which provides the element-agnostic joinery, so an `ArchModel` holds panels together with
+compas_timber beams and plates.
 
 ## Installation
 

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
+from comparch.elements import Layer
 from compas.data import json_dumps
-from timber_design_arch.elements import Layer
 from compas_timber.connections import Cluster
 from compas_timber.errors import BeamJoiningError
 from compas_timber.errors import FeatureApplicationError
@@ -59,7 +59,7 @@ class PanelPopulator:
 
     Parameters
     ----------
-    panel : :class:`timber_design_arch.elements.Panel`
+    panel : :class:`comparch.elements.Panel`
         The source panel in the caller's model space (or its guid).
     panel_type : :class:`~timber_design_populator.PanelType`
         How the panel is built: its layer structure, the panel-wide agents that build each
@@ -89,7 +89,7 @@ class PanelPopulator:
     agents : list[:class:`~timber_design_populator.PopulatorAgent`]
         Ordered list of agents.  Each tags every element it generates with
         itself, which is how ownership is tracked from then on.
-    panel : :class:`timber_design_arch.elements.Panel`
+    panel : :class:`comparch.elements.Panel`
         Reference to the source panel in the caller's model space.
     model : :class:`compas_timber.model.TimberModel`
         Internal model that accumulates elements and joints during population.
@@ -106,7 +106,7 @@ class PanelPopulator:
         creation in :meth:`join_elements`.
     panel_type : :class:`~timber_design_populator.PanelType`
         The type the panel is built as.
-    layer_structure : :class:`~timber_design_arch.elements.LayerStructure`
+    layer_structure : :class:`~comparch.elements.LayerStructure`
         A copy of the type's cross-section.  Given to the panel by
         :meth:`apply_layer_structure` where it has no layers in its model yet,
         so a panel can enter the model without layers.
@@ -561,7 +561,7 @@ def _remove_subtree(model, element):
 
 def _extension_planes(layer_tree):
     """``{(layer_path, edge_index): plane}`` of every layer's current edge planes, for spotting which ones an agent set."""
-    return {(path, edge): plane for path, layer in layer_tree.items() for edge, plane in layer.plate_geometry.edge_planes.items()}
+    return {(path, edge): plane for path, layer in layer_tree.items() for edge, plane in layer.local_edge_planes.items()}
 
 
 def _layer_and_sublayers(layer):

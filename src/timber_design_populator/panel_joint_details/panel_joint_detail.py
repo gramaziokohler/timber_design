@@ -1,15 +1,14 @@
 from __future__ import annotations
 
+from comparch.connections import PanelJoint
 from compas.data import Data
 from compas_timber.errors import FeatureApplicationError
-
-from timber_design_arch.connections import PanelJoint
 
 
 class PanelJointDetail(Data):
     """Base class of panel joint details: how a panel joint is built inside its two panels.
 
-    A :class:`~timber_design_arch.connections.PanelJoint` only shapes the panel envelopes and
+    A :class:`~comparch.connections.PanelJoint` only shapes the panel envelopes and
     creates an interface on each panel; it carries a detail in its ``detail`` and never reads it.
     Once the panels' :class:`~timber_design_populator.PanelType`\\ s are known (the populate
     stage, see :func:`add_panel_joint_details`), the detail does the cross-panel calculation with
@@ -59,7 +58,7 @@ class PanelJointDetail(Data):
 
         Parameters
         ----------
-        joint : :class:`~timber_design_arch.connections.PanelJoint`
+        joint : :class:`~comparch.connections.PanelJoint`
             With its envelope applied and its interfaces created.
         panel_type_a, panel_type_b : :class:`~timber_design_populator.PanelType`
             The types ``joint.panel_a`` and ``joint.panel_b`` are built as.
@@ -82,7 +81,7 @@ def add_panel_joint_details(model, panel_types):
 
     Parameters
     ----------
-    model : :class:`~timber_design_arch.model.ArchModel`
+    model : :class:`~comparch.model.ArchModel`
     panel_types : dict[str, :class:`~timber_design_populator.PanelType`]
         The type of each panel, by panel guid (``str(panel.guid)``), e.g.
         ``{str(pop.panel.guid): pop.panel_type for pop in populators}``.

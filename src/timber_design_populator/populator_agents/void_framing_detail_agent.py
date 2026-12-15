@@ -13,8 +13,8 @@ from compas_timber.fabrication import LongitudinalCutProxy
 from timber_design_populator.connections_2d.beam2d import Beam2D
 from timber_design_populator.connections_2d.connection_solver_2d import ConnectionSolver2D
 from timber_design_populator.connections_2d.connection_solver_2d import aabb_overlap
-from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_populator.populator_agents.populator_agent import AgentBoundaryType
+from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_populator.populator_agents.void_geometry import frame_segments
 from timber_design_rules import CategoryRule
 from timber_design_rules import CompositeRule

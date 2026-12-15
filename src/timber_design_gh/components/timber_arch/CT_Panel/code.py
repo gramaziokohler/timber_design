@@ -10,7 +10,7 @@ from compas.scene import Scene
 from compas_rhino.conversions import polyline_to_compas
 from compas_rhino.conversions import vector_to_compas
 
-from timber_design_arch.elements import Panel as CTPanel
+from comparch.elements import Panel as CTPanel
 from timber_design_gh import item_input_valid_cpython
 from timber_design_gh import add_panel_feature_definitions
 from timber_design_gh import get_guid_and_geometry

@@ -4,7 +4,7 @@ from System.Windows.Forms import ToolStripSeparator
 import Grasshopper
 
 from compas_timber.connections import JointTopology
-from timber_design_arch.connections import PanelTButtJoint
+from comparch.connections import PanelTButtJoint
 from timber_design_rules import TopologyRule
 from timber_design_gh import kwargs_by_input_name
 from timber_design_gh import manage_cpython_dynamic_params

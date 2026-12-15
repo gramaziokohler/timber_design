@@ -8,10 +8,10 @@ from compas.geometry import Polyline
 from compas.geometry import Vector
 from compas_timber.elements import Beam
 
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
+from comparch.model import ArchModel
 
 from timber_design_populator import BoardAgent
 from timber_design_populator import EdgeAgent
@@ -130,7 +130,7 @@ def test_a_direction_out_of_the_panel_plane_is_refused():
 
 def _boards_in_model(direction, opening=None):
     """Boards (in model space) of a cladding layer cut through by *opening* (x0, x1, y0, y1)."""
-    from timber_design_arch.panel_features import Opening
+    from comparch.panel_features import Opening
     from timber_design_populator import CutThroughDetailSet
 
     panel = _panel()

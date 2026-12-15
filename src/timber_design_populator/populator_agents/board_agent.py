@@ -13,7 +13,7 @@ from timber_design_populator.populator_agents.layer_boundary_agent import layer_
 from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 
 if TYPE_CHECKING:
-    from timber_design_arch.elements import Layer  # noqa: F401
+    from comparch.elements import Layer  # noqa: F401
 
 _TOL = 1e-6
 
@@ -33,7 +33,7 @@ class BoardAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer` or tuple, optional
+    layer : :class:`~comparch.elements.Layer` or tuple, optional
         The layer to fill, or its path.
     board_width : float, optional
         The members' width.  Unset: the populator's ``standard_beam_width``.

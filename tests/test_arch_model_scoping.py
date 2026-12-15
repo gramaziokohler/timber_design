@@ -1,4 +1,4 @@
-"""Scoping of the connect_adjacent_* calls with panels as a third element type, moved here from compas_timber."""
+"""Scoping of topology finding in an ArchModel holding compas_timber beams and plates as well as comparch panels."""
 
 from compas.geometry import Line
 from compas.geometry import Point
@@ -9,8 +9,18 @@ from compas_timber.connections import JointTopology
 from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
+from comparch.elements import Panel
+from comparch.model import ArchModel
+
+
+# ArchModel has no beam/plate accessors (it does not know compas_timber): scope topology finding by type,
+# as TimberModel.connect_adjacent_beams() / connect_adjacent_plates() do.
+def connect_beams(model):
+    model.compute_topologies(model.find_all_elements_of_type(Beam))
+
+
+def connect_plates(model):
+    model.compute_topologies(model.find_all_elements_of_type(Plate))
 
 
 def _mixed_type_model():
@@ -48,11 +58,11 @@ def test_connect_adjacent_beams_keeps_plate_and_panel_candidates():
     panel-panel candidates created by earlier calls."""
     model, beams, plates, panels = _mixed_type_model()
 
-    model.connect_adjacent_plates()
+    connect_plates(model)
     model.connect_adjacent_panels()
     assert len(model.joint_candidates) == 2
 
-    model.connect_adjacent_beams()
+    connect_beams(model)
 
     element_sets = _candidate_element_sets(model)
     assert len(element_sets) == 3
@@ -66,11 +76,11 @@ def test_connect_adjacent_plates_keeps_beam_and_panel_candidates():
     panel-panel candidates created by earlier calls."""
     model, beams, plates, panels = _mixed_type_model()
 
-    model.connect_adjacent_beams()
+    connect_beams(model)
     model.connect_adjacent_panels()
     assert len(model.joint_candidates) == 2
 
-    model.connect_adjacent_plates()
+    connect_plates(model)
 
     element_sets = _candidate_element_sets(model)
     assert len(element_sets) == 3
@@ -84,8 +94,8 @@ def test_connect_adjacent_panels_keeps_beam_and_plate_candidates():
     plate-plate candidates created by earlier calls."""
     model, beams, plates, panels = _mixed_type_model()
 
-    model.connect_adjacent_beams()
-    model.connect_adjacent_plates()
+    connect_beams(model)
+    connect_plates(model)
     assert len(model.joint_candidates) == 2
 
     model.connect_adjacent_panels()
@@ -102,14 +112,14 @@ def test_connect_adjacent_beams_recomputes_only_beam_candidates():
     the out-of-scope candidates are neither cleared nor duplicated."""
     model, beams, plates, panels = _mixed_type_model()
 
-    model.connect_adjacent_beams()
-    model.connect_adjacent_plates()
+    connect_beams(model)
+    connect_plates(model)
     model.connect_adjacent_panels()
     assert len(model.joint_candidates) == 3
 
     before = {candidate for candidate in model.joint_candidates if set(candidate.elements) != set(beams)}
 
-    model.connect_adjacent_beams()
+    connect_beams(model)
 
     assert len(model.joint_candidates) == 3
     after = {candidate for candidate in model.joint_candidates if set(candidate.elements) != set(beams)}
@@ -125,7 +135,7 @@ def test_connect_adjacent_beams_keeps_partially_scoped_candidate():
     model.add_joint_candidate(mixed_candidate)
     assert len(model.joint_candidates) == 1
 
-    model.connect_adjacent_beams()
+    connect_beams(model)
 
     candidates = list(model.joint_candidates)
     assert mixed_candidate in candidates
@@ -142,7 +152,7 @@ def test_connect_adjacent_plates_keeps_partially_scoped_candidate():
     model.add_joint_candidate(mixed_candidate)
     assert len(model.joint_candidates) == 1
 
-    model.connect_adjacent_plates()
+    connect_plates(model)
 
     candidates = list(model.joint_candidates)
     assert mixed_candidate in candidates
@@ -179,7 +189,7 @@ def test_connect_adjacent_plates_and_panels_equivalent():
     plate_a = Plate.from_outline_thickness(polyline_a, 1)
     plate_b = Plate.from_outline_thickness(polyline_b, 1)
     plate_model.add_elements([plate_a, plate_b])
-    plate_model.connect_adjacent_plates()
+    connect_plates(plate_model)
 
     panel_model = ArchModel()
     panel_a = Panel.from_outline_thickness(polyline_a, 1)
@@ -191,4 +201,5 @@ def test_connect_adjacent_plates_and_panels_equivalent():
     panel_candidates = list(panel_model.joint_candidates)
     assert len(plate_candidates) == len(panel_candidates) == 1
     assert plate_candidates[0].topology == panel_candidates[0].topology
-    assert plate_candidates[0].a_segment_index == panel_candidates[0].a_segment_index
+    plate_candidate, panel_candidate = plate_candidates[0], panel_candidates[0]
+    assert plate_candidate.info_for(plate_candidate.element_a).edge_index == panel_candidate.info_for(panel_candidate.element_a).edge_index

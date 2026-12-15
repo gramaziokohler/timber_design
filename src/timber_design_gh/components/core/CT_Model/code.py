@@ -12,7 +12,7 @@ from compas.tolerance import Tolerance
 from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 from compas_timber.errors import FeatureApplicationError
-from timber_design_arch.model import ArchModel
+from comparch.model import ArchModel
 
 from timber_design_gh import error
 from timber_design_gh import warning

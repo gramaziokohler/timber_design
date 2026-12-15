@@ -10,13 +10,13 @@ from compas.geometry import Polyline
 from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 
-from timber_design_arch.elements import Layer
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
-from timber_design_arch.panel_features import Niche
-from timber_design_arch.panel_features import Opening
+from comparch.elements import Layer
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
+from comparch.model import ArchModel
+from comparch.panel_features import Niche
+from comparch.panel_features import Opening
 
 from timber_design_populator import BoardAgent
 from timber_design_populator import CutThroughDetailSet

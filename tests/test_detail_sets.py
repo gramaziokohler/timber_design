@@ -7,13 +7,13 @@ from compas.geometry import Polyline
 from compas_timber.elements import Plate
 from compas_timber.fabrication import FreeContour
 
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
-from timber_design_arch.panel_features import Opening
-from timber_design_arch.panel_features import OpeningType
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerRole
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
+from comparch.model import ArchModel
+from comparch.panel_features import Opening
+from comparch.panel_features import OpeningType
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import LayerCutDetailAgent
@@ -217,7 +217,7 @@ def test_sets_are_expanded_only_when_populating():
 
 
 def test_grasshopper_defaults_are_keyed_by_the_feature_types_they_build():
-    from timber_design_arch.panel_features import Niche
+    from comparch.panel_features import Niche
     from timber_design_gh.ghcomponent_helpers import feature_defaults_by_type
     from timber_design_populator.detail_sets import FramedNicheDetailSet
 
@@ -230,7 +230,7 @@ def test_grasshopper_defaults_are_keyed_by_the_feature_types_they_build():
 def test_panels_with_pathless_sublayers_are_still_cut():
     """Sublayers assigned directly (as Grasshopper does) have no layer path.  Agents find layers by path,
     so nothing is built on those sublayers; the sets must skip them and still cut the layers above."""
-    from timber_design_arch.elements import Layer
+    from comparch.elements import Layer
     from timber_design_populator import stud_panel
 
     panel = _panel()

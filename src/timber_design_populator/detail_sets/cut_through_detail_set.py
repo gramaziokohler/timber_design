@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.panel_features import MEPPenetration
-from timber_design_arch.panel_features import Opening
+from comparch.elements import LayerRole
+from comparch.panel_features import MEPPenetration
+from comparch.panel_features import Opening
 
 from timber_design_populator.populator_agents.layer_cut_detail_agent import LayerCutDetailAgent
 

@@ -1,6 +1,6 @@
 # Populating Panels
 
-This guide walks through framing a :class:`~timber_design_arch.elements.Panel` with
+This guide walks through framing a :class:`~comparch.elements.Panel` with
 beams and plates using `timber_design_populator`.  A runnable version of every
 scenario below lives in `examples/panel_population.py`.
 
@@ -11,10 +11,10 @@ For a diagram overview first, see [Panels, Joints, Features and the Populator at
 ## Concepts
 
 - **Layers belong to the panel.**  A panel's cross-section is a
-  :class:`~timber_design_arch.elements.LayerStructure` (from `timber_design_arch`): a tree
-  of :class:`~timber_design_arch.elements.LayerDefinition`s, each with a name, a
+  :class:`~comparch.elements.LayerStructure` (from `comparch`): a tree
+  of :class:`~comparch.elements.LayerDefinition`s, each with a name, a
   thickness, optional sublayers and, for the exterior, core and interior
-  layers, a :class:`~timber_design_arch.elements.LayerRole`.  The populator never defines layers itself;
+  layers, a :class:`~comparch.elements.LayerRole`.  The populator never defines layers itself;
   it frames the ones the panel already has.
 - **Agents generate the framing.**  Every agent is a `PopulatorAgent`
   acting on some layers (its element layers, where it creates elements, and its
@@ -63,7 +63,7 @@ There are three ways to extend the populator:
 
 ```python
 from compas.geometry import Point, Polyline
-from timber_design_arch.elements import Panel
+from comparch.elements import Panel
 from compas_timber.model import TimberModel
 from timber_design_populator import stud_panel
 
@@ -101,7 +101,7 @@ and `"interior"`.  `stud_panel()` puts a plate on `exterior_layer` and
 may leave `thickness` unset to absorb the remaining thickness.
 
 ```python
-from timber_design_arch.elements import LayerDefinition, LayerStructure
+from comparch.elements import LayerDefinition, LayerStructure
 
 panel = Panel.from_outline_thickness(outline, 200)
 panel.layer_structure = LayerStructure(
@@ -119,13 +119,13 @@ input.
 
 ## Openings
 
-Openings are :class:`~timber_design_arch.panel_features.Opening` features on the
+Openings are :class:`~comparch.panel_features.Opening` features on the
 panel.  `stud_panel()` builds them with a default `FramedOpeningDetailSet`,
 which frames the opening on the core layer and cuts it through every layer, so
 sheathing plates and battens get the hole too.
 
 ```python
-from timber_design_arch.panel_features import Opening, OpeningType
+from comparch.panel_features import Opening, OpeningType
 
 window = Polyline([Point(800, 900, 0), Point(2000, 900, 0), Point(2000, 2200, 0), Point(800, 2200, 0), Point(800, 900, 0)])
 panel.add_feature(Opening.from_outline_panel(window, panel, opening_type=OpeningType.WINDOW))
@@ -277,7 +277,7 @@ lists them.  After changing one of those factories, regenerate the files with
 Make your own from a layer structure and agents, and share it as JSON:
 
 ```python
-from timber_design_arch.elements import LayerDefinition, LayerStructure
+from comparch.elements import LayerDefinition, LayerStructure
 from timber_design_populator import BoardAgent, EdgeAgent, PanelType, PlateAgent, StudAgent
 from timber_design_populator import framed_detail_sets, save_panel_type
 
@@ -542,7 +542,7 @@ it from JSON (e.g. a feature's `detail_set`).
 What a panel joint does depends on the stage:
 
 - **In the model** (`CT: Model`), a panel joint (`PanelLButtJoint`,
-  `PanelTButtJoint`, `PanelMiterJoint` from `timber_design_arch.connections`)
+  `PanelTButtJoint`, `PanelMiterJoint` from `comparch.connections`)
   only joins two panels: it records how they meet, shapes their envelopes and
   creates a `PanelConnectionInterface` on each.  It knows nothing about layers
   or populators.  It can carry a *detail*, which it only stores and serializes.
@@ -560,7 +560,7 @@ panel joint rule component's `detail` input, from `CT: Panel Joint Detail`):
 
 ```python
 from compas_timber.connections import JointTopology
-from timber_design_arch.connections import PanelLButtJoint, PanelTButtJoint
+from comparch.connections import PanelLButtJoint, PanelTButtJoint
 from timber_design_populator import LGenericPanelJointDetail, TGenericPanelJointDetail
 from timber_design_rules import TopologyRule
 

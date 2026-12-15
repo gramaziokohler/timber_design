@@ -3,11 +3,11 @@
 
 import Grasshopper
 
-from timber_design_populator import list_panel_type_files
-from timber_design_populator import load_panel_type
 from timber_design_gh import describe_panel_type
 from timber_design_gh import error
 from timber_design_gh import remark
+from timber_design_populator import list_panel_type_files
+from timber_design_populator import load_panel_type
 
 
 class PanelTypeFromJSONComponent(Grasshopper.Kernel.GH_ScriptInstance):

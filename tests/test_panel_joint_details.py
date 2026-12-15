@@ -15,15 +15,15 @@ from compas.tolerance import TOL
 from compas_timber.connections import JointTopology
 from compas_timber.utils import get_polyline_segment_perpendicular_vector
 
-from timber_design_arch.connections import PanelJoint
-from timber_design_arch.connections import PanelLButtJoint
-from timber_design_arch.connections import PanelMiterJoint
-from timber_design_arch.elements import Layer
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
-from timber_design_arch.panel_features import PanelConnectionInterface
+from comparch.connections import PanelJoint
+from comparch.connections import PanelLButtJoint
+from comparch.connections import PanelMiterJoint
+from comparch.elements import Layer
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
+from comparch.model import ArchModel
+from comparch.panel_features import PanelConnectionInterface
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import LayerExtensionDetailAgent
@@ -440,7 +440,7 @@ def test_gh_joint_rules_offer_the_arch_joints_with_a_detail_input():
     edge_face = panel_joint_classes(JointTopology.TOPO_EDGE_FACE)
     assert edge_edge["PanelLButtJoint"] is PanelLButtJoint and "PanelMiterJoint" in edge_edge
     assert "PanelTButtJoint" in edge_face and "PanelLButtJoint" not in edge_face
-    assert all(cls.__module__.startswith("timber_design_arch") for cls in list(edge_edge.values()) + list(edge_face.values()))
+    assert all(cls.__module__.startswith("comparch") for cls in list(edge_edge.values()) + list(edge_face.values()))
     assert panel_joint_flag_names(PanelLButtJoint) == ["detail"]
 
 

@@ -3,10 +3,10 @@
 
 import Grasshopper
 import System
+from comparch.elements import Layer
+from comparch.elements import Panel
 from compas.geometry import Translation
 from compas.scene import Scene
-from timber_design_arch.elements import Layer
-from timber_design_arch.elements import Panel
 from compas_timber.base import TimberElement
 from compas_timber.elements import Beam
 
@@ -133,10 +133,10 @@ def group_space_transformation(group):
     group's outlines is therefore moved to the origin as well.
     """
     to_local = group.modeltransformation.inverse()
-    plate_geometry = getattr(group, "plate_geometry", None)
-    if plate_geometry is None:
+    local_outline_a = getattr(group, "local_outline_a", None)  # plate-like groups (panels, layers)
+    if local_outline_a is None:
         return to_local
-    points = list(plate_geometry.outline_a.points) + list(plate_geometry.outline_b.points)
+    points = list(local_outline_a.points) + list(group.local_outline_b.points)
     corner = [min(p[i] for p in points) for i in range(3)]
     return Translation.from_vector([-c for c in corner]) * to_local
 

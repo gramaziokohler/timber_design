@@ -586,12 +586,12 @@ def add_panel_feature_definitions(ghenv, panel, definitions):
     ----------
     ghenv : object
         The component's ``ghenv``.
-    panel : :class:`timber_design_arch.elements.Panel`
+    panel : :class:`comparch.elements.Panel`
     definitions : list[:class:`timber_design_gh.panel_feature_helpers.PanelFeatureDefinition`]
 
     Returns
     -------
-    list[:class:`timber_design_arch.panel_features.PanelFeature`]
+    list[:class:`comparch.panel_features.PanelFeature`]
         The added features.
     """
     from timber_design_gh.panel_feature_helpers import add_feature_definitions
@@ -622,6 +622,7 @@ def resolve_panel_type(ghenv, panel_type):
     """
     from compas.data import json_dumps
     from compas.data import json_loads
+
     from timber_design_populator import PanelType
 
     panel_type = getattr(panel_type, "Value", panel_type)
@@ -695,7 +696,7 @@ _PANEL_JOINT_STANDARD_ARGS = ("panel_a", "panel_b", "topology", "a_segment_index
 def panel_joint_classes(topology=None, max_element_count=None):
     """Concrete panel joints offered by the panel joint rule components, by class name.
 
-    Lists the joints of :mod:`timber_design_arch.connections`.  How a joint is built inside the
+    Lists the joints of :mod:`comparch.connections`.  How a joint is built inside the
     panels is its ``detail`` (see :func:`panel_joint_detail_classes`), not its class.
 
     Parameters
@@ -709,8 +710,8 @@ def panel_joint_classes(topology=None, max_element_count=None):
     -------
     dict[str, type]
     """
-    import timber_design_arch.connections as arch_connections
-    from timber_design_arch.connections import PanelJoint
+    import comparch.connections as arch_connections
+    from comparch.connections import PanelJoint
 
     result = {}
     for name in dir(arch_connections):

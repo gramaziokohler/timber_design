@@ -4,209 +4,10 @@ This section provides visual representations of the class hierarchies and relati
 
 [TOC]
 
-## timber_design_arch
+## comparch
 
-`timber_design_arch` extends COMPAS Timber; classes from `compas_timber` and `compas_model` that appear here
-(`Element`, `PlateGeometry`, the plate joints) are documented in the
-[COMPAS Timber class diagrams](https://gramaziokohler.github.io/compas_timber/latest/contribution/class_diagrams/).
-
-### Elements
-
-```mermaid
-classDiagram
-      class Element
-      class PlateGeometry
-
-      class Panel {
-         +plate_geometry : PlateGeometry
-         +length : float
-         +width : float
-         +height : float
-         +type
-         +attributes
-         +debug_info
-         +geometry
-         +outlines
-         +outline_a
-         +outline_b
-         +thickness : float
-         +planes : tuple[Plane, Plane]
-         +normal : Vector
-         +edge_planes : dict[int, Plane]
-         +features : list[PanelFeature]
-         +interfaces
-         +is_group_element : bool
-         +set_extension_plane(edge_index, plane)
-         +apply_edge_extensions()
-         +remove_blank_extension(edge_index=None)
-         +reset()
-         +remove_features(features=None) : None
-         +compute_aabb(inflate=0.0) : Box
-         +compute_obb(inflate=0.0) : Box
-         +compute_collision_mesh() : Mesh
-         +transformation_to_local()
-         +compute_elementgeometry(include_features=True) : Brep
-         +from_outline_thickness(outline, thickness, vector=None, openings=None, orientation=None, **kwargs)
-         +from_face_thickness(brep, thickness, vector=None, orientation=None, **kwargs)
-         +from_brep(brep, orientation=None, **kwargs)
-         +from_outlines(outline_a, outline_b, openings=None, recognize_doors=False, horizontal_openings=False, orientation=None, **kwargs)
-      }
-
-      class PanelType {
-         <<enumeration>>
-         WALL
-         FLOOR
-         ROOF
-         GENERIC
-      }
-
-      class PanelFeature {
-         <<abstract>>
-         +panel_feature_type
-         +is_joinery
-         +geometry : Geometry
-         +apply(geometry, panel) : Brep
-      }
-
-      class PanelFeatureType {
-         <<enumeration>>
-         CONNECTION_INTERFACE
-         RECESS
-         OPENING
-         LINEAR
-         VOLUMETRIC
-         NONE
-      }
-
-      class Opening {
-         +opening_type
-         +outline_a
-         +outline_b
-         +shape
-         +from_outline_panel(outline, panel, opening_type=None, project_horizontal=False, name=None)
-      }
-
-      class OpeningType {
-         <<enumeration>>
-         DOOR
-         WINDOW
-      }
-
-      class MEPPenetration {
-         +outline_interior
-         +outline_core
-         +outline_exterior
-      }
-
-      class LinearService {
-         +polyline : Polyline
-         +thickness : float
-         +routing_mode : LinearServiceMode
-      }
-
-      class LinearServiceMode {
-         <<enumeration>>
-         CORE_DRILLING
-         FRAME_NOTCHING
-      }
-
-      class Niche {
-         +outline : Polyline
-         +side : LayerRole
-         +depth : float
-      }
-
-      class LayerRole {
-         <<enumeration>>
-         EXTERIOR
-         CORE
-         INTERIOR
-      }
-
-      class PanelConnectionInterface {
-         +edge_index
-         +interface_role
-         +detail_set
-         +polyline : Polyline
-         +width : float
-         +compute_elementgeometry(include_features=False) : Polyline
-         +as_plane() : Plane
-      }
-
-      class InterfaceRole {
-         <<enumeration>>
-         MAIN
-         CROSS
-         NONE
-      }
-
-      %% Inheritance relationships
-      Element <|-- Panel
-      Element <|-- PanelFeature
-      PanelFeature <|-- Opening
-      PanelFeature <|-- MEPPenetration
-      PanelFeature <|-- LinearService
-      PanelFeature <|-- Niche
-      PanelFeature <|-- PanelConnectionInterface
-
-      %% Composition and usage relationships
-      Panel *-- PlateGeometry : delegates to
-      Panel o-- PanelFeature : contains
-      Panel ..> PanelType : uses
-      PanelFeature ..> PanelFeatureType : uses
-      Opening ..> OpeningType : uses
-      LinearService ..> LinearServiceMode : uses
-      Niche ..> LayerRole : uses
-      PanelConnectionInterface ..> InterfaceRole : uses
-```
-
-### Connections
-
-```mermaid
-classDiagram
-      class PlateJoint
-      class PlateLButtJoint
-      class PlateTButtJoint
-      class PlateMiterJoint
-
-      class PanelJoint {
-         <<abstract>>
-         +interface_a : PlanarSurface
-         +interface_b : PlanarSurface
-         +panels : tuple[Optional[Panel], Optional[Panel]]
-         +panel_a : Optional[Panel]
-         +panel_b : Optional[Panel]
-         +interfaces : Optional[list[PanelConnectionInterface]]
-         +create_interfaces() : tuple[PanelConnectionInterface, PanelConnectionInterface]
-      }
-
-      class PanelLButtJoint {
-         +SUPPORTED_TOPOLOGY = TOPO_EDGE_EDGE
-         +main_panel : Panel
-         +cross_panel : Panel
-      }
-
-      class PanelTButtJoint {
-         +SUPPORTED_TOPOLOGY = TOPO_EDGE_FACE
-         +main_panel : Panel
-         +cross_panel : Panel
-      }
-
-      class PanelMiterJoint {
-         +SUPPORTED_TOPOLOGY = TOPO_EDGE_EDGE
-      }
-
-      %% Inheritance relationships
-      PlateJoint <|-- PanelJoint
-      PanelJoint <|-- PanelLButtJoint
-      PlateLButtJoint <|-- PanelLButtJoint
-      PanelJoint <|-- PanelTButtJoint
-      PlateTButtJoint <|-- PanelTButtJoint
-      PanelJoint <|-- PanelMiterJoint
-      PlateMiterJoint <|-- PanelMiterJoint
-```
-
----
+The architectural elements (`Panel`, `Layer`, `CompositeBeam`), panel features and panel joints live in the separate
+comparch package (placeholder name), built on compas_joining; see its own class diagrams.
 
 ## Populators Subsystem
 
@@ -226,7 +27,7 @@ classDiagram
         +panel_type : PanelType
         +layer_structure : LayerStructure
         +agents : list[PopulatorAgent]
-        +model : TimberModel
+        +model : ArchModel
         +joint_rule_overrides : list[JointRule]
         +max_distance : float
         +debug_info : DebugInfomation
@@ -497,7 +298,7 @@ classDiagram
 
 ### Panel Joints and their Details
 
-A panel joint (`timber_design_arch.connections`) only joins panels: it shapes their
+A panel joint (`comparch.connections`) only joins panels: it shapes their
 envelopes and creates a `PanelConnectionInterface` on each, without layers.  It
 carries an optional `detail`, which it only stores and serializes.  At the populate
 stage, `add_panel_joint_details(model, panel_types)` asks each detail for each panel's

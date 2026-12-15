@@ -12,7 +12,6 @@ from compas_timber.utils import is_point_in_polyline
 
 from timber_design_populator.connections_2d.beam2d import Beam2D
 from timber_design_populator.connections_2d.connection_solver_2d import ConnectionSolver2D
-
 from timber_design_populator.populator_agents.populator_agent import AgentBoundaryType
 from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_populator.populator_agents.void_geometry import frame_boundary
@@ -38,7 +37,7 @@ class LayerCutDetailAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer` or tuple, optional
+    layer : :class:`~comparch.elements.Layer` or tuple, optional
         The layer to cut (its sublayers are cut too).  Sets the trimming layers only: the agent
         creates nothing.
     outline_a : :class:`~compas.geometry.Polyline`

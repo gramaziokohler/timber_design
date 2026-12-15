@@ -13,8 +13,8 @@ from compas.geometry import Vector
 from compas.geometry import dot_vectors
 from compas_timber.elements import Beam
 
-from timber_design_arch.elements import Panel
-from timber_design_arch.model import ArchModel
+from comparch.elements import Panel
+from comparch.model import ArchModel
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import FasciaEdgeAgent

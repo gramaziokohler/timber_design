@@ -10,6 +10,7 @@ from compas_timber.connections import PlateTButtJoint
 from compas_timber.connections import TButtJoint
 from compas_timber.connections import XLapJoint
 from compas_timber.connections import get_clusters_from_joint_candidates
+from compas_timber.elements import Beam
 from compas_timber.errors import BeamJoiningError
 from compas_timber.utils import intersection_line_line_param
 
@@ -877,7 +878,7 @@ def guess_joint_topology_2beams(beamA, beamB, tol=1e-6, max_distance=1e-6):
 
 
 def set_default_joints(model, x_default="x-lap", t_default="t-butt", l_default="l-miter"):
-    beams = model.beams
+    beams = model.find_all_elements_of_type(Beam)
     n = len(beams)
 
     connectivity = {"L": [], "T": [], "X": []}
@@ -902,7 +903,7 @@ def set_default_joints(model, x_default="x-lap", t_default="t-butt", l_default="
 
 
 def get_clusters_from_model(model, max_distance=None, ignore_joints=True):
-    """Analyzes the model to find clusters of beams and plates. This will create JointCandidates and PlateJointCandidates in the model.
+    """Analyzes the model to find clusters of beams and plates. This will create JointCandidates in the model.
     Parameters
     ----------
     model : :class:`~compas_timber.model.TimberModel`

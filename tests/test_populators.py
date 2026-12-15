@@ -15,10 +15,10 @@ from compas.geometry import Point
 from compas.geometry import Polyline
 from compas_timber.connections import LButtJoint
 from compas_timber.connections import TButtJoint
-from timber_design_arch.elements import Layer
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
+from comparch.elements import Layer
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
 from compas_timber.elements import Plate
 
 from timber_design_populator import EdgeAgent
@@ -32,7 +32,7 @@ from timber_design_populator import stud_panel
 from timber_design_rules import CategoryRule
 
 try:
-    from timber_design_arch.panel_features import Opening  # noqa: F401
+    from comparch.panel_features import Opening  # noqa: F401
 
     _HAS_OPENING = True
 except ImportError:  # Opening not in the installed compas_timber
@@ -492,10 +492,10 @@ class TestAgentCloning:
 
     @requires_opening
     def test_binding_does_not_mutate_a_features_detail_set(self):
-        from timber_design_arch.panel_features import Opening
-        from timber_design_arch.panel_features import OpeningType
+        from comparch.panel_features import Opening
+        from comparch.panel_features import OpeningType
 
-        from timber_design_arch.model import ArchModel
+        from comparch.model import ArchModel
         from timber_design_populator.detail_sets import FramedOpeningDetailSet
 
         panel = make_panel(sheeting_inside=15.0)
@@ -514,8 +514,8 @@ class TestAgentCloning:
 
     @requires_opening
     def test_clone_shares_feature_reference(self):
-        from timber_design_arch.panel_features import Opening
-        from timber_design_arch.panel_features import OpeningType
+        from comparch.panel_features import Opening
+        from comparch.panel_features import OpeningType
 
         panel = make_panel()
         opening = Opening.from_outline_panel(make_outline(1000, 900, 2400, 2200), panel, opening_type=OpeningType.WINDOW)

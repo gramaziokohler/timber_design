@@ -16,6 +16,8 @@ from invoke.collection import Collection
 
 HERE = os.path.dirname(__file__)
 SRC = os.path.join(HERE, "src")
+# sibling clones of the unreleased dependencies; their `src` folders join the `# env:` header of `update-gh-headers --dev`
+DEV_DEPENDENCY_SRCS = [os.path.abspath(os.path.join(HERE, "..", repo, "src")) for repo in ("comparch", "compas_joining", "compas_timber_arch")]
 GH_PACKAGE = os.path.join(SRC, "timber_design_gh")
 # built .ghuser files go into the package, one folder per target (gitignored)
 GHUSER_DIR = os.path.join(GH_PACKAGE, "ghuser")
@@ -187,7 +189,7 @@ def install_gh_components(ctx, target="all", userobjects_folder=None, build=True
 @invoke.task(
     help={
         "target": "compas_timber, timber_arch or all (default)",
-        "dev": "Instead of the `# r:` requirement, add an `# env:` line pointing at the local src folder.",
+        "dev": "Instead of the `# r:` requirement, add `# env:` lines for the local src folder and the sibling dependency clones.",
         "venv": "(Optional) Rhino virtual environment name added as `# venv:`.",
     }
 )
@@ -199,7 +201,8 @@ def update_gh_headers(ctx, target="all", dev=False, venv=None):
         if venv:
             header.append("# venv: {}\n".format(venv))
         if dev:
-            header.append("# env: {}\n".format(SRC))
+            for src in [SRC] + [path for path in DEV_DEPENDENCY_SRCS if os.path.isdir(path)]:
+                header.append("# env: {}\n".format(src))
         else:
             header.append("# r: {}>={}\n".format(DIST_NAME, _version()))
 

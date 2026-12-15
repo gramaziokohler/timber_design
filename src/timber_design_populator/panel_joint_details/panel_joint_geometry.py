@@ -1,18 +1,19 @@
 """Cross-panel geometry for the panel joint details.
 
 Computed from each panel's envelope and its :class:`~timber_design_populator.PanelType`'s layer
-slots (:meth:`~timber_design_arch.elements.LayerStructure.resolve`), so the panels need no layers.
+slots (:meth:`~comparch.elements.LayerStructure.resolve`), so the panels need no layers.
 Everything is returned in one panel's local frame (its populator space): the detail sees both
 panels, and hands each one its half in its own coordinates.
 
 A layer is the slice of its panel's envelope between two through-thickness levels: its outlines
 interpolate the panel's outlines, and its faces are the panel's planes moved along the panel
-normal.  That is how :class:`~timber_design_arch.elements.Layer` builds them, so the slices here
+normal.  That is how :class:`~comparch.elements.Layer` builds them, so the slices here
 match the layers the populator builds later.
 """
 
 from __future__ import annotations
 
+from comparch.elements import LayerRole
 from compas.geometry import Plane
 from compas.geometry import Point
 from compas.geometry import Polyline
@@ -21,8 +22,6 @@ from compas.geometry import closest_point_on_line
 from compas.geometry import dot_vectors
 from compas.geometry import intersection_plane_plane
 from compas_timber.utils import get_polyline_segment_perpendicular_vector
-
-from timber_design_arch.elements import LayerRole
 
 STAGGER_ROLES = (LayerRole.EXTERIOR, LayerRole.CORE, LayerRole.INTERIOR)
 
@@ -41,8 +40,8 @@ def root_slots(panel, panel_type):
 def slice_outline(panel, level):
     """*panel*'s outline at *level* through its thickness (from ``outline_a``), in its local frame."""
     t = level / panel.thickness
-    outline_a = panel.plate_geometry.outline_a
-    outline_b = panel.plate_geometry.outline_b
+    outline_a = panel.local_outline_a
+    outline_b = panel.local_outline_b
     return Polyline([a * (1.0 - t) + b * t for a, b in zip(outline_a.points, outline_b.points)])
 
 
@@ -66,7 +65,7 @@ def layer_stagger(panel, panel_type, partner, partner_type, edge_index, main):
 
     Parameters
     ----------
-    panel, partner : :class:`~timber_design_arch.elements.Panel`
+    panel, partner : :class:`~comparch.elements.Panel`
         In a model, their envelopes shaped by the joint.
     panel_type, partner_type : :class:`~timber_design_populator.PanelType`
         The types the panels are built as.
@@ -119,10 +118,10 @@ def backing_stud_lines(panel, panel_type, partner, inset=0.0):
 
     Parameters
     ----------
-    panel : :class:`~timber_design_arch.elements.Panel`
+    panel : :class:`~comparch.elements.Panel`
     panel_type : :class:`~timber_design_populator.PanelType`
         The type *panel* is built as: where its core lies.
-    partner : :class:`~timber_design_arch.elements.Panel`
+    partner : :class:`~comparch.elements.Panel`
         Only its envelope is used.
     inset : float, optional
         How far each stud moves from the partner's face into its footprint.

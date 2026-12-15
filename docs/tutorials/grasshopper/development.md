@@ -32,7 +32,7 @@ flowchart TB
     td -->|ships| gh
 ```
 
-The components themselves are thin: they collect inputs in Grasshopper and call `timber_design_arch` / `timber_design_rules` / `compas_timber`
+The components themselves are thin: they collect inputs in Grasshopper and call `comparch` / `timber_design_rules` / `compas_timber`
 Python code running in Rhino's CPython environment. This is why changes to the plugin land in the
 `timber_design` repository, while changes to how beams, joints or BTLx processings behave land in
 the `compas_timber` repository.

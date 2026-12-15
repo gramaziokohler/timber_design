@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from comparch.elements import LayerRole
+from comparch.elements import LayerStructure
 from compas.data import Data
 from compas.data.encoders import cls_from_dtype
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.elements import LayerStructure
 
 from timber_design_populator.populator import PanelPopulator
 
@@ -29,7 +29,7 @@ class PanelType(Data):
     ----------
     name : str
         The type's name, e.g. ``"awrhho05b"``.
-    layer_structure : :class:`~timber_design_arch.elements.LayerStructure`, optional
+    layer_structure : :class:`~comparch.elements.LayerStructure`, optional
         The cross-section.  Default: one core layer.
     agents : list[:class:`~timber_design_populator.PopulatorAgent`], optional
         Panel-wide agent prototypes.  Their layers are paths in *layer_structure*, or names:
@@ -181,7 +181,7 @@ class PanelType(Data):
 
         Parameters
         ----------
-        panel : :class:`~timber_design_arch.elements.Panel`
+        panel : :class:`~comparch.elements.Panel`
 
         Raises
         ------

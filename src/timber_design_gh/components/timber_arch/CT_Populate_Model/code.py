@@ -3,9 +3,9 @@
 
 import Grasshopper
 import System
+from comparch.connections import PanelJoint
 from compas.data import json_dumps
 from compas.data import json_loads
-from timber_design_arch.connections import PanelJoint
 
 from timber_design_populator import add_panel_joint_details
 from timber_design_rules import DebugInfomation

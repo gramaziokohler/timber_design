@@ -5,8 +5,8 @@
 import Grasshopper
 import System
 
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
 
 
 def _deep_copy_def(d):

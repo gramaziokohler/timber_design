@@ -5,9 +5,9 @@
 import Grasshopper
 from Grasshopper.Kernel import GH_RuntimeMessageLevel as RML
 
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerRole
-from timber_design_arch.elements import LayerStructure
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerRole
+from comparch.elements import LayerStructure
 
 
 class PanelLayerDefinition(Grasshopper.Kernel.GH_ScriptInstance):

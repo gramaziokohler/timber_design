@@ -5,7 +5,7 @@
 import Grasshopper
 import System
 from compas_rhino.conversions import polyline_to_rhino_curve
-from timber_design_arch.panel_features import OpeningType
+from comparch.panel_features import OpeningType
 
 from timber_design_gh import curve_to_compas_polyline
 from timber_design_gh import error

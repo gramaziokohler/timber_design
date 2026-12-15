@@ -11,12 +11,12 @@ from compas_timber.utils import extend_line_segments
 from compas_timber.utils import get_polyline_segment_perpendicular_vector
 from compas_timber.utils import join_polyline_segments
 
-from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 from timber_design_populator.populator_agents.populator_agent import AgentBoundaryType
+from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 
 if TYPE_CHECKING:
+    from comparch.elements import Layer  # noqa: F401
     from compas.geometry import Polyline  # noqa: F401
-    from timber_design_arch.elements import Layer  # noqa: F401
 
 
 class LayerBoundaryAgent(PopulatorAgent):
@@ -34,7 +34,7 @@ class LayerBoundaryAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer` or str, optional
+    layer : :class:`~comparch.elements.Layer` or str, optional
         The layer whose panel outline drives boundary generation, or its path.
     internal_joint_overrides, external_joint_overrides : list, optional
         Per-agent joint-rule overrides, see :class:`PopulatorAgent`.
@@ -78,7 +78,7 @@ def layer_outer_boundary(layer) -> Polyline:
 
     Parameters
     ----------
-    layer : :class:`~timber_design_arch.elements.Layer`
+    layer : :class:`~comparch.elements.Layer`
 
     Returns
     -------

@@ -25,11 +25,11 @@ from compas_timber.connections import LLapJoint
 from compas_timber.connections import LMiterJoint
 from compas_timber.connections.joint import location_from_centerlines
 from compas_timber.elements import Beam
-from timber_design_arch.elements import LayerDefinition
-from timber_design_arch.elements import LayerStructure
-from timber_design_arch.elements import Panel
+from comparch.elements import LayerDefinition
+from comparch.elements import LayerStructure
+from comparch.elements import Panel
 from compas_timber.elements import Plate
-from timber_design_arch.model import ArchModel
+from comparch.model import ArchModel
 
 T = Translation.from_vector([500, -300, 1000]) * Rotation.from_axis_and_angle([0, 0, 1], math.radians(35))
 
@@ -140,8 +140,8 @@ def json_roundtrip(model):
 
 
 def test_protobuf_serialization_raises():
-    """timber_design_arch types are not protobuf-serializable yet: the guard raises instead of writing a TimberModel."""
-    import timber_design_arch.proto.conversions  # noqa: F401
+    """comparch types are not protobuf-serializable yet: the guard raises instead of writing a TimberModel."""
+    import comparch.proto.conversions  # noqa: F401
 
     model = ArchModel()
     outline = Polyline([Point(0, 0, 0), Point(1000, 0, 0), Point(1000, 1000, 0), Point(0, 1000, 0), Point(0, 0, 0)])
@@ -153,7 +153,7 @@ def test_protobuf_serialization_raises():
 def test_transformed_hierarchy_survives_serialization():
     """Every element of a moved panel tree loads back where it was: layers, sublayers, and children with their own placement.
 
-    JSON only: timber_design_arch does not support protobuf yet.
+    JSON only: comparch does not support protobuf yet.
     """
     roundtrip = json_roundtrip
     model = ArchModel()

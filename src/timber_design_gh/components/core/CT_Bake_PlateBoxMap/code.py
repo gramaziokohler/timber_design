@@ -8,6 +8,7 @@ import Rhino
 import rhinoscriptsyntax as rs
 from compas_rhino.conversions import frame_to_rhino
 
+from compas_timber.elements import Plate
 from timber_design_gh import item_input_valid_cpython
 from Rhino import Render
 from Rhino.Geometry import Interval
@@ -48,8 +49,8 @@ class BakePlateMap(Grasshopper.Kernel.GH_ScriptInstance):
             return
 
         try:
-            frames = [frame_to_rhino(b.frame) for b in model.plates]
-            breps = [beam.geometry.native_brep for beam in model.plates]
+            frames = [frame_to_rhino(b.frame) for b in model.find_all_elements_of_type(Plate)]
+            breps = [beam.geometry.native_brep for beam in model.find_all_elements_of_type(Plate)]
 
             if frames and breps:
                 rs.EnableRedraw(False)

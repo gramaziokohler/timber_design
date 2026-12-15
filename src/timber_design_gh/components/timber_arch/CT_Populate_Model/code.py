@@ -3,7 +3,7 @@
 
 import Grasshopper
 import System
-from comparch.connections import PanelJoint
+from archkit.connections import PanelJoint
 from compas.data import json_dumps
 from compas.data import json_loads
 

@@ -3,8 +3,8 @@
 
 import Grasshopper
 import System
-from comparch.elements import Layer
-from comparch.elements import Panel
+from archkit.elements import Layer
+from archkit.elements import Panel
 from compas.geometry import Translation
 from compas.scene import Scene
 from compas_timber.base import TimberElement

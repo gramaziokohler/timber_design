@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from comparch.connections import PanelTButtJoint
+from archkit.connections import PanelTButtJoint
 
 from timber_design_populator.detail_sets.t_generic_panel_joint_detail_set import TGenericPanelJointDetailSet
 
@@ -11,7 +11,7 @@ from .panel_joint_geometry import backing_stud_lines
 
 
 class TGenericPanelJointDetail(PanelJointDetail):
-    """A generic detail for a T-butt junction (:class:`~comparch.connections.PanelTButtJoint`).
+    """A generic detail for a T-butt junction (:class:`~archkit.connections.PanelTButtJoint`).
 
     Gives each panel's interface a
     :class:`~timber_design_populator.detail_sets.TGenericPanelJointDetailSet`: on the cross panel

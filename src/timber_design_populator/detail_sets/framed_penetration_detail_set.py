@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from comparch.elements import LayerRole
-from comparch.panel_features import MEPPenetration
+from archkit.elements import LayerRole
+from archkit.panel_features import MEPPenetration
 from compas_timber.errors import FeatureApplicationError
 
 from timber_design_populator.populator_agents.layer_cut_detail_agent import LayerCutDetailAgent

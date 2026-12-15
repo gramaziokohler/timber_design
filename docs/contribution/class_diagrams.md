@@ -4,10 +4,10 @@ This section provides visual representations of the class hierarchies and relati
 
 [TOC]
 
-## comparch
+## archkit
 
 The architectural elements (`Panel`, `Layer`, `CompositeBeam`), panel features and panel joints live in the separate
-comparch package (placeholder name), built on compas_joining; see its own class diagrams.
+archkit package, built on compas_joining; see its own class diagrams.
 
 ## Populators Subsystem
 
@@ -298,7 +298,7 @@ classDiagram
 
 ### Panel Joints and their Details
 
-A panel joint (`comparch.connections`) only joins panels: it shapes their
+A panel joint (`archkit.connections`) only joins panels: it shapes their
 envelopes and creates a `PanelConnectionInterface` on each, without layers.  It
 carries an optional `detail`, which it only stores and serializes.  At the populate
 stage, `add_panel_joint_details(model, panel_types)` asks each detail for each panel's

@@ -181,7 +181,7 @@
         },
         "default_detail_sets": [
             [
-                "comparch.panel_features/Opening",
+                "archkit.panel_features/Opening",
                 {
                     "data": {
                         "cut_offsets": null,
@@ -197,7 +197,7 @@
                 }
             ],
             [
-                "comparch.panel_features/MEPPenetration",
+                "archkit.panel_features/MEPPenetration",
                 {
                     "data": {
                         "header_width": null,
@@ -211,7 +211,7 @@
                 }
             ],
             [
-                "comparch.panel_features/Niche",
+                "archkit.panel_features/Niche",
                 {
                     "data": {
                         "header_width": null,
@@ -225,7 +225,7 @@
                 }
             ],
             [
-                "comparch.panel_features/LinearService",
+                "archkit.panel_features/LinearService",
                 {
                     "data": {
                         "mode": "drilling"
@@ -255,7 +255,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 24
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "6977356c-35e0-4654-abc5-76b0864b54c4",
                                     "name": "cladding"
                                 },
@@ -271,7 +271,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 30
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "6253e034-54f6-4616-bf4f-75f37ba98078",
                                     "name": "battens"
                                 },
@@ -284,14 +284,14 @@
                                         "sublayer_defs": [],
                                         "thickness": 15
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "06002bc1-dd1e-4a6b-b84e-f577cc74c9f0",
                                     "name": "sheathing"
                                 }
                             ],
                             "thickness": 69
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "663dfc5b-eec9-4e16-a620-1bfbe20af9ed",
                         "name": "exterior"
                     },
@@ -307,7 +307,7 @@
                             "sublayer_defs": [],
                             "thickness": 160
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "eba18ccd-0cd7-4f56-b683-e804f4caec9a",
                         "name": "core"
                     },
@@ -320,13 +320,13 @@
                             "sublayer_defs": [],
                             "thickness": 18
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "6b604cfd-7fd0-46aa-9323-d3a4ecad9133",
                         "name": "interior"
                     }
                 ]
             },
-            "dtype": "comparch.elements/LayerStructure",
+            "dtype": "archkit.elements/LayerStructure",
             "guid": "48fcbdd2-8ab4-4ff7-aadc-23e849159766"
         },
         "max_distance": null,

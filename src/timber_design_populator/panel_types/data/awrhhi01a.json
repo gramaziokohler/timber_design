@@ -242,7 +242,7 @@
         },
         "default_detail_sets": [
             [
-                "comparch.panel_features/Opening",
+                "archkit.panel_features/Opening",
                 {
                     "data": {
                         "cut_offsets": null,
@@ -258,7 +258,7 @@
                 }
             ],
             [
-                "comparch.panel_features/MEPPenetration",
+                "archkit.panel_features/MEPPenetration",
                 {
                     "data": {
                         "header_width": null,
@@ -272,7 +272,7 @@
                 }
             ],
             [
-                "comparch.panel_features/Niche",
+                "archkit.panel_features/Niche",
                 {
                     "data": {
                         "header_width": null,
@@ -286,7 +286,7 @@
                 }
             ],
             [
-                "comparch.panel_features/LinearService",
+                "archkit.panel_features/LinearService",
                 {
                     "data": {
                         "mode": "drilling"
@@ -316,7 +316,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 24
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "d23db2ad-d211-48d2-b314-389e06285d41",
                                     "name": "cladding"
                                 },
@@ -332,7 +332,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 30
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "b0cc60f2-d0e9-439f-9b53-734ea8c9c52d",
                                     "name": "battens"
                                 },
@@ -347,14 +347,14 @@
                                         "sublayer_defs": [],
                                         "thickness": 12.5
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "da9e1d85-a160-4543-948f-0b6378a8080c",
                                     "name": "sheathing"
                                 }
                             ],
                             "thickness": 66.5
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "d3882c30-da6f-429f-8da2-1c2da33a7e4a",
                         "name": "exterior"
                     },
@@ -369,7 +369,7 @@
                             "sublayer_defs": [],
                             "thickness": 160
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "a7992252-cffe-4a8e-91bc-a7b8468a0dc6",
                         "name": "core"
                     },
@@ -391,7 +391,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 10
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "cbcb50ff-18d6-4c8c-9951-17677c237a9e",
                                     "name": "bracing"
                                 },
@@ -406,7 +406,7 @@
                                         "sublayer_defs": [],
                                         "thickness": 40
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "49b62879-ef3c-4a15-b0af-fda2d484515c",
                                     "name": "installation"
                                 },
@@ -419,20 +419,20 @@
                                         "sublayer_defs": [],
                                         "thickness": 12.5
                                     },
-                                    "dtype": "comparch.elements/LayerDefinition",
+                                    "dtype": "archkit.elements/LayerDefinition",
                                     "guid": "15f9f6a4-6218-4bc7-92e1-32ed07d69a62",
                                     "name": "lining"
                                 }
                             ],
                             "thickness": 62.5
                         },
-                        "dtype": "comparch.elements/LayerDefinition",
+                        "dtype": "archkit.elements/LayerDefinition",
                         "guid": "cb56dcf4-5c7b-4544-8d1e-581791236237",
                         "name": "interior"
                     }
                 ]
             },
-            "dtype": "comparch.elements/LayerStructure",
+            "dtype": "archkit.elements/LayerStructure",
             "guid": "769a7786-11dc-4ac6-bf83-2bf113c5a9f5"
         },
         "max_distance": null,

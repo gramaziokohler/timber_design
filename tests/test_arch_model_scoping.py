@@ -1,4 +1,4 @@
-"""Scoping of topology finding in an ArchModel holding compas_timber beams and plates as well as comparch panels."""
+"""Scoping of topology finding in an ArchModel holding compas_timber beams and plates as well as archkit panels."""
 
 from compas.geometry import Line
 from compas.geometry import Point
@@ -9,8 +9,8 @@ from compas_timber.connections import JointTopology
 from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 
-from comparch.elements import Panel
-from comparch.model import ArchModel
+from archkit.elements import Panel
+from archkit.model import ArchModel
 
 
 # ArchModel has no beam/plate accessors (it does not know compas_timber): scope topology finding by type,

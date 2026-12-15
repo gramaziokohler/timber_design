@@ -17,7 +17,7 @@ from invoke.collection import Collection
 HERE = os.path.dirname(__file__)
 SRC = os.path.join(HERE, "src")
 # sibling clones of the unreleased dependencies; their `src` folders join the `# env:` header of `update-gh-headers --dev`
-DEV_DEPENDENCY_SRCS = [os.path.abspath(os.path.join(HERE, "..", repo, "src")) for repo in ("comparch", "compas_joining", "compas_timber_arch")]
+DEV_DEPENDENCY_SRCS = [os.path.abspath(os.path.join(HERE, "..", repo, "src")) for repo in ("archkit", "compas_joining", "compas_timber_arch")]
 GH_PACKAGE = os.path.join(SRC, "timber_design_gh")
 # built .ghuser files go into the package, one folder per target (gitignored)
 GHUSER_DIR = os.path.join(GH_PACKAGE, "ghuser")

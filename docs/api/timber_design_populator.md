@@ -1,7 +1,7 @@
 # Panel Populators
 
 The `timber_design_populator` package frames a
-:class:`~comparch.elements.Panel` with beams and plates.  See the
+:class:`~archkit.elements.Panel` with beams and plates.  See the
 [Populating Panels](../user_guide/populating_panels.md) guide for the workflow.
 
 ```python

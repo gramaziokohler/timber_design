@@ -9,10 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-* Moved `timber_design_arch` out into the separate comparch package (placeholder name). Import from `comparch` instead of `timber_design_arch`; the JSON data of the bundled panel types was updated accordingly. comparch does not depend on compas_timber: it builds on compas_joining (placeholder name), on which compas_timber builds too.
+* Moved `timber_design_arch` out into the separate archkit package. Import from `archkit` instead of `timber_design_arch`; the JSON data of the bundled panel types was updated accordingly. archkit does not depend on compas_timber: it builds on compas_joining (placeholder name), on which compas_timber builds too.
 * `ArchModel` is now a `compas_joining.JointModel`, not a `TimberModel`. It has no `beams` / `plates`: use `model.find_all_elements_of_type(Beam)`. Panels are plate-like, so `compute_topologies()` also finds candidates between panels and compas_timber plates.
 * `Panel` and `Layer` keep their outlines themselves: `panel.plate_geometry.outline_a` is now `panel.local_outline_a`, and `layer.plate_geometry.edge_planes` is `layer.local_edge_planes`.
-* Requires the compas_timber version built on compas_joining (branch `compas_arch_rebased`), compas_joining and comparch; `[tool.uv.sources]` points at local clones until they are released. Lifted the `compas <2.16` cap.
+* Requires the compas_timber version built on compas_joining (branch `compas_arch_rebased`), compas_joining and archkit; `[tool.uv.sources]` points at local clones until they are released. Lifted the `compas <2.16` cap.
 * The Grasshopper components that list beams and plates (`CT_Bake_BeamBoxMap`, `CT_Bake_PlateBoxMap`, `CT_ShowElementIndex`, `CT_Show_Elements_by_Type`) find them by type, so they work on an `ArchModel`.
 
 ### Added

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from comparch.elements import LayerRole
-from comparch.panel_features import PanelConnectionInterface
+from archkit.elements import LayerRole
+from archkit.panel_features import PanelConnectionInterface
 from compas.geometry import Vector
 from compas_timber.errors import FeatureApplicationError
 
@@ -19,7 +19,7 @@ class PanelJointDetailSet(DetailAgentSet):
     A :class:`~timber_design_populator.panel_joint_details.PanelJointDetail` on a panel joint does
     the cross-panel calculation once, with both panels and their panel types in view, and
     :func:`~timber_design_populator.add_panel_joint_details` puts each panel's half on that
-    panel's :class:`~comparch.panel_features.PanelConnectionInterface` as one of these
+    panel's :class:`~archkit.panel_features.PanelConnectionInterface` as one of these
     sets.  Its inputs are already in that panel's local frame (populator space), so expanding it
     needs nothing from the other panel.
 

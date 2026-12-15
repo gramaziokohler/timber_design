@@ -1,4 +1,4 @@
-"""comparch and compas_timber elements in one ArchModel: they meet through the element kinds of compas_joining."""
+"""archkit and compas_timber elements in one ArchModel: they meet through the element kinds of compas_joining."""
 
 from compas.geometry import Point
 from compas.geometry import Polyline
@@ -8,9 +8,9 @@ from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 from compas_timber.fabrication import BTLxWriter
 
-from comparch.elements import CompositeBeam
-from comparch.elements import Panel
-from comparch.model import ArchModel
+from archkit.elements import CompositeBeam
+from archkit.elements import Panel
+from archkit.model import ArchModel
 
 
 def _corner_outlines():

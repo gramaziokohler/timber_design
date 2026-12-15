@@ -12,17 +12,17 @@ import pytest
 
 from compas.geometry import Point
 from compas.geometry import Polyline
-from comparch.elements import Layer
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerStructure
-from comparch.elements import Panel
-from comparch.model import ArchModel
+from archkit.elements import Layer
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerStructure
+from archkit.elements import Panel
+from archkit.model import ArchModel
 
 from timber_design_populator import stud_panel
 
 try:
-    from comparch.panel_features.opening import Opening
-    from comparch.panel_features.opening import OpeningType
+    from archkit.panel_features.opening import Opening
+    from archkit.panel_features.opening import OpeningType
     from timber_design_populator.detail_sets import FramedOpeningDetailSet
 
     HAS_OPENING = True

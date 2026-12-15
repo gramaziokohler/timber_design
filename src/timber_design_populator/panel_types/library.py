@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import os
 
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerRole
-from comparch.elements import LayerStructure
-from comparch.panel_features import LinearService
-from comparch.panel_features import MEPPenetration
-from comparch.panel_features import Niche
-from comparch.panel_features import Opening
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerRole
+from archkit.elements import LayerStructure
+from archkit.panel_features import LinearService
+from archkit.panel_features import MEPPenetration
+from archkit.panel_features import Niche
+from archkit.panel_features import Opening
 from compas.data import json_dump
 from compas.data import json_load
 
@@ -68,7 +68,7 @@ def stud_wall_type(
 
     Parameters
     ----------
-    layer_structure : :class:`~comparch.elements.LayerStructure`, optional
+    layer_structure : :class:`~archkit.elements.LayerStructure`, optional
         The cross-section.  Default: :func:`stud_wall_layers` of the sheeting thicknesses.
     name : str, optional
     standard_beam_width, stud_spacing, stud_width, edge_stud_width, top_plate_beam_width, bottom_plate_beam_width, standard_beam_width_increment, joint_rule_overrides, default_detail_sets, max_distance : optional
@@ -128,7 +128,7 @@ def stud_wall_layers(exterior_sheeting_thickness=None, interior_sheeting_thickne
 
     Returns
     -------
-    :class:`~comparch.elements.LayerStructure`
+    :class:`~archkit.elements.LayerStructure`
         Exterior first.  The core has no fixed thickness, so the wall fits any panel thicker
         than its sheeting.
     """
@@ -222,7 +222,7 @@ def stud_panel(
     """Create a populator for a standard stud-framed wall panel: :func:`~timber_design_populator.stud_wall_type` for the panel's own layers.
 
     Uses the panel's exterior, core and interior role layers
-    (see :class:`~comparch.elements.LayerStructure`): the exterior and
+    (see :class:`~archkit.elements.LayerStructure`): the exterior and
     interior layers, when present, each receive a
     :class:`~timber_design_populator.PlateAgent` and the core layer
     receives the framing agents.  A panel without a ``layer_structure`` has a
@@ -236,7 +236,7 @@ def stud_panel(
 
     Parameters
     ----------
-    panel : :class:`comparch.elements.Panel`
+    panel : :class:`archkit.elements.Panel`
         The panel to populate.
     standard_beam_width : float, optional
         Default width for every framing beam category not given an explicit

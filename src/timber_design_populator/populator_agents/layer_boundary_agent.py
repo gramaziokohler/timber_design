@@ -15,7 +15,7 @@ from timber_design_populator.populator_agents.populator_agent import AgentBounda
 from timber_design_populator.populator_agents.populator_agent import PopulatorAgent
 
 if TYPE_CHECKING:
-    from comparch.elements import Layer  # noqa: F401
+    from archkit.elements import Layer  # noqa: F401
     from compas.geometry import Polyline  # noqa: F401
 
 
@@ -34,7 +34,7 @@ class LayerBoundaryAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~comparch.elements.Layer` or str, optional
+    layer : :class:`~archkit.elements.Layer` or str, optional
         The layer whose panel outline drives boundary generation, or its path.
     internal_joint_overrides, external_joint_overrides : list, optional
         Per-agent joint-rule overrides, see :class:`PopulatorAgent`.
@@ -78,7 +78,7 @@ def layer_outer_boundary(layer) -> Polyline:
 
     Parameters
     ----------
-    layer : :class:`~comparch.elements.Layer`
+    layer : :class:`~archkit.elements.Layer`
 
     Returns
     -------

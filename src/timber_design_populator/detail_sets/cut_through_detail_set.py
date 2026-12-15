@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from comparch.elements import LayerRole
-from comparch.panel_features import MEPPenetration
-from comparch.panel_features import Opening
+from archkit.elements import LayerRole
+from archkit.panel_features import MEPPenetration
+from archkit.panel_features import Opening
 
 from timber_design_populator.populator_agents.layer_cut_detail_agent import LayerCutDetailAgent
 

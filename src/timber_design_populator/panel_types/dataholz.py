@@ -14,12 +14,12 @@ the conditions they hold under.
 
 from __future__ import annotations
 
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerStructure
-from comparch.panel_features import LinearService
-from comparch.panel_features import MEPPenetration
-from comparch.panel_features import Niche
-from comparch.panel_features import Opening
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerStructure
+from archkit.panel_features import LinearService
+from archkit.panel_features import MEPPenetration
+from archkit.panel_features import Niche
+from archkit.panel_features import Opening
 from compas.geometry import Vector
 
 from timber_design_populator.detail_sets import CutThroughDetailSet

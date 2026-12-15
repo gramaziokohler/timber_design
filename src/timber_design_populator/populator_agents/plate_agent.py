@@ -10,7 +10,7 @@ class PlateAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~comparch.elements.Layer` or str, optional
+    layer : :class:`~archkit.elements.Layer` or str, optional
         The sheathing layer to generate the plate for, or its path.
     """
 

@@ -6,7 +6,7 @@ import System
 from compas.scene import Scene
 from compas_rhino.conversions import plane_to_compas_frame
 
-from comparch.elements import Panel as CTPanel
+from archkit.elements import Panel as CTPanel
 from timber_design_gh import list_input_valid_cpython
 from timber_design_gh import add_panel_feature_definitions
 from timber_design_gh import item_input_valid_cpython

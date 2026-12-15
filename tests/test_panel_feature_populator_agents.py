@@ -7,14 +7,14 @@ from compas.geometry import Plane
 from compas.geometry import Point
 from compas.geometry import Polyline
 from compas.geometry import Vector
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerRole
-from comparch.elements import LayerStructure
-from comparch.elements import Panel
-from comparch.model import ArchModel
-from comparch.panel_features import LinearService
-from comparch.panel_features import MEPPenetration
-from comparch.panel_features import Niche
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerRole
+from archkit.elements import LayerStructure
+from archkit.elements import Panel
+from archkit.model import ArchModel
+from archkit.panel_features import LinearService
+from archkit.panel_features import MEPPenetration
+from archkit.panel_features import Niche
 from compas_timber.elements import Plate
 from compas_timber.fabrication import FreeContour
 

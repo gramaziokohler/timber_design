@@ -5,8 +5,8 @@
 import Grasshopper
 import System
 
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerStructure
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerStructure
 
 
 def _deep_copy_def(d):

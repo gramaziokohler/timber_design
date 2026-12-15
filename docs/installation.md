@@ -34,12 +34,12 @@ Install the package (`timber_design_rules`, `timber_design_populator` and `timbe
 uv pip install -e ".[dev]"
 ```
 
-Until they are released, compas_joining, comparch and the compas_timber version built on compas_joining are taken
+Until they are released, compas_joining, archkit and the compas_timber version built on compas_joining are taken
 from local clones next to this repository (see `[tool.uv.sources]` in `pyproject.toml`): `../compas_joining`,
-`../comparch` and `../compas_timber_arch` (compas_timber, branch `compas_arch_rebased`). With pip, install them first:
+`../archkit` and `../compas_timber_arch` (compas_timber, branch `compas_arch_rebased`). With pip, install them first:
 
 ```bash
-pip install -e ../compas_joining -e ../compas_timber_arch -e ../comparch
+pip install -e ../compas_joining -e ../compas_timber_arch -e ../archkit
 ```
 
 To compile the Rhino8 Grasshopper components (core and the timber_arch add-on)

@@ -5,8 +5,8 @@
 import Grasshopper
 import System
 from compas_rhino.conversions import polyline_to_rhino_curve
-from comparch.elements import LayerRole
-from comparch.panel_features import Niche
+from archkit.elements import LayerRole
+from archkit.panel_features import Niche
 
 from timber_design_gh import curve_to_compas_polyline
 from timber_design_gh import error

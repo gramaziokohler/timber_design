@@ -41,7 +41,7 @@ dependencies = [
     "compas_brep >= 0.3.1",
     "compas_timber >= 3.0, < 4.0",
     "compas_joining",
-    "comparch",
+    "archkit",
     "compas_pb >= 1.2.0, < 2.0",
 ]
 
@@ -184,9 +184,9 @@ max-doc-length = 179
 docstring-code-format = true
 docstring-code-line-length = "dynamic"
 
-# compas_timber with the compas_joining refactor (branch compas_arch_rebased), compas_joining and comparch are not
+# compas_timber with the compas_joining refactor (branch compas_arch_rebased), compas_joining and archkit are not
 # released yet: use local clones next to this repository.
 [tool.uv.sources]
 compas_timber = { path = "../compas_timber_arch", editable = true }
 compas_joining = { path = "../compas_joining", editable = true }
-comparch = { path = "../comparch", editable = true }
+archkit = { path = "../archkit", editable = true }

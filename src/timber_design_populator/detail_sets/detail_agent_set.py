@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from comparch.elements import LayerRole
+from archkit.elements import LayerRole
 from compas.data import Data
 
 
 class DetailAgentSet(Data):
     """Base class of detail sets: coordinate several agents that together build one feature.
 
-    A feature (:class:`~comparch.panel_features.PanelFeature`) states design intent: where an
+    A feature (:class:`~archkit.panel_features.PanelFeature`) states design intent: where an
     opening is, which side a niche is on.  A detail set decides how that is built: it reads
     the feature and the panel's layers, derives what each agent needs (frames, outlines, depths,
     shared widths), and :meth:`expand`\\ s into ordinary bound agents, e.g. a
@@ -54,11 +54,11 @@ class DetailAgentSet(Data):
 
         Parameters
         ----------
-        feature : :class:`~comparch.panel_features.PanelFeature`
+        feature : :class:`~archkit.panel_features.PanelFeature`
             One of :attr:`FEATURE_TYPES`.
-        panel : :class:`~comparch.elements.Panel`
+        panel : :class:`~archkit.elements.Panel`
             The panel being populated.
-        layer_tree : dict[tuple, :class:`~comparch.elements.Layer`]
+        layer_tree : dict[tuple, :class:`~archkit.elements.Layer`]
             The panel's layers in populator space, by layer path.
         standard_beam_width : float, optional
             The populator's default beam width, for coordination that depends on widths.

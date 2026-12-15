@@ -11,7 +11,7 @@ The `timber_design` distribution contains three top-level packages:
 | [`timber_design_gh`](src/timber_design_gh) | Grasshopper helpers and the sources of the **compas_timber** and **timber_arch** Yak packages |
 
 The architectural elements (`Panel`, `Layer`/`LayerStructure`, panel features, panel joints and `ArchModel`) live in
-the separate **comparch** package (placeholder name). Both comparch and compas_timber build on **compas_joining**
+the separate **archkit** package. Both archkit and compas_timber build on **compas_joining**
 (placeholder name), which provides the element-agnostic joinery, so an `ArchModel` holds panels together with
 compas_timber beams and plates.
 

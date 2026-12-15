@@ -24,20 +24,20 @@ from compas.geometry import Vector
 from compas_timber.connections import LButtJoint
 from compas_timber.connections import TButtJoint
 from compas_timber.elements import Beam
-from comparch.elements import Layer
-from comparch.elements import LayerDefinition
-from comparch.elements import LayerStructure
-from comparch.elements import Panel
+from archkit.elements import Layer
+from archkit.elements import LayerDefinition
+from archkit.elements import LayerStructure
+from archkit.elements import Panel
 from compas_timber.elements import Plate
-from comparch.model import ArchModel
+from archkit.model import ArchModel
 
 from timber_design_populator import stud_panel
 from timber_design_populator.connections_2d.beam2d import Beam2D
 from timber_design_rules import CategoryRule
 
 try:
-    from comparch.panel_features.opening import Opening
-    from comparch.panel_features.opening import OpeningType
+    from archkit.panel_features.opening import Opening
+    from archkit.panel_features.opening import OpeningType
 
     HAS_OPENING = True
 except ImportError:

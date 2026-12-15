@@ -1,19 +1,19 @@
 """Cross-panel geometry for the panel joint details.
 
 Computed from each panel's envelope and its :class:`~timber_design_populator.PanelType`'s layer
-slots (:meth:`~comparch.elements.LayerStructure.resolve`), so the panels need no layers.
+slots (:meth:`~archkit.elements.LayerStructure.resolve`), so the panels need no layers.
 Everything is returned in one panel's local frame (its populator space): the detail sees both
 panels, and hands each one its half in its own coordinates.
 
 A layer is the slice of its panel's envelope between two through-thickness levels: its outlines
 interpolate the panel's outlines, and its faces are the panel's planes moved along the panel
-normal.  That is how :class:`~comparch.elements.Layer` builds them, so the slices here
+normal.  That is how :class:`~archkit.elements.Layer` builds them, so the slices here
 match the layers the populator builds later.
 """
 
 from __future__ import annotations
 
-from comparch.elements import LayerRole
+from archkit.elements import LayerRole
 from compas.geometry import Plane
 from compas.geometry import Point
 from compas.geometry import Polyline
@@ -65,7 +65,7 @@ def layer_stagger(panel, panel_type, partner, partner_type, edge_index, main):
 
     Parameters
     ----------
-    panel, partner : :class:`~comparch.elements.Panel`
+    panel, partner : :class:`~archkit.elements.Panel`
         In a model, their envelopes shaped by the joint.
     panel_type, partner_type : :class:`~timber_design_populator.PanelType`
         The types the panels are built as.
@@ -118,10 +118,10 @@ def backing_stud_lines(panel, panel_type, partner, inset=0.0):
 
     Parameters
     ----------
-    panel : :class:`~comparch.elements.Panel`
+    panel : :class:`~archkit.elements.Panel`
     panel_type : :class:`~timber_design_populator.PanelType`
         The type *panel* is built as: where its core lies.
-    partner : :class:`~comparch.elements.Panel`
+    partner : :class:`~archkit.elements.Panel`
         Only its envelope is used.
     inset : float, optional
         How far each stud moves from the partner's face into its footprint.

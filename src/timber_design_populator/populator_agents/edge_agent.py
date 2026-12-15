@@ -58,7 +58,7 @@ class EdgeAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~comparch.elements.Layer` or str, optional
+    layer : :class:`~archkit.elements.Layer` or str, optional
         The layer whose panel outline drives edge-beam placement, or its path.
     edge_stud_width, top_plate_beam_width, bottom_plate_beam_width : float, optional
         Explicit per-category beam widths.  Any left unset are filled with the

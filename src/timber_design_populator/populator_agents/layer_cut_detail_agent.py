@@ -37,7 +37,7 @@ class LayerCutDetailAgent(PopulatorAgent):
 
     Parameters
     ----------
-    layer : :class:`~comparch.elements.Layer` or tuple, optional
+    layer : :class:`~archkit.elements.Layer` or tuple, optional
         The layer to cut (its sublayers are cut too).  Sets the trimming layers only: the agent
         creates nothing.
     outline_a : :class:`~compas.geometry.Polyline`

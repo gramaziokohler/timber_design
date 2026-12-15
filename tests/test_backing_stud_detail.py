@@ -10,11 +10,11 @@ from compas.geometry import Vector
 from compas_timber.connections import JointTopology
 from compas_timber.elements import Beam
 
-from comparch.connections import PanelJoint
-from comparch.connections import PanelLButtJoint
-from comparch.connections import PanelTButtJoint
-from comparch.elements import Panel
-from comparch.model import ArchModel
+from archkit.connections import PanelJoint
+from archkit.connections import PanelLButtJoint
+from archkit.connections import PanelTButtJoint
+from archkit.elements import Panel
+from archkit.model import ArchModel
 
 from timber_design_populator import BackingStudDetailAgent
 from timber_design_populator import LGenericPanelJointDetail

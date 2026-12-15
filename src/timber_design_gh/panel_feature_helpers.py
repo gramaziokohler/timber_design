@@ -2,7 +2,7 @@
 
 A feature component outputs a *definition*: the feature's world-space geometry and its
 parameters. A panel component turns each definition into an actual
-:class:`~comparch.panel_features.PanelFeature` while it creates the panel, via
+:class:`~archkit.panel_features.PanelFeature` while it creates the panel, via
 :func:`add_feature_definitions`. Since the panel is created fresh on every solve, features
 never accumulate, and they are in place before any populator is configured from the panel.
 
@@ -18,12 +18,12 @@ actual layers.
 Nothing here depends on Rhino, so it can be used and tested outside Grasshopper.
 """
 
-from comparch.elements import LayerRole
-from comparch.panel_features import LinearService
-from comparch.panel_features import MEPPenetration
-from comparch.panel_features import Niche
-from comparch.panel_features import Opening
-from comparch.panel_features import OpeningType
+from archkit.elements import LayerRole
+from archkit.panel_features import LinearService
+from archkit.panel_features import MEPPenetration
+from archkit.panel_features import Niche
+from archkit.panel_features import Opening
+from archkit.panel_features import OpeningType
 from compas.geometry import Frame
 from compas.geometry import Point
 from compas.geometry import Polyline
@@ -93,12 +93,12 @@ class PanelFeatureDefinition(object):
 
         Parameters
         ----------
-        panel : :class:`comparch.elements.Panel`
+        panel : :class:`archkit.elements.Panel`
             The panel.  Its layers are not used.
 
         Returns
         -------
-        :class:`comparch.panel_features.PanelFeature`
+        :class:`archkit.panel_features.PanelFeature`
         """
         raise NotImplementedError
 
@@ -128,7 +128,7 @@ class OpeningDefinition(PanelFeatureDefinition):
     ----------
     outline : :class:`compas.geometry.Polyline`
         Closed world-space outline, drawn on or parallel to the panel.
-    opening_type : :class:`comparch.panel_features.OpeningType`, optional
+    opening_type : :class:`archkit.panel_features.OpeningType`, optional
         Window (default) or door.
     project_horizontal : bool, optional
         Extrude sloped openings horizontally instead of along the panel normal.
@@ -197,7 +197,7 @@ class NicheDefinition(PanelFeatureDefinition):
     ----------
     outline : :class:`compas.geometry.Polyline`
         Closed world-space outline, drawn on or parallel to the panel.
-    side : :class:`comparch.elements.LayerRole` | str
+    side : :class:`archkit.elements.LayerRole` | str
         :attr:`LayerRole.EXTERIOR` or :attr:`LayerRole.INTERIOR`.
     depth : float, optional
         Depth of the recess, measured from the panel face. ``None`` (default) takes the
@@ -268,7 +268,7 @@ def add_feature_definitions(panel, definitions):
 
     Parameters
     ----------
-    panel : :class:`comparch.elements.Panel`
+    panel : :class:`archkit.elements.Panel`
     definitions : list[:class:`PanelFeatureDefinition`]
         Definitions that do not lie on *panel* are skipped, so the same list can be given
         to every panel.

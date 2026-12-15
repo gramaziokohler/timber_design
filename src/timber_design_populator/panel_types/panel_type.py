@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from comparch.elements import LayerRole
-from comparch.elements import LayerStructure
+from archkit.elements import LayerRole
+from archkit.elements import LayerStructure
 from compas.data import Data
 from compas.data.encoders import cls_from_dtype
 
@@ -29,7 +29,7 @@ class PanelType(Data):
     ----------
     name : str
         The type's name, e.g. ``"awrhho05b"``.
-    layer_structure : :class:`~comparch.elements.LayerStructure`, optional
+    layer_structure : :class:`~archkit.elements.LayerStructure`, optional
         The cross-section.  Default: one core layer.
     agents : list[:class:`~timber_design_populator.PopulatorAgent`], optional
         Panel-wide agent prototypes.  Their layers are paths in *layer_structure*, or names:
@@ -181,7 +181,7 @@ class PanelType(Data):
 
         Parameters
         ----------
-        panel : :class:`~comparch.elements.Panel`
+        panel : :class:`~archkit.elements.Panel`
 
         Raises
         ------

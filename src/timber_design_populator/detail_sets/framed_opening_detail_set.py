@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Optional
 
-from comparch.elements import LayerRole
-from comparch.panel_features import Opening
-from comparch.panel_features import OpeningType
+from archkit.elements import LayerRole
+from archkit.panel_features import Opening
+from archkit.panel_features import OpeningType
 from compas.geometry import Polyline
 from compas.geometry import offset_polygon
 from compas_timber.errors import FeatureApplicationError

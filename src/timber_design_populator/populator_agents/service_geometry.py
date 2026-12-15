@@ -8,7 +8,7 @@ being reset or serialized.
 
 from __future__ import annotations
 
-from comparch.elements import LayerRole
+from archkit.elements import LayerRole
 from compas.geometry import Point
 from compas.geometry import dot_vectors
 from compas.geometry import intersection_segment_segment_xy

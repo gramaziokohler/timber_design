@@ -17,13 +17,13 @@
             },
             {
                 "name": "layer_structure",
-                "description": "LayerStructure (CT: Panel Layer Definition, CT: Subdivide Layer): the cross-section.",
+                "description": "LayerStructure (AK: Panel Layer Definition, AK: Subdivide Layer): the cross-section.",
                 "typeHintID": "none",
                 "scriptParamAccess": 0
             },
             {
                 "name": "agents",
-                "description": "Panel-wide agents (CT: Layer Agent) that build the layers, on layer paths of the same layer structure (CT: Decompose LayerStructure).",
+                "description": "Panel-wide agents (CT: Layer Agent) that build the layers, on layer paths of the same layer structure (AK: Decompose LayerStructure).",
                 "typeHintID": "none",
                 "scriptParamAccess": 1
             },

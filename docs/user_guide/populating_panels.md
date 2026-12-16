@@ -113,9 +113,10 @@ panel.layer_structure = LayerStructure(
 )
 ```
 
-In Grasshopper, build the structure with `CT: Panel Layer Definition`, refine
-it with `CT: Subdivide Layer`, and connect it to `CT: Panel`'s `layer_structure`
-input.
+In Grasshopper, build the structure with `AK: Panel Layer Definition`, refine
+it with `AK: Subdivide Layer`, and connect it to a panel type's `layer_structure`
+input (`CT: Custom Panel Type`).  These components, the other panel components and the panel feature
+components come with archkit (its `archkit` Yak package).
 
 ## Openings
 
@@ -157,7 +158,7 @@ populator = stud_panel(
 
 To give one opening different settings, give it its own `detail_set`, which
 replaces the populator's default for its type (in Grasshopper: `CT: Detail
-Agent Set` into the `detail_set` input of `CT: Panel Opening`):
+Agent Set` into the `detail_set` input of `AK: Panel Opening`):
 
 ```python
 special = Opening.from_outline_panel(window, panel, detail_set=FramedOpeningDetailSet(header_width=200))
@@ -451,11 +452,11 @@ removes any framing the panel already had, so re-populating is safe.
 
 The same workflow as components:
 
-1. `CT: Panel` (or another panel component) with its features.  Panels have
+1. `AK: Panel From Outline` (or another panel component) with its features.  Panels have
    no layers yet, and features do not need them.
 2. A panel type: `CT: Stud Wall Panel Type` (exterior and interior sheeting
    thicknesses, stud spacing and widths), `CT: Custom Panel Type` (a layer
-   structure from `CT: Panel Layer Definition` / `CT: Subdivide Layer`, the
+   structure from `AK: Panel Layer Definition` / `AK: Subdivide Layer`, the
    layer agents that build it and detail sets) or `CT: Panel Type From JSON`.
    The first two can save the type as JSON.  The dataholz.eu types ship as
    JSON: give `CT: Panel Type From JSON` their name (`awrhho05b`, ...; see
@@ -466,7 +467,7 @@ The same workflow as components:
    the panel joints, resolves their details from the panel types, and
    populates.
    For a custom stack, `CT: Layer Agent` makes the agents for
-   `CT: Custom Panel Type`; `CT: Decompose LayerStructure` gives the layer
+   `CT: Custom Panel Type`; `AK: Decompose LayerStructure` gives the layer
    paths.  `CT: Detail Agent Set` makes detail sets for a panel type's
    `detail_sets` or a feature component's `detail_set`.  `CT: Panel Joint
    Detail` makes a connection detail (`LGenericPanelJointDetail`,

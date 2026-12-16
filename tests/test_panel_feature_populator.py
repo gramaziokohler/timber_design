@@ -8,23 +8,16 @@ from archkit.elements import LayerRole
 from archkit.elements import LayerStructure
 from archkit.elements import Panel
 from archkit.model import ArchModel
-from archkit.panel_features import LinearService
-from archkit.panel_features import MEPPenetration
-from archkit.panel_features import Niche
-from archkit.panel_features import Opening
-from archkit.panel_features import OpeningType
 from compas_timber.elements import Beam
 from compas_timber.elements import Plate
 from compas_timber.fabrication import Drilling
 from compas_timber.fabrication import FreeContour
 from compas_timber.fabrication import Lap
 
-from timber_design_gh.panel_feature_helpers import LinearServiceDefinition
-from timber_design_gh.panel_feature_helpers import MEPPenetrationDefinition
-from timber_design_gh.panel_feature_helpers import NicheDefinition
-from timber_design_gh.panel_feature_helpers import OpeningDefinition
-from timber_design_gh.panel_feature_helpers import add_feature_definitions
-from timber_design_gh.panel_feature_helpers import side_z
+from archkit_gh.panel_feature_helpers import LinearServiceDefinition
+from archkit_gh.panel_feature_helpers import MEPPenetrationDefinition
+from archkit_gh.panel_feature_helpers import NicheDefinition
+from archkit_gh.panel_feature_helpers import add_feature_definitions
 from timber_design_populator import LinearServiceDetailSet
 from timber_design_populator import stud_panel
 
@@ -54,86 +47,6 @@ def _wall(layered=True):
 
 def _local_zs(polyline):
     return sorted({round(point.z, 6) for point in polyline.points})
-
-
-def test_side_face_heights():
-    panel = _wall(layered=False)
-    assert side_z(panel, LayerRole.EXTERIOR) == 0.0
-    assert side_z(panel, "interior") == 200.0
-
-
-@pytest.mark.parametrize("layered", [True, False])
-def test_definitions_place_outlines_on_the_panel_faces_whatever_the_layers(layered):
-    panel = _wall(layered)
-    mep = MEPPenetrationDefinition(_world_rect(2000, 2400, 1000, 1300)).feature_for_panel(panel)
-    niche = NicheDefinition(_world_rect(3000, 3400, 500, 900), "interior", 10).feature_for_panel(panel)
-    service = LinearServiceDefinition(Polyline([Point(1500, 500, 100), Point(1500, 500, 2000)]), 20).feature_for_panel(panel)
-
-    assert isinstance(mep, MEPPenetration)
-    assert (_local_zs(mep._outline_interior), _local_zs(mep._outline_core), _local_zs(mep._outline_exterior)) == ([200.0], [100.0], [0.0])
-    assert isinstance(niche, Niche) and niche.side == LayerRole.INTERIOR
-    assert _local_zs(niche._outline) == [200.0]
-    assert isinstance(service, LinearService) and service.detail_set is None
-    assert _local_zs(service._polyline) == [100.0]
-
-
-def test_feature_geometry_maps_back_to_world():
-    panel = _wall()
-    world = _world_rect(2000, 2400, 1000, 1300)
-    niche = NicheDefinition(world, LayerRole.EXTERIOR, 10).feature_for_panel(panel)
-    back = niche.outline.transformed(panel.modeltransformation)
-    for a, b in zip(world.points, back.points):
-        assert a.distance_to_point(b) < 1e-6
-
-
-def test_opening_definition_keeps_its_outline_unchanged():
-    panel = _wall()
-    outline = _world_rect(2000, 2800, 0, 2100)
-    before = [tuple(p) for p in outline.points]
-    opening = OpeningDefinition(outline, OpeningType.DOOR).feature_for_panel(panel)
-
-    assert isinstance(opening, Opening) and opening.opening_type == OpeningType.DOOR
-    assert [tuple(p) for p in outline.points] == before
-
-
-def test_definitions_validate_inputs():
-    open_outline = Polyline([Point(0, 0, 0), Point(1, 0, 0), Point(1, 1, 0)])
-    with pytest.raises(ValueError, match="closed"):
-        OpeningDefinition(open_outline)
-    with pytest.raises(ValueError, match="closed"):
-        MEPPenetrationDefinition(_world_rect(0, 1, 0, 1), outline_exterior=open_outline)
-    with pytest.raises(ValueError, match="side"):
-        NicheDefinition(_world_rect(0, 1, 0, 1), LayerRole.CORE, 5)
-    with pytest.raises(ValueError, match="depth"):
-        NicheDefinition(_world_rect(0, 1, 0, 1), LayerRole.EXTERIOR, 0)
-    with pytest.raises(ValueError, match="thickness"):
-        LinearServiceDefinition(Polyline([Point(0, 0, 0), Point(1, 0, 0)]), 0)
-
-
-def test_definitions_off_the_panel_are_skipped():
-    panel = _wall()
-    on_panel = NicheDefinition(_world_rect(2000, 2400, 1000, 1300), LayerRole.EXTERIOR, 10)
-    beside_panel = NicheDefinition(_world_rect(6000, 6400, 1000, 1300), LayerRole.EXTERIOR, 10)
-    # inside the outline when seen along the panel normal, but on a wall 3 m away
-    parallel_wall = NicheDefinition(_world_rect(2000, 2400, 1000, 1300, y=3500), LayerRole.EXTERIOR, 10)
-    # a door touching the panel edge still belongs to it
-    door = OpeningDefinition(_world_rect(3000, 3800, 0, 2100), OpeningType.DOOR)
-
-    added, skipped, messages = add_feature_definitions(panel, [on_panel, beside_panel, parallel_wall, door, None])
-
-    assert [type(f) for f in added] == [Niche, Opening]
-    assert skipped == 2
-    assert messages == []
-    assert panel.features == added
-
-
-def test_add_feature_definitions_reports_problems():
-    panel = _wall(layered=False)
-
-    added, skipped, messages = add_feature_definitions(panel, [NicheDefinition(_world_rect(2000, 2400, 1000, 1300), LayerRole.EXTERIOR, 10), "not a definition"])
-
-    assert len(added) == 1
-    assert messages == ["Not a panel feature definition: 'not a definition'"]
 
 
 def test_features_from_definitions_are_framed_and_trimmed_on_rotated_wall():

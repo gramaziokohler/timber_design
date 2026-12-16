@@ -302,10 +302,10 @@ def test_gh_describe_panel_type():
 
 def test_features_made_before_the_layers_are_built_on_them():
     """GH makes features on a layerless panel; the populator gives it layers afterwards."""
-    from timber_design_gh.panel_feature_helpers import LinearServiceDefinition
-    from timber_design_gh.panel_feature_helpers import MEPPenetrationDefinition
-    from timber_design_gh.panel_feature_helpers import NicheDefinition
-    from timber_design_gh.panel_feature_helpers import add_feature_definitions
+    from archkit_gh.panel_feature_helpers import LinearServiceDefinition
+    from archkit_gh.panel_feature_helpers import MEPPenetrationDefinition
+    from archkit_gh.panel_feature_helpers import NicheDefinition
+    from archkit_gh.panel_feature_helpers import add_feature_definitions
 
     def square(x, y, size, z=0.0):
         return Polyline([Point(x, y, z), Point(x + size, y, z), Point(x + size, y + size, z), Point(x, y + size, z), Point(x, y, z)])

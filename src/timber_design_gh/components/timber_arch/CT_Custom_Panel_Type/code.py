@@ -24,7 +24,7 @@ class CustomPanelTypeComponent(Grasshopper.Kernel.GH_ScriptInstance):
         save: bool,
     ):
         if layer_structure is None:
-            remark(ghenv.Component, "Give a layer structure (CT: Panel Layer Definition, CT: Subdivide Layer).")
+            remark(ghenv.Component, "Give a layer structure (AK: Panel Layer Definition, AK: Subdivide Layer).")
             return None, None
         try:
             panel_type = PanelType(

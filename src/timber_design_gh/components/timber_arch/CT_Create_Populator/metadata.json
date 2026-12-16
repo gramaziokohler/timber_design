@@ -11,7 +11,7 @@
         "inputParameters": [
             {
                 "name": "panel",
-                "description": "Panel element, e.g. from CT: Panel: the same panel that goes into CT: Model.",
+                "description": "Panel element, e.g. from AK: Panel From Outline: the same panel that goes into CT: Model.",
                 "typeHintID": "none",
                 "scriptParamAccess": 0
             },

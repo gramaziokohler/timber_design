@@ -11,7 +11,7 @@
         "inputParameters": [
             {
                 "name": "layer",
-                "description": "Layer (or its layer path) this agent frames, e.g. from CT_Decompose_LayerStructure.",
+                "description": "Layer (or its layer path) this agent frames, e.g. from AK_Decompose_LayerStructure.",
                 "typeHintID": "none",
                 "scriptParamAccess": 0
             },

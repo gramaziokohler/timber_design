@@ -2,7 +2,7 @@ name: timber_arch
 version: {{ version }}
 authors:
   - Gramazio Kohler Research, ETH Zurich
-description: "Panel add-on for the COMPAS Timber Grasshopper plugin: panels, layer structures, panel features, panel joint rules and the PanelPopulator. Requires the compas_timber Yak package (core components) to be installed."
+description: "Panel add-on for the COMPAS Timber Grasshopper plugin: panel joint rules, panel types and the PanelPopulator. Requires the compas_timber Yak package (core components) and the archkit Yak package (panels, layer structures and panel features) to be installed."
 url: "https://github.com/gramaziokohler/timber_design"
 keywords: [
     "COMPAS",

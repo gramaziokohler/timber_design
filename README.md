@@ -14,6 +14,8 @@ The architectural elements (`Panel`, `Layer`/`LayerStructure`, panel features, p
 the separate **archkit** package. Both archkit and compas_timber build on **compas_joining**
 (placeholder name), which provides the element-agnostic joinery, so an `ArchModel` holds panels together with
 compas_timber beams and plates.
+The Grasshopper components that only need archkit (the panel components, layer structures and panel features) are in
+archkit's `archkit_gh` package and its **archkit** Yak package; the **timber_arch** package here needs it installed.
 
 ## Installation
 

@@ -73,7 +73,7 @@ class BearingJoistDetailAgent(PopulatorAgent):
             **kwargs,
         )
         self.band = band
-        self.min_count = min_count
+        self.min_count = int(round(min_count))
         self.beam_widths["bearing_joist"] = joist_width
 
     @property

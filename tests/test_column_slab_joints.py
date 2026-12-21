@@ -268,3 +268,13 @@ def test_columns_on_one_joist_line_share_the_bearing_joists():
     # the first column's four joists; the second's coincide and go; the third's are 30 off, so they overlap and go too
     assert len(xs) == 4
     assert len(set(xs)) == 4
+
+
+def test_joist_detail_takes_a_float_count():
+    """A Grasshopper slider gives the count as a float."""
+    from timber_design_populator import ColumnJoistDetail
+    from timber_design_populator.detail_sets import ColumnJoistDetailSet
+
+    detail = ColumnJoistDetail(min_count=2.0)
+    assert detail.min_count == 2 and isinstance(detail.min_count, int)
+    assert isinstance(ColumnJoistDetailSet(min_count=3.0).min_count, int)

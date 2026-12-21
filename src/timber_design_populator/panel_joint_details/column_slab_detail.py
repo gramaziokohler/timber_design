@@ -128,7 +128,7 @@ class ColumnJoistDetail(BeamPanelJointDetail):
         super().__init__()
         self.margin = margin
         self.joist_width = joist_width
-        self.min_count = min_count
+        self.min_count = int(round(min_count))
         self.clearance = clearance
         self.frame_width = frame_width
 

@@ -139,7 +139,7 @@ class ColumnJoistDetailSet(DetailAgentSet):
         super().__init__()
         self.margin = margin
         self.joist_width = joist_width
-        self.min_count = min_count
+        self.min_count = int(round(min_count))
 
     @property
     def __data__(self):

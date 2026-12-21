@@ -49,10 +49,10 @@
             <chunk name="Projection">
               <items count="2">
                 <item name="Target" type_name="gh_drawing_point" type_code="30">
-                  <X>-3898</X>
-                  <Y>-377</Y>
+                  <X>-6295</X>
+                  <Y>-160</Y>
                 </item>
-                <item name="Zoom" type_name="gh_single" type_code="5">1.3128927</item>
+                <item name="Zoom" type_name="gh_single" type_code="5">1.607697</item>
               </items>
             </chunk>
             <chunk name="Views">
@@ -118,9 +118,9 @@
         </chunk>
         <chunk name="DefinitionObjects">
           <items count="1">
-            <item name="ObjectCount" type_name="gh_int32" type_code="3">139</item>
+            <item name="ObjectCount" type_name="gh_int32" type_code="3">141</item>
           </items>
-          <chunks count="139">
+          <chunks count="141">
             <chunk name="Object" index="0">
               <items count="2">
                 <item name="GUID" type_name="gh_guid" type_code="9">719467e6-7cf5-4848-99b0-c5dd57e5442c</item>
@@ -13085,17 +13085,17 @@ to view only that panel</item>
                     <chunk name="Attributes">
                       <items count="5">
                         <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                          <X>3297</X>
-                          <Y>452</Y>
+                          <X>3271</X>
+                          <Y>451</Y>
                           <W>80</W>
-                          <H>20</H>
+                          <H>42</H>
                         </item>
                         <item name="MarginLeft" type_name="gh_int32" type_code="3">0</item>
                         <item name="MarginRight" type_name="gh_int32" type_code="3">0</item>
                         <item name="MarginTop" type_name="gh_int32" type_code="3">0</item>
                         <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                          <X>3297.621</X>
-                          <Y>452</Y>
+                          <X>3271.5388</X>
+                          <Y>451</Y>
                         </item>
                       </items>
                     </chunk>
@@ -13151,14 +13151,14 @@ to view only that panel</item>
                     <chunk name="Attributes">
                       <items count="2">
                         <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                          <X>3446</X>
-                          <Y>275</Y>
+                          <X>3509</X>
+                          <Y>289</Y>
                           <W>160</W>
                           <H>22</H>
                         </item>
                         <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                          <X>3537</X>
-                          <Y>275</Y>
+                          <X>3600</X>
+                          <Y>289</Y>
                         </item>
                       </items>
                     </chunk>
@@ -13183,14 +13183,14 @@ to view only that panel</item>
                     <chunk name="Attributes">
                       <items count="2">
                         <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                          <X>3632</X>
-                          <Y>300</Y>
+                          <X>3688</X>
+                          <Y>288</Y>
                           <W>69</W>
                           <H>64</H>
                         </item>
                         <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                          <X>3659</X>
-                          <Y>332</Y>
+                          <X>3715</X>
+                          <Y>320</Y>
                         </item>
                       </items>
                     </chunk>
@@ -13218,14 +13218,14 @@ to view only that panel</item>
                             <chunk name="Attributes">
                               <items count="2">
                                 <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                                  <X>3634</X>
-                                  <Y>302</Y>
+                                  <X>3690</X>
+                                  <Y>290</Y>
                                   <W>10</W>
                                   <H>20</H>
                                 </item>
                                 <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                                  <X>3640.5</X>
-                                  <Y>312</Y>
+                                  <X>3696.5</X>
+                                  <Y>300</Y>
                                 </item>
                               </items>
                             </chunk>
@@ -13267,14 +13267,14 @@ to view only that panel</item>
                             <chunk name="Attributes">
                               <items count="2">
                                 <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                                  <X>3634</X>
-                                  <Y>322</Y>
+                                  <X>3690</X>
+                                  <Y>310</Y>
                                   <W>10</W>
                                   <H>20</H>
                                 </item>
                                 <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                                  <X>3640.5</X>
-                                  <Y>332</Y>
+                                  <X>3696.5</X>
+                                  <Y>320</Y>
                                 </item>
                               </items>
                             </chunk>
@@ -13296,14 +13296,14 @@ to view only that panel</item>
                             <chunk name="Attributes">
                               <items count="2">
                                 <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                                  <X>3634</X>
-                                  <Y>342</Y>
+                                  <X>3690</X>
+                                  <Y>330</Y>
                                   <W>10</W>
                                   <H>20</H>
                                 </item>
                                 <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                                  <X>3640.5</X>
-                                  <Y>352</Y>
+                                  <X>3696.5</X>
+                                  <Y>340</Y>
                                 </item>
                               </items>
                             </chunk>
@@ -13324,14 +13324,14 @@ to view only that panel</item>
                             <chunk name="Attributes">
                               <items count="2">
                                 <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
-                                  <X>3674</X>
-                                  <Y>302</Y>
+                                  <X>3730</X>
+                                  <Y>290</Y>
                                   <W>25</W>
                                   <H>60</H>
                                 </item>
                                 <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                                  <X>3686.5</X>
-                                  <Y>332</Y>
+                                  <X>3742.5</X>
+                                  <Y>320</Y>
                                 </item>
                               </items>
                             </chunk>
@@ -15062,14 +15062,14 @@ to view only that panel</item>
                       <items count="3">
                         <item name="Expression" type_name="gh_string" type_code="10">0</item>
                         <item name="Name" type_name="gh_string" type_code="10">Bearing pocket (blocks)</item>
-                        <item name="Selected" type_name="gh_bool" type_code="1">true</item>
+                        <item name="Selected" type_name="gh_bool" type_code="1">false</item>
                       </items>
                     </chunk>
                     <chunk name="ListItem" index="1">
                       <items count="3">
                         <item name="Expression" type_name="gh_string" type_code="10">1</item>
                         <item name="Name" type_name="gh_string" type_code="10">Bearing joists (ganged)</item>
-                        <item name="Selected" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Selected" type_name="gh_bool" type_code="1">true</item>
                       </items>
                     </chunk>
                     <chunk name="Attributes">
@@ -15109,7 +15109,7 @@ to view only that panel</item>
                         <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
                           <X>1903</X>
                           <Y>560</Y>
-                          <W>70</W>
+                          <W>69</W>
                           <H>159</H>
                         </item>
                         <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
@@ -15240,7 +15240,7 @@ to view only that panel</item>
                             <item name="InstanceGuid" type_name="gh_guid" type_code="9">2efbedd8-1c17-4e05-9ada-1023bbacce53</item>
                             <item name="Mutable" type_name="gh_bool" type_code="1">false</item>
                             <item name="Name" type_name="gh_string" type_code="10">Stream</item>
-                            <item name="NickName" type_name="gh_string" type_code="10">S(0)</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">S(1)</item>
                             <item name="Optional" type_name="gh_bool" type_code="1">false</item>
                             <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
                           </items>
@@ -15250,11 +15250,11 @@ to view only that panel</item>
                                 <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
                                   <X>1945</X>
                                   <Y>562</Y>
-                                  <W>26</W>
+                                  <W>25</W>
                                   <H>155</H>
                                 </item>
                                 <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
-                                  <X>1958</X>
+                                  <X>1957.5</X>
                                   <Y>639.5</Y>
                                 </item>
                               </items>
@@ -15922,7 +15922,7 @@ to view only that panel</item>
                     <item name="Description" type_name="gh_string" type_code="10">Makes a subdivision rule for CT: Subdivide Model (SubdivisionRules): the columns under each panel it matches are triangulated (Delaunay) and merged into quads; CompositeBeams run from column to column under the panel (all edges, or only those along 'direction'), and the panel is divided into panels spanning between the beams, with cantilevers over the overhang. Columns below are cut at the beams, columns above stand on the panels over them. The panel outline must be convex.</item>
                     <item name="GraftStandardOutputLines" type_name="gh_bool" type_code="1">true</item>
                     <item name="IconOverride" type_name="gh_drawing_bitmap" type_code="37">
-                      <bitmap length="928">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABigAwAEAAAAAQAAABgAAAAA0bpBmgAAAAlwSFlzAAALEwAACxMBAJqcGAAAAsFJREFUSA29lV9I2lEUx4/TMGyTHDFCfDQiInzuQfAlIxguCSRF9yDI8GEsGRiyh4KxMBixFpO9trcNYpPhQ4UO0pcJ/mEPCosQCdLS5aZmOv/cnStc93Nr1cztwuWee+4538+9l/sHgFMIIXewJrE+5bi7Y6JoAitZXV2tOp3OaiaTSZVKpfvdUUcV1H69s7NTSafTJysrK1XqMplMtXw+f3pwcPAMx8WdwK5xkuKBQOC7RqMRDQ4OCnK5HAwNDfFlMlmv0Wh8kEwmv+zv779F0DAn50KTC2gGB4NBMBgMMDY2BkKhEHBFzf7k5KRgampqent7O4Ir+ogg1YXq3ABMWFxaWiqgj/xa5+bmyN7eHvF4PESlUhGpVErW1tZOstlsAvP0XJ0/2ucBGHBmZob4/X4SDoeJXq9vTsRms50WCoU8Hgj7WeK/bdFZQcy3sbEBSqUSLBYLaLVaSKVSwOPxem9gmZ2dfYKQxuHh4UucrIrl/BWAJYVCIdDpdDA6Ogp4IKBer1OwQK1W8/Cg3KvVal4G6QjAQMfHx2C324HP50MikQC32w0DAwPg8/lKLOZKACZCW5fLBfF4HBYWFuDo6KjOxroGoILVKr2f7aWrACbdaDSYCf8E0FJH4/8CHA7H9eXlZejv7+dO4kp2awV4YRZRSWG1Wt30oVtfX6/I5fIridPkFoB2EPJJLBZPo3kLH7wXu7u7sLW1VRwfH6fDly54yVqxbQDmRVCmp6fnIba8iYmJR16v92s0Gs3jU85CLt2eCeBmI+O5SCSSKBQKC27bZ/wTimazmRtyrn0hgGUj6I1EIhnGD+g2HoQPxWKxPD8/3/wzWExfX9/PvWHOTlvc5xF8i15hS//xUwQT3MYS/S82NzeL6L7bqXZbHgrdrFQqj8vlcikSiXyLxWJZCsXyvi2wGx0UfUeFsY4wvR+5XlnGtPrJQAAAAABJRU5ErkJggg==</bitmap>
+                      <bitmap length="889">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAGxlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAKgAgAEAAAAAQAAABigAwAEAAAAAQAAABgAAAAAkQahUgAAAAlwSFlzAAALEwAACxMBAJqcGAAAAqZJREFUSA29VV9oklEUP6awERYaQ2TsIXAwhkjPAwVh7C1MGQga+DCQHjeMuYceNogCoYGUSXvwpQehQEvCx4hNdDTYgl4cqUgP4sCauZw2/939PuHaZ9lcurrw45577jm/3/fd79zzEYkGY+wW8Bl4JHIPZcp4NkizsK/7fL5GtVpdxPo21g8lEskTHjPUDMIX29vbJ6VS6djr9dZBxhwOR6NWq1Wx5wWuDiJwSZSUTCQStbm5ucsqlUpWLBZpcnJSOjY2Njo7O7uYy+W+QuQVMCXK6WuKBdrBOzs7ZLfbSafT0cjICB0cHLTXEJHBZ97a2voAkfeAsS+7OAAJa+vr69/hY79iaWmJZTIZFo1GmdFoZOPj42xjY+MYOVnAJub5o32WABecn59nsViM7e3tMZvN1n6Q5eVl4RsdAe5e5L8dUa8g7guFQmQwGMjpdJLFYqF8Pk/NZnMUlXbFbDY/QPW1IPQMMPKcvxLgSbu7u2S1Wkmr1ZJarRZESK/Xy1AgknA4fKfVar3lIgMJcKHDw0Nyu90klUopm81SJBIhVB3F4/EKjxlKgJMIs9/vp2QySaurq1QoFJp878IEBMJ6Xbif3eNCBTg1vgE36Z8IdNhh/F8Bl8sl93g8pFAoxA8xlN15A1yWNTDdQNlFhEYXDAZP0OyGIheSOwLCAiIfATNMFVrB01QqRWgN5ZmZGWH73AOXrBPbJcC9ECkAdwEJbug9tPFv6XT6yGQy8ZBzzz0FxNnQeAwoNRqNEzf1E25veWFhQRxypt1XgGdD5CUwpVQqbwYCgXeNRuPHyspK+5/BY+Ry+c+z4c5BZ5zzNPAcYGgT1YmJCba/v18R/hebm5tluB2DcnflgegacB+ooChKaOFfYAvjTVfgRSxA+logBqY53yknpVlw6HMQgQAAAABJRU5ErkJggg==</bitmap>
                     </item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">c4b8f240-f654-4b3b-9db7-0b438d3be7f3</item>
                     <item name="MarshGuids" type_name="gh_bool" type_code="1">true</item>
@@ -16011,7 +16011,7 @@ to view only that panel</item>
                           </chunks>
                         </chunk>
                         <chunk name="InputParam" index="1">
-                          <items count="12">
+                          <items count="13">
                             <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
                             <item name="Description" type_name="gh_string" type_code="10">(Optional) 'direction' (default): beams along 'direction' only, panels spanning between them. 'all': a beam on every column-to-column edge, a panel per bay.</item>
                             <item name="InstanceGuid" type_name="gh_guid" type_code="9">027b35fb-ca3e-473e-9303-11b250a4781a</item>
@@ -16021,7 +16021,8 @@ to view only that panel</item>
                             <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
                             <item name="ScriptParameterVersion" type_name="gh_int32" type_code="3">2</item>
                             <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
-                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                            <item name="Source" index="0" type_name="gh_guid" type_code="9">d8ce2f86-1a11-47a0-a5cc-0212af2bc4d7</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
                             <item name="ToolTip" type_name="gh_string" type_code="10">(Optional) 'direction' (default): beams along 'direction' only, panels spanning between them. 'all': a beam on every column-to-column edge, a panel per bay.</item>
                             <item name="TypeHintID" type_name="gh_guid" type_code="9">3aceb454-6dbd-4c5b-9b6b-e71f8c1cdf88</item>
                           </items>
@@ -16163,7 +16164,7 @@ to view only that panel</item>
                           </chunks>
                         </chunk>
                         <chunk name="InputParam" index="5">
-                          <items count="12">
+                          <items count="13">
                             <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
                             <item name="Description" type_name="gh_string" type_code="10">(Optional) The widest a panel may be along the beams: wider ones are cut into equal strips laid across the beams. Unset: no limit.</item>
                             <item name="InstanceGuid" type_name="gh_guid" type_code="9">d520908f-84f7-4e0b-9219-ae52a4bf6165</item>
@@ -16173,7 +16174,8 @@ to view only that panel</item>
                             <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
                             <item name="ScriptParameterVersion" type_name="gh_int32" type_code="3">2</item>
                             <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
-                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                            <item name="Source" index="0" type_name="gh_guid" type_code="9">78f049a3-6a63-4b50-b3ed-a5c9f0a4013f</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
                             <item name="ToolTip" type_name="gh_string" type_code="10">(Optional) The widest a panel may be along the beams: wider ones are cut into equal strips laid across the beams. Unset: no limit.</item>
                             <item name="TypeHintID" type_name="gh_guid" type_code="9">9d51e32e-c038-4352-9554-f4137ca91b9a</item>
                           </items>
@@ -16486,6 +16488,103 @@ to view only that panel</item>
                           </items>
                         </chunk>
                       </chunks>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="139">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="6">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">78f049a3-6a63-4b50-b3ed-a5c9f0a4013f</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">wall_max_length</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>3126</X>
+                          <Y>402</Y>
+                          <W>210</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>3126.2017</X>
+                          <Y>402.75787</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">0</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">6000</item>
+                        <item name="Min" type_name="gh_double" type_code="6">1000</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">2500</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="140">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">59e0b89a-e487-49f8-bab8-b5bab16be14c</item>
+                <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="8">
+                    <item name="Description" type_name="gh_string" type_code="10">A panel for custom notes and text values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">d8ce2f86-1a11-47a0-a5cc-0212af2bc4d7</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+                    <item name="NickName" type_name="gh_string" type_code="10"></item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="ScrollRatio" type_name="gh_double" type_code="6">0</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="UserText" type_name="gh_string" type_code="10">all</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="5">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>3018</X>
+                          <Y>343</Y>
+                          <W>34</W>
+                          <H>20</H>
+                        </item>
+                        <item name="MarginLeft" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginRight" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginTop" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>3018.2317</X>
+                          <Y>343.97375</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="PanelProperties">
+                      <items count="7">
+                        <item name="Colour" type_name="gh_drawing_color" type_code="36">
+                          <ARGB>255;255;250;90</ARGB>
+                        </item>
+                        <item name="DrawIndices" type_name="gh_bool" type_code="1">true</item>
+                        <item name="DrawPaths" type_name="gh_bool" type_code="1">true</item>
+                        <item name="Multiline" type_name="gh_bool" type_code="1">true</item>
+                        <item name="SpecialCodes" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Stream" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Wrap" type_name="gh_bool" type_code="1">true</item>
+                      </items>
                     </chunk>
                   </chunks>
                 </chunk>

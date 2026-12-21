@@ -15,6 +15,8 @@ from .stud_agent import StudAgent
 from .plate_agent import PlateAgent
 from .layer_boundary_agent import LayerBoundaryAgent
 from .void_framing_detail_agent import VoidFramingDetailAgent
+from .bearing_frame_detail_agent import BearingFrameDetailAgent
+from .bearing_joist_detail_agent import BearingJoistDetailAgent
 from .layer_cut_detail_agent import LayerCutDetailAgent
 from .layer_extension_detail_agent import LayerExtensionDetailAgent
 from .backing_stud_detail_agent import BackingStudDetailAgent
@@ -31,6 +33,8 @@ __all__ = [
     "PlateAgent",
     "LayerBoundaryAgent",
     "VoidFramingDetailAgent",
+    "BearingFrameDetailAgent",
+    "BearingJoistDetailAgent",
     "LayerCutDetailAgent",
     "LayerExtensionDetailAgent",
     "BackingStudDetailAgent",

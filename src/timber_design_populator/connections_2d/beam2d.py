@@ -184,8 +184,16 @@ class Beam2D(Beam):
         Returns an :class:`AABB2D` rather than a :class:`~compas.geometry.Box`
         to avoid the ``ZeroDivisionError`` that ``Box.from_points`` raises when
         all blank corner points are coplanar at z=0 (a 2D panel).
+
+        Cached with :attr:`blank_outline`, from whose corners it is computed: the pairwise
+        overlap tests of the populator call it many thousand times per panel.
         """
-        return AABB2D.from_points([self.edge_a.start, self.edge_a.end, self.edge_b.start, self.edge_b.end])
+        outline = self.blank_outline
+        cached = getattr(self, "_aabb_cache", None)
+        if cached is None or cached[0] is not outline:
+            cached = (outline, AABB2D.from_points(outline.points[:4]))
+            self._aabb_cache = cached
+        return cached[1]
 
     @property
     def blank_outline(self):
@@ -299,6 +307,7 @@ class Beam2D(Beam):
         """
         del self._blank_outline
         del self._blank_polygon
+        self.__dict__.pop("_aabb_cache", None)
         self.__class__ = Beam
         return self
 

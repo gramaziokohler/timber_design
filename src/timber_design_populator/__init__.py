@@ -9,6 +9,8 @@ from .populator_agents import StudAgent
 from .populator_agents import PlateAgent
 from .populator_agents import LayerBoundaryAgent
 from .populator_agents import VoidFramingDetailAgent
+from .populator_agents import BearingFrameDetailAgent
+from .populator_agents import BearingJoistDetailAgent
 from .populator_agents import LayerCutDetailAgent
 from .populator_agents import LayerExtensionDetailAgent
 from .populator_agents import BackingStudDetailAgent
@@ -24,11 +26,30 @@ from .detail_sets import CutThroughDetailSet
 from .detail_sets import PanelJointDetailSet
 from .detail_sets import LGenericPanelJointDetailSet
 from .detail_sets import TGenericPanelJointDetailSet
+from .detail_sets import SplicePanelJointDetailSet
+from .detail_sets import ColumnBearingDetailSet
+from .detail_sets import ColumnJoistDetailSet
+from .detail_sets import ColumnPenetrationDetailSet
 
 from .panel_joint_details import PanelJointDetail
 from .panel_joint_details import LGenericPanelJointDetail
 from .panel_joint_details import TGenericPanelJointDetail
+from .panel_joint_details import SplicePanelJointDetail
+from .panel_joint_details import BeamPanelJointDetail
+from .panel_joint_details import ColumnJoistDetail
+from .panel_joint_details import ColumnSlabDetail
 from .panel_joint_details import add_panel_joint_details
+
+from .beam_panel_joints import BeamPanelJoint
+from .beam_panel_joints import BeamPanelButtJoint
+from .beam_panel_joints import BeamPanelThroughJoint
+from .beam_panel_joints import BeamPanelBearingJoint
+from .beam_panel_joints import BeamColumnButtJoint
+from .beam_panel_joints import ColumnBeamBearingJoint
+
+from .workflow import inherit_populators
+from .workflow import populate_model
+from .workflow import subdivide_and_join
 
 from .panel_types import PanelType
 from .panel_types import framed_detail_sets
@@ -71,6 +92,8 @@ __all__ = [
     "PlateAgent",
     "LayerBoundaryAgent",
     "VoidFramingDetailAgent",
+    "BearingFrameDetailAgent",
+    "BearingJoistDetailAgent",
     "LayerCutDetailAgent",
     "LayerExtensionDetailAgent",
     "BackingStudDetailAgent",
@@ -85,8 +108,25 @@ __all__ = [
     "PanelJointDetailSet",
     "LGenericPanelJointDetailSet",
     "TGenericPanelJointDetailSet",
+    "SplicePanelJointDetailSet",
+    "ColumnBearingDetailSet",
+    "ColumnJoistDetailSet",
+    "ColumnPenetrationDetailSet",
     "PanelJointDetail",
     "LGenericPanelJointDetail",
     "TGenericPanelJointDetail",
+    "SplicePanelJointDetail",
+    "BeamPanelJointDetail",
+    "ColumnJoistDetail",
+    "ColumnSlabDetail",
     "add_panel_joint_details",
+    "BeamPanelJoint",
+    "BeamPanelButtJoint",
+    "BeamPanelThroughJoint",
+    "BeamPanelBearingJoint",
+    "BeamColumnButtJoint",
+    "ColumnBeamBearingJoint",
+    "populate_model",
+    "subdivide_and_join",
+    "inherit_populators",
 ]

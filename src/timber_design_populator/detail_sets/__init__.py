@@ -21,7 +21,11 @@ from .linear_service_detail_set import LinearServiceDetailSet
 from .cut_through_detail_set import CutThroughDetailSet
 from .panel_joint_detail_set import PanelJointDetailSet
 from .l_generic_panel_joint_detail_set import LGenericPanelJointDetailSet
+from .splice_panel_joint_detail_set import SplicePanelJointDetailSet
 from .t_generic_panel_joint_detail_set import TGenericPanelJointDetailSet
+from .column_slab_detail_sets import ColumnBearingDetailSet
+from .column_slab_detail_sets import ColumnJoistDetailSet
+from .column_slab_detail_sets import ColumnPenetrationDetailSet
 
 __all__ = [
     "DetailAgentSet",
@@ -32,5 +36,9 @@ __all__ = [
     "CutThroughDetailSet",
     "PanelJointDetailSet",
     "LGenericPanelJointDetailSet",
+    "SplicePanelJointDetailSet",
     "TGenericPanelJointDetailSet",
+    "ColumnBearingDetailSet",
+    "ColumnJoistDetailSet",
+    "ColumnPenetrationDetailSet",
 ]

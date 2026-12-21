@@ -4,6 +4,7 @@ import json
 
 from archkit.elements import Layer
 from compas.data import json_dumps
+from compas.geometry import Vector
 from compas_timber.connections import Cluster
 from compas_timber.errors import BeamJoiningError
 from compas_timber.errors import FeatureApplicationError
@@ -341,8 +342,10 @@ class PanelPopulator:
             for key, plane in _extension_planes(layer_tree).items():
                 if before.get(key) is plane:
                     continue
-                if key in claimed and claimed[key] is not agent:
-                    message = "{} and {} both set the extension of edge {} on layer {}; the last one wins.".format(type(claimed[key]).__name__, type(agent).__name__, key[1], key[0])
+                if key in claimed and claimed[key] is not agent and not _same_plane(before.get(key), plane):
+                    message = "{} and {} both set the extension of edge {} on layer {}; the last one wins.".format(
+                        type(claimed[key]).__name__, type(agent).__name__, key[1], key[0]
+                    )
                     self.debug_info.add_feature_error(FeatureApplicationError(None, None, message))
                 claimed[key] = agent
         for layer in layer_tree.values():
@@ -557,6 +560,17 @@ def _remove_subtree(model, element):
     for child in list(element.children):
         _remove_subtree(model, child)
     model.remove_element(element)
+
+
+def _same_plane(plane_a, plane_b, tol=1e-6):
+    """Whether two planes coincide (either normal direction): two agents giving a layer edge the same plane agree."""
+    if plane_a is None or plane_b is None:
+        return False
+    normal_a = Vector(*plane_a.normal).unitized()
+    normal_b = Vector(*plane_b.normal).unitized()
+    if abs(abs(normal_a.dot(normal_b)) - 1.0) > tol:
+        return False
+    return abs(normal_a.dot(Vector.from_start_end(plane_a.point, plane_b.point))) <= max(tol, 1e-6 * (1.0 + abs(Vector(*plane_a.point).length)))
 
 
 def _extension_planes(layer_tree):

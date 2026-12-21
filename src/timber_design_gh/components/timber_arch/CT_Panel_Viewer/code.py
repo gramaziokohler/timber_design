@@ -3,6 +3,7 @@
 
 import Grasshopper
 import System
+from archkit.elements import CompositeBeam
 from archkit.elements import Layer
 from archkit.elements import Panel
 from compas.geometry import Translation
@@ -117,6 +118,8 @@ def get_filtered_geometry(model, groups, layer_paths, display_level, group_space
                     geometries.append(geometry)
     else:
         for e in model.elements():
+            if is_subdivided(e):
+                continue  # drawn as its pieces; pass it as a group to draw them
             if is_display_level(e, display_level) and is_on_layer(e, layer_paths):
                 geometries.append(get_element_geometry(e, create_geometry, failures))
 
@@ -141,11 +144,16 @@ def group_space_transformation(group):
     return Translation.from_vector([-c for c in corner]) * to_local
 
 
+def is_subdivided(element):
+    """A subdivided panel is the group of its pieces, which are its children."""
+    return isinstance(element, Panel) and element.attributes.get("subdivided", False)
+
+
 def get_filtered_element_and_children(element, layer_paths, display_level):
     elements = []
 
     def walk(e):
-        if is_display_level(e, display_level) and is_on_layer(e, layer_paths):
+        if not is_subdivided(e) and is_display_level(e, display_level) and is_on_layer(e, layer_paths):
             elements.append(e)
         if e.treenode:
             for c in e.children:
@@ -157,6 +165,9 @@ def get_filtered_element_and_children(element, layer_paths, display_level):
 
 
 def is_display_level(element, display_level):
+    if isinstance(element, CompositeBeam):
+        # a structural member like a panel, e.g. a floor's support beam; drawn as its timbers once it has some
+        return display_level == "panel" or (display_level == "timber" and not (element.treenode and element.children))
     if display_level == "panel" and isinstance(element, Panel):
         return True
     if display_level == "layer" and isinstance(element, Layer):

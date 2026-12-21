@@ -29,7 +29,7 @@
             },
             {
                 "name": "display_level",
-                "description": "What level of the hierarchy to display: 'panel', 'layer', 'timber'.",
+                "description": "What level of the hierarchy to display: 'panel', 'layer', 'timber'. Composite beams (e.g. a floor's support beams) show at 'panel', and at 'timber' while they have no timbers of their own.",
                 "typeHintID": "str",
                 "scriptParamAccess": 0
             },

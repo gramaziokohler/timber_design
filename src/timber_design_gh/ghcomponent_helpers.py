@@ -678,7 +678,8 @@ def panel_joint_detail_classes():
 
     def walk(cls):
         for subclass in cls.__subclasses__():
-            if not inspect.isabstract(subclass):
+            # a base class that only groups details (e.g. BeamPanelJointDetail) says so with ABSTRACT = True
+            if not inspect.isabstract(subclass) and not subclass.__dict__.get("ABSTRACT", False):
                 result[subclass.__name__] = subclass
             walk(subclass)
 

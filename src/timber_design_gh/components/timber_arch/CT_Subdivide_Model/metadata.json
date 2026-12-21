@@ -1,0 +1,66 @@
+{
+    "name": "SubdivideModel",
+    "nickname": "SubdivideModel",
+    "category": "Timber Arch",
+    "subcategory": "06 Model",
+    "description": "Subdivides the panels of a joined model (from CT: Model) by subdivision rules (AK: Subdivide Max Length / Voronoi / Mesh): each panel a rule matches loses its joints and becomes the group of its pieces, which inherit its joint candidates (e.g. the columns it meets) and are spliced together. The joint rules then join what has no joint yet: the pieces, new beams and their partners. Populators made for the full-size panels populate the pieces.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "Model",
+                "description": "The joined model, from CT: Model. It is copied.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "SubdivisionRules",
+                "description": "Subdivision rules (AK: Subdivide Max Length / Voronoi / Mesh). The first rule that matches a panel divides it.",
+                "typeHintID": "none",
+                "scriptParamAccess": 1,
+                "flatten": true
+            },
+            {
+                "name": "JointRules",
+                "description": "The joint rules for the pieces, e.g. the ones wired into CT: Model. Add the bearing and column-beam rules of CT: Beam Panel Joint Rules for a support mesh.",
+                "typeHintID": "none",
+                "scriptParamAccess": 1,
+                "flatten": true
+            },
+            {
+                "name": "MaxDistance",
+                "description": "(Optional) As for CT: Model.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "Model",
+                "description": "The model with the subdivided panels' pieces, joined."
+            },
+            {
+                "name": "Pieces",
+                "description": "The pieces of the subdivided panels, the panels to populate. Each is a child of the panel it was cut from."
+            },
+            {
+                "name": "NewElements",
+                "description": "Elements the subdivision added, e.g. the beams of a support mesh."
+            },
+            {
+                "name": "Geometry",
+                "description": "Shape of the pieces and the new elements, joined."
+            },
+            {
+                "name": "DebugInfo",
+                "description": "Debug information."
+            },
+            {
+                "name": "Messages",
+                "description": "What the subdivision met, e.g. an opening split between two pieces."
+            }
+        ]
+    }
+}

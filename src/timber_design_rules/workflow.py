@@ -1,4 +1,5 @@
 import compas_timber.connections as _ct_connections
+from archkit.connections import PanelJoint
 from compas.data import Data
 from compas.tolerance import TOL
 from compas_timber.connections import Cluster
@@ -33,6 +34,24 @@ def _joint_type_from_name(name):
         return getattr(_ct_connections, name)
     except AttributeError:
         raise ValueError("Unknown joint type {!r}; not found on compas_timber.connections".format(name))
+
+
+def _joint_kwargs(joint_type, candidate, elements, kwargs):
+    """*kwargs* for a joint of *elements* made from *candidate*: for a panel joint, with the joined edges as the
+    candidate found them (e.g. inherited from a subdivided panel), so the joint does not search for them again."""
+    kwargs = dict(kwargs)
+    if not (isinstance(joint_type, type) and issubclass(joint_type, PanelJoint)):
+        return kwargs
+    topology_info = getattr(candidate, "topology_info", None)
+    if topology_info is None:
+        return kwargs
+    infos = [topology_info.info_for(element) for element in elements]
+    if getattr(infos[0], "role", None) != "edge":
+        return kwargs  # e.g. the face panel first: the joint finds the order problem itself
+    for name, info in zip(("a_segment_index", "b_segment_index"), infos):
+        if getattr(info, "edge_index", None) is not None:
+            kwargs.setdefault(name, info.edge_index)
+    return kwargs
 
 
 class CollectionDef(object):
@@ -107,7 +126,7 @@ class JointRuleSolver(object):
                 topo_rules[rule.topology_type] = TopologyRule(rule.topology_type, rule.joint_type, rule.max_distance, **rule.kwargs)
         return direct_rules + composite_rules + category_rules + [rule for rule in topo_rules.values() if rule is not None]
 
-    def apply_rules_to_model(self, model, handled_pairs=None):
+    def apply_rules_to_model(self, model, handled_pairs=None, recompute=True):
         """Adds joints to model based on the given rules and elements.
 
         Parameters
@@ -116,6 +135,10 @@ class JointRuleSolver(object):
             The timber model to which the rules will be applied.
         handled_pairs : list(set(:class:`~compas_timber.elements.TimberElement`, :class:`~compas_timber.elements.TimberElement`)), optional
             A list of already handled element pairs.
+        recompute : bool, optional
+            Find the model's joint candidates again first (``model.compute_topologies``, at
+            :attr:`max_rule_distance`).  Turn it off to apply the rules to the candidates the model has, e.g.
+            after :func:`archkit.subdivision.subdivide_model` has edited them.  Default ``True``.
 
         Returns
         -------
@@ -124,7 +147,7 @@ class JointRuleSolver(object):
 
         """
         handled_pairs = handled_pairs or []
-        clusters = get_clusters_from_model(model, max_distance=self.max_rule_distance)
+        clusters = get_clusters_from_model(model, max_distance=self.max_rule_distance, recompute=recompute)
         clusters = self._remove_handled_pairs(clusters, handled_pairs)
         unjoined_clusters = self.joints_from_rules_and_clusters(model, clusters, max_distance=self.max_distance)
         return self.joining_errors, unjoined_clusters
@@ -392,7 +415,8 @@ class DirectRule(JointRule):
         self._comply_distance(cluster, raise_error=True, max_distance=max_distance)
         self.joint_type.check_elements_compatibility(self.elements, raise_error=True)
         candidate = cluster.joints[0]
-        return self.joint_type(*self.elements, topology=candidate.topology, location=candidate.location, **self.kwargs)
+        kwargs = _joint_kwargs(self.joint_type, candidate, self.elements, self.kwargs)
+        return self.joint_type(*self.elements, topology=candidate.topology, location=candidate.location, **kwargs)
 
     def try_create_joint(self, model, cluster, max_distance=None):
         """Returns a Joint if the given cluster's elements comply with this DirectRule.
@@ -565,7 +589,8 @@ class CategoryRule(JointRule):
         if not self.joint_type.check_elements_compatibility(elements):
             return None
         candidate = cluster.joints[0]
-        return self.joint_type(*elements, topology=candidate.topology, location=candidate.location, **self.kwargs)
+        kwargs = _joint_kwargs(self.joint_type, candidate, elements, self.kwargs)
+        return self.joint_type(*elements, topology=candidate.topology, location=candidate.location, **kwargs)
 
     def try_create_joint(self, model, cluster, max_distance=None):
         """Returns a Joint if the given cluster's elements comply with this CategoryRule.
@@ -669,7 +694,8 @@ class TopologyRule(JointRule):
         if not self.joint_type.check_elements_compatibility(list(cluster.elements)):
             return None
         candidate = cluster.joints[0]
-        return self.joint_type(*candidate.elements, topology=candidate.topology, location=candidate.location, **self.kwargs)
+        kwargs = _joint_kwargs(self.joint_type, candidate, candidate.elements, self.kwargs)
+        return self.joint_type(*candidate.elements, topology=candidate.topology, location=candidate.location, **kwargs)
 
     def try_create_joint(self, model, cluster, max_distance=None):
         """Returns a Joint if the given cluster's elements comply with this TopologyRule.
@@ -902,7 +928,7 @@ def set_default_joints(model, x_default="x-lap", t_default="t-butt", l_default="
         pass
 
 
-def get_clusters_from_model(model, max_distance=None, ignore_joints=True):
+def get_clusters_from_model(model, max_distance=None, ignore_joints=True, recompute=True):
     """Analyzes the model to find clusters of beams and plates. This will create JointCandidates in the model.
     Parameters
     ----------
@@ -913,13 +939,16 @@ def get_clusters_from_model(model, max_distance=None, ignore_joints=True):
     ignore_joints : bool, optional
         Currently unused. Reserved for skipping candidates that are already promoted to
         joints, which needs an API on the model for filtering them; see the TODO below.
+    recompute : bool, optional
+        Find the model's joint candidates first.  Off: cluster the candidates the model has.
 
     Returns
     -------
     list[:class:`~compas_timber.connections.Cluster`]
         A list of clusters found in the model.
     """
-    model.compute_topologies(max_distance=max_distance)  # ensure that the model is connected before analyzing
+    if recompute:
+        model.compute_topologies(max_distance=max_distance)  # ensure that the model is connected before analyzing
     # TODO: implement ignore_joints once model.unpromoted_joint_clusters implemented
     candidates = model.joint_candidates
     clusters = get_clusters_from_joint_candidates(candidates, max_distance=max_distance)

@@ -1,0 +1,62 @@
+{
+    "name": "Beam-to-Panel Topological Joint Rules",
+    "nickname": "BeamPanelTopo",
+    "category": "Timber Arch",
+    "subcategory": "04 Panel Joint Rules",
+    "description": "Makes the topology rules that join beams (e.g. columns) to panels (e.g. floor slabs). CT: Model finds each beam/panel pair's topology with compas_joining's BeamPlateConnectionSolver; a beam end on a panel face (TOPO_END_FACE) becomes a BeamPanelButtJoint, which cuts the beam at the face on its side, and a beam through a panel (TOPO_THROUGH_FACE) a BeamPanelThroughJoint. Both put the beam's footprint on the panel as an interface; the detail (CT: Panel Joint Detail, e.g. ColumnSlabDetail) says how it is built in the panel, and is resolved at CT: Populate Model. Also, for floors on support beams (AK: Subdivide Mesh): panels bearing on beams (BeamPanelBearingJoint) and beams ending at columns (BeamColumnButtJoint), so the columns run up to the slab.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "max_distance",
+                "description": "Maximum distance between a beam and a panel to be considered connected.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "end_detail",
+                "description": "Optional detail for beams ending on a panel face (CT: Panel Joint Detail, e.g. ColumnSlabDetail: a bearing pocket of solid blocking under the column).",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "through_detail",
+                "description": "Optional detail for beams passing through a panel (CT: Panel Joint Detail, e.g. ColumnSlabDetail: a framed penetration around the column).",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "end_joints",
+                "description": "Join beams that end on a panel face (BeamPanelButtJoint). Default True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "through_joints",
+                "description": "Join beams that pass through a panel (BeamPanelThroughJoint). Default True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "bearing_joints",
+                "description": "Join panels that lie flush on a beam (TOPO_FACE_FACE, BeamPanelBearingJoint): the beam's strip becomes an interface on the panel. Default True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "column_beam_joints",
+                "description": "Join (composite) beams to the timber columns they end at (TOPO_T, BeamColumnButtJoint): the beam is trimmed to the column's face and the column runs on to the slab. Default True.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "Rules",
+                "description": "List of TopologyRules. Connect to CT: Model's JointRules together with the panel joint rules."
+            }
+        ]
+    }
+}

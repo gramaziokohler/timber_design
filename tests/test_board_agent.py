@@ -16,7 +16,7 @@ from archkit.model import ArchModel
 from timber_design_populator import BoardAgent
 from timber_design_populator import EdgeAgent
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import StudAgent
 
 LENGTH, HEIGHT = 4000.0, 2700.0
@@ -40,7 +40,7 @@ def _populate(panel, make_agents):
     model = ArchModel()
     model.add_element(panel)
     panel.merge_layer_structure(model)
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=make_agents(panel), standard_beam_width=60))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=make_agents(panel), standard_beam_width=60))
     pop.populate_elements()
     return pop
 
@@ -144,7 +144,7 @@ def _boards_in_model(direction, opening=None):
     panel.merge_layer_structure(model)
     pop = PanelPopulator(
         panel,
-        PanelType(
+        Buildup(
             "test",
             panel.layer_structure,
             agents=[BoardAgent(_path(panel, "cladding"), board_width=width, spacing=spacing, direction=direction, category="board")],

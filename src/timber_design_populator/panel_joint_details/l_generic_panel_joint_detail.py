@@ -50,19 +50,19 @@ class LGenericPanelJointDetail(PanelJointDetail):
             "backing_stud_inset": self.backing_stud_inset,
         }
 
-    def detail_sets(self, joint, panel_type_a, panel_type_b):
-        types = {str(joint.panel_a.guid): panel_type_a, str(joint.panel_b.guid): panel_type_b}
+    def detail_sets(self, joint, buildup_a, buildup_b):
+        types = {str(joint.panel_a.guid): buildup_a, str(joint.panel_b.guid): buildup_b}
         main, cross = joint.main_panel, joint.cross_panel
         main_type, cross_type = types[str(main.guid)], types[str(cross.guid)]
         result = []
-        for interface, panel, panel_type, partner, partner_type, is_main in (
+        for interface, panel, buildup, partner, partner_type, is_main in (
             (joint.interface_a, main, main_type, cross, cross_type, True),
             (joint.interface_b, cross, cross_type, main, main_type, False),
         ):
-            extensions, messages = layer_stagger(panel, panel_type, partner, partner_type, interface.edge_index, is_main) if self.stagger_layers else ([], [])
+            extensions, messages = layer_stagger(panel, buildup, partner, partner_type, interface.edge_index, is_main) if self.stagger_layers else ([], [])
             positions, direction = [], None
             if self.backing_studs and not is_main:
-                lines = backing_stud_lines(panel, panel_type, partner, self.backing_stud_inset)
+                lines = backing_stud_lines(panel, buildup, partner, self.backing_stud_inset)
                 if lines is not None:
                     positions, direction = lines
             result.append(

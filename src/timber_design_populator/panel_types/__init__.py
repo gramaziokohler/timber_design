@@ -1,33 +1,8 @@
-"""Panel types: named buildups (cross-section, how each layer is built, how features are built).
+"""Deprecated: :mod:`timber_design_populator.buildups`.
 
-Every class is exported here: compas serializes a panel type as
-``timber_design_populator.panel_types/PanelType`` and looks it up in this package when decoding.
+Kept so files saved as ``timber_design_populator.panel_types/PanelType`` still load, as a
+:class:`~timber_design_populator.Buildup`.
 """
 
-from .panel_type import PanelType
-from .library import PANEL_TYPES
-from .library import framed_detail_sets
-from .library import get_panel_type
-from .library import list_panel_types
-from .library import list_panel_type_files
-from .library import write_panel_type_files
-from .library import load_panel_type
-from .library import save_panel_type
-from .library import stud_wall_type
-from .library import stud_wall_layers
-from .library import stud_panel
-
-__all__ = [
-    "PanelType",
-    "PANEL_TYPES",
-    "framed_detail_sets",
-    "get_panel_type",
-    "list_panel_types",
-    "list_panel_type_files",
-    "write_panel_type_files",
-    "load_panel_type",
-    "save_panel_type",
-    "stud_wall_type",
-    "stud_wall_layers",
-    "stud_panel",
-]
+from timber_design_populator.buildups import *  # noqa: F401,F403
+from timber_design_populator.buildups.deprecated import *  # noqa: F401,F403

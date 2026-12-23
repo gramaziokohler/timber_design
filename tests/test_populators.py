@@ -23,7 +23,7 @@ from compas_timber.elements import Plate
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import PlateAgent
 from timber_design_populator import StudAgent
 from timber_design_populator import VoidFramingDetailAgent
@@ -349,7 +349,7 @@ class TestPanelLevelJointRules:
 
     def _pop(self, *agents, **kwargs):
         panel = make_panel()
-        return PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=list(agents), **kwargs))
+        return PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=list(agents), **kwargs))
 
     def test_none_gives_an_empty_list(self):
         pop = self._pop(EdgeAgent(None))
@@ -477,7 +477,7 @@ class TestAgentCloning:
     def test_populator_does_not_mutate_caller_agents(self):
         stud = StudAgent(None)
         panel = make_panel()
-        pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=[stud], standard_beam_width=60.0))
+        pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=[stud], standard_beam_width=60.0))
         assert stud.beam_widths["stud"] is None
         assert pop.agents[0] is not stud
         assert pop.agents[0].beam_widths["stud"] == 60.0
@@ -485,8 +485,8 @@ class TestAgentCloning:
     def test_shared_agent_across_populators_stays_independent(self):
         stud = StudAgent(None)
         panel = make_panel()
-        pop_a = PanelPopulator(panel, PanelType("a", panel.layer_structure, agents=[stud], standard_beam_width=60.0))
-        pop_b = PanelPopulator(panel, PanelType("b", panel.layer_structure, agents=[stud], standard_beam_width=80.0))
+        pop_a = PanelPopulator(panel, Buildup("a", panel.layer_structure, agents=[stud], standard_beam_width=60.0))
+        pop_b = PanelPopulator(panel, Buildup("b", panel.layer_structure, agents=[stud], standard_beam_width=80.0))
         assert pop_a.agents[0].beam_widths["stud"] == 60.0
         assert pop_b.agents[0].beam_widths["stud"] == 80.0
 

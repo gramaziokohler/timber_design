@@ -160,7 +160,7 @@ def test_detail_without_core_reports():
     from archkit.elements import LayerDefinition
     from archkit.elements import LayerStructure
 
-    from timber_design_populator import PanelType
+    from timber_design_populator import Buildup
     from timber_design_populator import PlateAgent
 
     outline = Polyline([Point(0, 0, TOP), Point(4000, 0, TOP), Point(4000, 3000, TOP), Point(0, 3000, TOP), Point(0, 0, TOP)])
@@ -169,7 +169,7 @@ def test_detail_without_core_reports():
     model.add_element(slab)
     model.add_element(_column(2000, 1500, 0, TOP))
     _join(model)
-    solid = PanelType("solid", layer_structure=LayerStructure([LayerDefinition("interior")]), agents=[PlateAgent(layer=(0,))])
+    solid = Buildup("solid", layer_structure=LayerStructure([LayerDefinition("interior")]), agents=[PlateAgent(layer=(0,))])
     _, debug_info = populate_model(model, [solid.populator(slab)])
     assert any("no core layer" in str(e) for e in debug_info.feature_errors)
 

@@ -13,7 +13,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "a02ce47f-c262-4990-8271-d5cde50d47bb"
+                        "guid": "85170f17-90f0-498d-8f96-fe0b98d99baf"
                     },
                     "element_layers": [
                         [
@@ -35,7 +35,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "5e8a54b7-0810-4a3d-a1e8-4aec4a8c4f42"
+                "guid": "efad015d-31d7-45e4-8d7c-ee30b881c066"
             },
             {
                 "data": {
@@ -49,7 +49,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "d7f124ae-9fb8-4372-b385-dbb566e8c5c5"
+                        "guid": "d982b7a9-ec3d-4969-a963-0a91e6658c04"
                     },
                     "element_layers": [
                         [
@@ -71,7 +71,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "4fe9ef6d-04a8-46f2-b06b-db6a80e82a06"
+                "guid": "e9e6b3c4-a9bf-40b8-957a-c1e055d3722d"
             },
             {
                 "data": {
@@ -94,7 +94,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "150950c0-101d-48a0-8998-0b995814f81a"
+                "guid": "5fc81366-c10d-44c7-bb7b-3bddbd0fb800"
             },
             {
                 "data": {
@@ -119,7 +119,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/EdgeAgent",
-                "guid": "02aa662c-c8d9-4cec-b1ea-9b714e5ee4e9"
+                "guid": "b54ead87-439b-4669-8635-4d70340a6be5"
             },
             {
                 "data": {
@@ -131,7 +131,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "4c7d7c76-3b86-473a-8d0f-a8ac40a464a7"
+                        "guid": "5cabfabd-e250-4e83-af37-48d4d3fe9c72"
                     },
                     "element_layers": [
                         [
@@ -152,73 +152,13 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/StudAgent",
-                "guid": "8a506fa1-1b13-4682-bc1b-f45da8c12302"
+                "guid": "5b7d01a3-a37e-453a-bb5d-3adafd4882b3"
             },
             {
                 "data": {
                     "composite_joint_overrides": null,
                     "element_layers": [
                         [
-                            2,
-                            0
-                        ]
-                    ],
-                    "external_joint_overrides": null,
-                    "feature": null,
-                    "internal_joint_overrides": null,
-                    "priority": null,
-                    "trimming_layers": [
-                        [
-                            2,
-                            0
-                        ]
-                    ]
-                },
-                "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "ecb80600-836e-4953-baf3-251f873e33d4"
-            },
-            {
-                "data": {
-                    "board_width": 50,
-                    "category": "installation_batten",
-                    "composite_joint_overrides": null,
-                    "direction": {
-                        "data": [
-                            1.0,
-                            0.0,
-                            0.0
-                        ],
-                        "dtype": "compas.geometry/Vector",
-                        "guid": "ab7e7d95-a42d-4edc-828c-4fd7bddc2a85"
-                    },
-                    "element_layers": [
-                        [
-                            2,
-                            1
-                        ]
-                    ],
-                    "external_joint_overrides": null,
-                    "feature": null,
-                    "internal_joint_overrides": null,
-                    "offset": 0.0,
-                    "priority": null,
-                    "spacing": 400,
-                    "trimming_layers": [
-                        [
-                            2,
-                            1
-                        ]
-                    ]
-                },
-                "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "1ae38ed6-a71c-4e08-af59-51c02f4004d8"
-            },
-            {
-                "data": {
-                    "composite_joint_overrides": null,
-                    "element_layers": [
-                        [
-                            2,
                             2
                         ]
                     ],
@@ -228,18 +168,18 @@
                     "priority": null,
                     "trimming_layers": [
                         [
-                            2,
                             2
                         ]
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "83d9a9d0-6527-46a9-a569-1d9e2d97c50f"
+                "guid": "c2efb6f2-fe29-41c9-bd37-d8b9ecf64c66"
             }
         ],
         "attributes": {
-            "U": 0.22
+            "U": 0.27
         },
+        "category": "wall",
         "default_detail_sets": [
             [
                 "archkit.panel_features/Opening",
@@ -254,7 +194,7 @@
                         "split_bottom_plate_beam": false
                     },
                     "dtype": "timber_design_populator.detail_sets/FramedOpeningDetailSet",
-                    "guid": "96633e4f-f717-4391-823c-2bff7ac2f0e3"
+                    "guid": "b1dce274-1124-4e42-a996-a7574a49575e"
                 }
             ],
             [
@@ -268,7 +208,7 @@
                         "sill_width": null
                     },
                     "dtype": "timber_design_populator.detail_sets/FramedPenetrationDetailSet",
-                    "guid": "7b734b5c-6625-4433-a3ed-2deb29ff1779"
+                    "guid": "ea9ba3ec-126a-4718-a31f-966f9412b25a"
                 }
             ],
             [
@@ -282,7 +222,7 @@
                         "sill_width": null
                     },
                     "dtype": "timber_design_populator.detail_sets/FramedNicheDetailSet",
-                    "guid": "9a8297a0-d3fb-4ba0-af31-1ac5f403132b"
+                    "guid": "ad1f6c2f-bf85-4228-baf6-23de7b825a0b"
                 }
             ],
             [
@@ -292,7 +232,7 @@
                         "mode": "drilling"
                     },
                     "dtype": "timber_design_populator.detail_sets/LinearServiceDetailSet",
-                    "guid": "2065a3f9-4805-44db-892c-315d321f0c89"
+                    "guid": "2804ff15-a133-4868-b4fe-803c44ecbaba"
                 }
             ]
         ],
@@ -317,7 +257,7 @@
                                         "thickness": 24
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "d23db2ad-d211-48d2-b314-389e06285d41",
+                                    "guid": "085b61ea-9551-40fa-9269-6fcd1a2b346b",
                                     "name": "cladding"
                                 },
                                 {
@@ -333,35 +273,34 @@
                                         "thickness": 30
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "b0cc60f2-d0e9-439f-9b53-734ea8c9c52d",
+                                    "guid": "a300ac2a-b1f9-455a-a8a2-0c93b2583f9f",
                                     "name": "battens"
                                 },
                                 {
                                     "data": {
-                                        "attributes": {
-                                            "membrane_a": "wind barrier, sd <= 0.3 m"
-                                        },
-                                        "material": "gypsum fibre board",
+                                        "attributes": {},
+                                        "material": "MDF",
                                         "name": "sheathing",
                                         "role": null,
                                         "sublayer_defs": [],
-                                        "thickness": 12.5
+                                        "thickness": 15
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "da9e1d85-a160-4543-948f-0b6378a8080c",
+                                    "guid": "5cabc878-bb55-400f-baa0-4ccb5112f466",
                                     "name": "sheathing"
                                 }
                             ],
-                            "thickness": 66.5
+                            "thickness": 69
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "d3882c30-da6f-429f-8da2-1c2da33a7e4a",
+                        "guid": "cfe4fb4c-d0c2-42a9-bb4c-cb1a9786f73b",
                         "name": "exterior"
                     },
                     {
                         "data": {
                             "attributes": {
-                                "fill": "mineral wool"
+                                "fill": "mineral wool",
+                                "membrane_b": "vapour retarder, sd >= 1 m"
                             },
                             "material": "C24",
                             "name": "core",
@@ -370,81 +309,37 @@
                             "thickness": 160
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "a7992252-cffe-4a8e-91bc-a7b8468a0dc6",
+                        "guid": "1105c021-ceec-4fba-98f9-f7629f14b52c",
                         "name": "core"
                     },
                     {
                         "data": {
                             "attributes": {},
-                            "material": null,
+                            "material": "gypsum fibre board",
                             "name": "interior",
                             "role": "interior",
-                            "sublayer_defs": [
-                                {
-                                    "data": {
-                                        "attributes": {
-                                            "membrane_b": "vapour retarder, sd >= 2 m"
-                                        },
-                                        "material": "gypsum fibre board",
-                                        "name": "bracing",
-                                        "role": null,
-                                        "sublayer_defs": [],
-                                        "thickness": 10
-                                    },
-                                    "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "cbcb50ff-18d6-4c8c-9951-17677c237a9e",
-                                    "name": "bracing"
-                                },
-                                {
-                                    "data": {
-                                        "attributes": {
-                                            "fill": "mineral wool"
-                                        },
-                                        "material": "spruce",
-                                        "name": "installation",
-                                        "role": null,
-                                        "sublayer_defs": [],
-                                        "thickness": 40
-                                    },
-                                    "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "49b62879-ef3c-4a15-b0af-fda2d484515c",
-                                    "name": "installation"
-                                },
-                                {
-                                    "data": {
-                                        "attributes": {},
-                                        "material": "gypsum board type DF",
-                                        "name": "lining",
-                                        "role": null,
-                                        "sublayer_defs": [],
-                                        "thickness": 12.5
-                                    },
-                                    "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "15f9f6a4-6218-4bc7-92e1-32ed07d69a62",
-                                    "name": "lining"
-                                }
-                            ],
-                            "thickness": 62.5
+                            "sublayer_defs": [],
+                            "thickness": 18
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "cb56dcf4-5c7b-4544-8d1e-581791236237",
+                        "guid": "00e36055-a9cd-4c8e-8e18-39e310211a8b",
                         "name": "interior"
                     }
                 ]
             },
             "dtype": "archkit.elements/LayerStructure",
-            "guid": "769a7786-11dc-4ac6-bf83-2bf113c5a9f5"
+            "guid": "07863292-355b-41aa-8f0f-7a88342d9c06"
         },
         "max_distance": null,
-        "name": "awrhhi01a",
+        "name": "awrhho05b",
         "reference": {
-            "id": "awrhhi01a",
+            "id": "awrhho05b",
             "source": "dataholz.eu",
-            "url": "https://www.dataholz.eu/bauteile/aussenwand/detail/kz/awrhhi01a.htm"
+            "url": "https://www.dataholz.eu/bauteile/aussenwand/detail/kz/awrhho05b.htm"
         },
         "standard_beam_width": 60
     },
-    "dtype": "timber_design_populator.panel_types/PanelType",
-    "guid": "12b4dd72-d507-42e5-b7d7-8f028da97366",
-    "name": "awrhhi01a"
+    "dtype": "timber_design_populator.buildups/Buildup",
+    "guid": "5454955f-ecab-42a4-9c7a-6cc78b2dfffa",
+    "name": "awrhho05b"
 }

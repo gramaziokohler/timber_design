@@ -163,6 +163,7 @@ nav:
       - 2D Connection Solving: connections_2d.md
       - Panels and the Populator at a Glance: user_guide/populator_overview.md
       - Populating Panels: user_guide/populating_panels.md
+      - The Library: user_guide/library.md
   - API Reference:
       - timber_design_rules: api/timber_design_rules.md
       - timber_design_populator: api/timber_design_populator.md

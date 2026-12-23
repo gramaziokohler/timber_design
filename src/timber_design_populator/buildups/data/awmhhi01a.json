@@ -13,7 +13,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "fdf672eb-639c-4da9-9c3d-e4e47855fe35"
+                        "guid": "0211140b-ce02-4d37-90c4-7d8b0393434d"
                     },
                     "element_layers": [
                         [
@@ -35,7 +35,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "2491ff35-b0bd-4173-99f5-e37808b71a86"
+                "guid": "a493119f-818a-458d-a970-233927b1d57d"
             },
             {
                 "data": {
@@ -49,7 +49,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "bd58b2d3-f1b1-41fc-b6bc-c6a3b6b145e6"
+                        "guid": "3ac83868-fa58-4f3e-9200-91792b42ee14"
                     },
                     "element_layers": [
                         [
@@ -71,7 +71,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "db651729-2cbf-41b2-b7d4-3d9518ce382b"
+                "guid": "8d6a49d0-c023-4f8b-a861-a5afe4239a5e"
             },
             {
                 "data": {
@@ -94,7 +94,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "6bdaacc5-82bc-4168-94e9-78ff785e52f2"
+                "guid": "ee3da258-ebb7-4c27-9fba-4a84538689c6"
             },
             {
                 "data": {
@@ -108,7 +108,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "d809752f-97fa-4021-b825-29d2dc8959c3"
+                        "guid": "4d631a8a-ef9b-46a1-9e09-49109989d5a5"
                     },
                     "element_layers": [
                         [
@@ -130,7 +130,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "4841deb6-c7de-40b2-a64a-b4a05a5da91b"
+                "guid": "2e340fbd-9f09-4604-89de-a43e3606bdbd"
             },
             {
                 "data": {
@@ -151,7 +151,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "b1af4bc6-7e23-44ac-8905-dfc71dc0ed2c"
+                "guid": "ba6d429c-f099-4a9c-b085-e0c189d5bcc8"
             },
             {
                 "data": {
@@ -165,7 +165,7 @@
                             0.0
                         ],
                         "dtype": "compas.geometry/Vector",
-                        "guid": "d3329af6-a30c-4c24-9c31-305b9b3b62df"
+                        "guid": "c144c266-c921-4c9b-a474-da6b703cab47"
                     },
                     "element_layers": [
                         [
@@ -187,7 +187,7 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/BoardAgent",
-                "guid": "ccbfa9e3-3a9a-42b2-a604-678e4b4bc783"
+                "guid": "f0702445-5f41-4698-87cf-7456ecce5eb0"
             },
             {
                 "data": {
@@ -210,20 +210,21 @@
                     ]
                 },
                 "dtype": "timber_design_populator.populator_agents/PlateAgent",
-                "guid": "0523463e-97a6-4c95-b22c-d73cf3279450"
+                "guid": "11aca4e2-eafe-4441-9f1e-1c8c7d48b109"
             }
         ],
         "attributes": {
             "REI": "REI 90 (inside), REI 60 (outside)",
             "U": 0.12
         },
+        "category": "wall",
         "default_detail_sets": [
             [
                 "archkit.panel_features/Opening",
                 {
                     "data": {},
                     "dtype": "timber_design_populator.detail_sets/CutThroughDetailSet",
-                    "guid": "5901229b-5829-45a0-a73d-539c2ae11842"
+                    "guid": "836e621a-99e5-4df2-be9b-05779fccac84"
                 }
             ],
             [
@@ -231,7 +232,7 @@
                 {
                     "data": {},
                     "dtype": "timber_design_populator.detail_sets/CutThroughDetailSet",
-                    "guid": "5901229b-5829-45a0-a73d-539c2ae11842"
+                    "guid": "836e621a-99e5-4df2-be9b-05779fccac84"
                 }
             ],
             [
@@ -241,7 +242,7 @@
                         "mode": "drilling"
                     },
                     "dtype": "timber_design_populator.detail_sets/LinearServiceDetailSet",
-                    "guid": "4ab92a60-18ca-49e2-8224-5f5397491597"
+                    "guid": "9160f228-305b-4061-a568-73a26a64672f"
                 }
             ]
         ],
@@ -266,7 +267,7 @@
                                         "thickness": 24
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "01654137-f206-4fce-87a0-4d729f0be1ab",
+                                    "guid": "5c5c274e-593e-49cb-8fe1-d49d410f714b",
                                     "name": "cladding"
                                 },
                                 {
@@ -282,7 +283,7 @@
                                         "thickness": 30
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "fc1cdcb4-c1f3-491d-994d-8d8d41fef922",
+                                    "guid": "171fdf41-8a10-4985-96f2-c5bd839cd84e",
                                     "name": "battens"
                                 },
                                 {
@@ -295,7 +296,7 @@
                                         "thickness": 15
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "0b42fc04-9e83-44fc-b732-07cc038591a8",
+                                    "guid": "43171134-2c5c-4d00-8176-d30403ce6afe",
                                     "name": "sheathing"
                                 },
                                 {
@@ -311,14 +312,14 @@
                                         "thickness": 300
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "e2e78071-d467-4c18-b9ee-8c59e0d79ead",
+                                    "guid": "9fa8face-1b72-41ac-bc04-192e78f37d6d",
                                     "name": "insulation"
                                 }
                             ],
                             "thickness": 369
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "eb691fc6-ea8f-4ab7-921f-f7a28c8e0c21",
+                        "guid": "39212911-56b9-479f-85dd-651241687072",
                         "name": "exterior"
                     },
                     {
@@ -331,7 +332,7 @@
                             "thickness": 100
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "fff0b57b-bf8f-4061-84e7-f5d6c483ce13",
+                        "guid": "77f134a5-b990-4d03-aef2-2c920f6d338f",
                         "name": "core"
                     },
                     {
@@ -354,7 +355,7 @@
                                         "thickness": 70
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "19dcb247-0d57-4802-9482-811691bd2011",
+                                    "guid": "e7a5877c-8966-4855-aa6a-6ba6f27bfb67",
                                     "name": "installation"
                                 },
                                 {
@@ -367,20 +368,20 @@
                                         "thickness": 12.5
                                     },
                                     "dtype": "archkit.elements/LayerDefinition",
-                                    "guid": "7a7a2bcc-9bf8-4222-9c70-5f20a228a333",
+                                    "guid": "f0f91700-dc71-42b0-ba94-9691fbc73b31",
                                     "name": "lining"
                                 }
                             ],
                             "thickness": 82.5
                         },
                         "dtype": "archkit.elements/LayerDefinition",
-                        "guid": "2dcd8304-a851-4dd9-803c-36a23a169648",
+                        "guid": "51935d1a-f8ff-4aad-8cfc-c997135fb2c7",
                         "name": "interior"
                     }
                 ]
             },
             "dtype": "archkit.elements/LayerStructure",
-            "guid": "8d5105e9-a723-441f-8db1-ca3ef088a6da"
+            "guid": "590ddaa9-7b31-4cf7-9436-0bd847082b74"
         },
         "max_distance": null,
         "name": "awmhhi01a",
@@ -391,7 +392,7 @@
         },
         "standard_beam_width": 60
     },
-    "dtype": "timber_design_populator.panel_types/PanelType",
-    "guid": "75a8e38f-11c2-477b-8327-93dcec39dc31",
+    "dtype": "timber_design_populator.buildups/Buildup",
+    "guid": "276062a0-bad5-4440-9afb-67c62487589a",
     "name": "awmhhi01a"
 }

@@ -23,7 +23,7 @@ from compas_timber.connections import TButtJoint
 
 from timber_design_populator import EdgeAgent
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import PlateAgent
 from timber_design_populator import StudAgent
 from timber_design_populator import stud_panel
@@ -148,7 +148,7 @@ def custom_agent_stack():
         ),
     ]
     # The buildup: the panel's layers, the agents that build them, and how features are built.
-    wall = PanelType(
+    wall = Buildup(
         "custom_wall",
         panel.layer_structure,
         agents=agents,

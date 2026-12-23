@@ -44,12 +44,12 @@ class TGenericPanelJointDetail(PanelJointDetail):
             "backing_stud_inset": self.backing_stud_inset,
         }
 
-    def detail_sets(self, joint, panel_type_a, panel_type_b):
+    def detail_sets(self, joint, buildup_a, buildup_b):
         # panel_a is the main panel, panel_b the cross panel (PanelTButtJoint)
         set_a = TGenericPanelJointDetailSet(edge_index=joint.interface_a.edge_index)
         positions, direction = [], None
         if self.backing_studs:
-            lines = backing_stud_lines(joint.cross_panel, panel_type_b, joint.main_panel, self.backing_stud_inset)
+            lines = backing_stud_lines(joint.cross_panel, buildup_b, joint.main_panel, self.backing_stud_inset)
             if lines is not None:
                 positions, direction = lines
         set_b = TGenericPanelJointDetailSet(

@@ -1,4 +1,4 @@
-"""Built-in panel types, and reading and writing panel types as JSON files."""
+"""Built-in buildups, and reading and writing buildups as JSON files."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import os
 from archkit.elements import LayerDefinition
 from archkit.elements import LayerRole
 from archkit.elements import LayerStructure
+from archkit.elements import PanelType
 from archkit.panel_features import LinearService
 from archkit.panel_features import MEPPenetration
 from archkit.panel_features import Niche
@@ -23,7 +24,7 @@ from timber_design_populator.populator_agents.plate_agent import PlateAgent
 from timber_design_populator.populator_agents.stud_agent import StudAgent
 
 from . import dataholz
-from .panel_type import PanelType
+from .buildup import Buildup
 
 
 def framed_detail_sets():
@@ -56,6 +57,7 @@ def stud_wall_type(
     max_distance=None,
     exterior_sheeting_thickness=None,
     interior_sheeting_thickness=None,
+    category=PanelType.WALL,
 ):
     """A generic stud wall for any cross-section with a core: framing in the core, one plate on each other role layer.
 
@@ -76,10 +78,12 @@ def stud_wall_type(
     exterior_sheeting_thickness, interior_sheeting_thickness : float, optional
         Without *layer_structure*: the thicknesses of the exterior and interior sheeting layers.
         Not allowed with *layer_structure*.
+    category : str, optional
+        See :class:`Buildup`.  Default ``"wall"``.
 
     Returns
     -------
-    :class:`PanelType`
+    :class:`Buildup`
     """
     if layer_structure is None:
         layer_structure = stud_wall_layers(exterior_sheeting_thickness, interior_sheeting_thickness)
@@ -106,7 +110,7 @@ def stud_wall_type(
         agents.append(StudAgent(tuple(core), stud_width=stud_width, stud_spacing=stud_spacing))
     detail_sets = framed_detail_sets()
     detail_sets.update(default_detail_sets or {})
-    return PanelType(
+    return Buildup(
         name,
         layer_structure,
         agents=agents,
@@ -114,6 +118,7 @@ def stud_wall_type(
         standard_beam_width=standard_beam_width,
         joint_rule_overrides=joint_rule_overrides,
         max_distance=max_distance,
+        category=category,
     )
 
 
@@ -146,14 +151,15 @@ def _stud_wall(standard_beam_width=60.0, **kwargs):
     return stud_wall_type(standard_beam_width=standard_beam_width, **kwargs)
 
 
-#: Where the panel types shipped as JSON files live: one ``<name>.json`` per type.
+#: Where the buildups shipped as JSON files live: one ``<name>.json`` per type.
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
-#: The built-in types also shipped as JSON files (their factories' defaults), see :func:`write_panel_type_files`.
+#: The built-in types also shipped as JSON files (their factories' defaults), see :func:`write_buildup_files`.
 BUNDLED_TYPES = ("awrhho05b", "awrhhi01a", "awmhhi01a")
 
-#: Factories of the built-in panel types, by name.  Each takes keyword arguments to vary it.
-PANEL_TYPES = {
+#: Factories of the built-in buildups, by name.  Each takes keyword arguments to vary it.
+#: They are the built-in buildups of :class:`~timber_design_populator.Library`.
+BUILDUPS = {
     "stud_wall": _stud_wall,
     "awrhho05b": dataholz.awrhho05b,
     "awrhhi01a": dataholz.awrhhi01a,
@@ -161,37 +167,40 @@ PANEL_TYPES = {
 }
 
 
-def list_panel_types():
-    """The names of the built-in panel types.
+def list_buildups(library=None):
+    """The names of the buildups of *library*: the built-in ones and those of the user library by default.
 
     Returns
     -------
     list[str]
     """
-    return sorted(PANEL_TYPES)
+    from timber_design_populator.library import default_library
+
+    return (library or default_library()).names("buildup")
 
 
-def get_panel_type(name, **kwargs):
-    """A built-in panel type by name.
+def get_buildup(name, library=None, **kwargs):
+    """A buildup by name, from *library* (default: :func:`~timber_design_populator.default_library`).
 
     Parameters
     ----------
     name : str
-        One of :func:`list_panel_types`.
+        One of :func:`list_buildups`.
+    library : :class:`~timber_design_populator.Library`, optional
     kwargs : dict, optional
-        Passed to the type's factory, e.g. ``stud_spacing=400``.
+        Passed to a built-in buildup's factory, e.g. ``stud_spacing=400``.
 
     Returns
     -------
-    :class:`PanelType`
+    :class:`Buildup`
     """
-    if name not in PANEL_TYPES:
-        raise KeyError("No built-in panel type {!r}; there are: {}.".format(name, ", ".join(list_panel_types())))
-    return PANEL_TYPES[name](**kwargs)
+    from timber_design_populator.library import default_library
+
+    return (library or default_library()).get(name, "buildup", **kwargs)
 
 
-def list_panel_type_files():
-    """The panel types shipped as JSON files, by name.
+def list_buildup_files():
+    """The buildups shipped as JSON files, by name.
 
     Returns
     -------
@@ -265,7 +274,7 @@ def stud_panel(
         Maximum gap distance applied to all joint finding and creation.
         ``None`` (the default) resolves to ``PanelPopulator``'s own default.
     """
-    panel_type = stud_wall_type(
+    buildup = stud_wall_type(
         panel.layer_structure,
         standard_beam_width=standard_beam_width,
         stud_spacing=stud_spacing,
@@ -278,10 +287,10 @@ def stud_panel(
         default_detail_sets=default_detail_sets,
         max_distance=max_distance,
     )
-    return panel_type.populator(panel)
+    return buildup.populator(panel)
 
 
-def write_panel_type_files(directory=None):
+def write_buildup_files(directory=None):
     """Write the JSON file of every type in :data:`BUNDLED_TYPES`, from its factory's defaults.
 
     Run it after changing one of those factories, to update the shipped files.
@@ -302,31 +311,31 @@ def write_panel_type_files(directory=None):
     paths = []
     for name in BUNDLED_TYPES:
         path = os.path.join(directory, name + ".json")
-        save_panel_type(get_panel_type(name), path)
+        save_buildup(get_buildup(name), path)
         paths.append(path)
     return paths
 
 
-def save_panel_type(panel_type, filepath):
-    """Write *panel_type* to a JSON file, e.g. to share a type made in Grasshopper."""
-    json_dump(panel_type, filepath, pretty=True)
+def save_buildup(buildup, filepath):
+    """Write *buildup* to a JSON file, e.g. to share a type made in Grasshopper."""
+    json_dump(buildup, filepath, pretty=True)
 
 
-def load_panel_type(filepath):
-    """Read a panel type from a JSON file written by :func:`save_panel_type`.
+def load_buildup(filepath):
+    """Read a buildup from a JSON file written by :func:`save_buildup`.
 
     Parameters
     ----------
     filepath : str
-        The file, or the name of a shipped type (see :func:`list_panel_type_files`).
+        The file, or the name of a shipped type (see :func:`list_buildup_files`).
 
     Returns
     -------
-    :class:`PanelType`
+    :class:`Buildup`
     """
-    if not os.path.isfile(filepath) and filepath in list_panel_type_files():
-        filepath = list_panel_type_files()[filepath]
-    panel_type = json_load(filepath)
-    if not isinstance(panel_type, PanelType):
-        raise TypeError("{} holds a {}, not a PanelType.".format(filepath, type(panel_type).__name__))
-    return panel_type
+    if not os.path.isfile(filepath) and filepath in list_buildup_files():
+        filepath = list_buildup_files()[filepath]
+    buildup = json_load(filepath)
+    if not isinstance(buildup, Buildup):
+        raise TypeError("{} holds a {}, not a Buildup.".format(filepath, type(buildup).__name__))
+    return buildup

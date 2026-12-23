@@ -25,8 +25,13 @@ from .ghcomponent_helpers import panel_joint_classes
 from .ghcomponent_helpers import panel_joint_detail_classes
 from .ghcomponent_helpers import panel_joint_flag_names
 from .ghcomponent_helpers import kwargs_by_input_name
-from .ghcomponent_helpers import describe_panel_type
+from .ghcomponent_helpers import describe_buildup
+from .ghcomponent_helpers import resolve_buildup
+from .ghcomponent_helpers import component_library
+from .ghcomponent_helpers import document_path
+from .ghcomponent_helpers import describe_library_item
 from .ghcomponent_helpers import resolve_panel_type
+from .ghcomponent_helpers import describe_panel_type
 
 __author__ = ["Chen Kasirer"]
 __copyright__ = "Gramazio Kohler Research"
@@ -63,6 +68,11 @@ __all__ = [
     "panel_joint_detail_classes",
     "panel_joint_flag_names",
     "kwargs_by_input_name",
-    "describe_panel_type",
+    "describe_buildup",
+    "resolve_buildup",
+    "component_library",
+    "document_path",
+    "describe_library_item",
     "resolve_panel_type",
+    "describe_panel_type",
 ]

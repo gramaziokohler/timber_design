@@ -1,0 +1,52 @@
+{
+    "name": "Populate From Library",
+    "nickname": "PopulateFromLibrary",
+    "category": "Timber Arch",
+    "subcategory": "05 Populator",
+    "description": "Populate a Model whose panels name their buildup in their 'buildup' attribute (e.g. a model from Revit), without a populator per panel: the names, and the details features and joints name, are resolved in the library. Joints without a detail get one from the joint detail rules, if given.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "Model",
+                "description": "The model, with its joints created (e.g. by CT: Model).",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "library",
+                "description": "Optional: from CT: Library. Default: the library of this file.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "joint_rules",
+                "description": "Optional: the name of a joint_rules library entry, e.g. 'generic'. Picks the detail of each panel joint that has none, by the buildups of its panels and its topology.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "default_buildup",
+                "description": "Optional: a Buildup or buildup name for panels that name none. Default: they are not populated.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "Model",
+                "description": "The populated model."
+            },
+            {
+                "name": "DebugInfo",
+                "description": "The errors met while populating."
+            },
+            {
+                "name": "messages",
+                "description": "One per panel that got no populator, and why."
+            }
+        ]
+    }
+}

@@ -23,17 +23,17 @@ class BeamPanelJointDetail(PanelJointDetail):
     SUPPORTED_JOINTS = (BeamPanelJoint,)
     ABSTRACT = True  # not offered by CT: Panel Joint Detail
 
-    def detail_sets(self, joint, panel_type_a, panel_type_b):
+    def detail_sets(self, joint, buildup_a, buildup_b):
         raise TypeError("{} details a beam-to-panel joint, which has one panel: use panel_detail_set().".format(type(self).__name__))
 
-    def panel_detail_set(self, joint, panel_type):
+    def panel_detail_set(self, joint, buildup):
         """The panel's side of the detail.
 
         Parameters
         ----------
         joint : :class:`~timber_design_populator.BeamPanelJoint`
             With its interface created.
-        panel_type : :class:`~timber_design_populator.PanelType`
+        buildup : :class:`~timber_design_populator.Buildup`
             The type ``joint.panel`` is built as.
 
         Returns
@@ -86,7 +86,7 @@ class ColumnSlabDetail(BeamPanelJointDetail):
             "frame_width": self.frame_width,
         }
 
-    def panel_detail_set(self, joint, panel_type):
+    def panel_detail_set(self, joint, buildup):
         if isinstance(joint, BeamPanelThroughJoint):
             return ColumnPenetrationDetailSet(clearance=self.clearance, frame_width=self.frame_width)
         return ColumnBearingDetailSet(margin=self.bearing_margin, block_width=self.block_width, frame_width=self.frame_width)
@@ -142,7 +142,7 @@ class ColumnJoistDetail(BeamPanelJointDetail):
             "frame_width": self.frame_width,
         }
 
-    def panel_detail_set(self, joint, panel_type):
+    def panel_detail_set(self, joint, buildup):
         if isinstance(joint, BeamPanelThroughJoint):
             return ColumnPenetrationDetailSet(clearance=self.clearance, frame_width=self.frame_width)
         return ColumnJoistDetailSet(margin=self.margin, joist_width=self.joist_width, min_count=self.min_count)

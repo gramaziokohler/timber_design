@@ -28,7 +28,7 @@ flowchart LR
         DetailAgent["Detail agents<br/>VoidFraming · LayerCut · Service* ·<br/>LayerExtension · BackingStud"]
         WideAgent["Panel-wide agents<br/>Edge · FasciaEdge · Stud · Board · Plate · LayerBoundary"]
         Populator["PanelPopulator<br/>(one per panel)"]
-        Type["PanelType<br/>a named buildup"]
+        Type["Buildup<br/>a named buildup"]
         Elements["Beams & plates"]
     end
 

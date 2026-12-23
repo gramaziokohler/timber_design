@@ -24,29 +24,43 @@ populator.merge_with_model(model)
 
 ::: timber_design_populator.stud_panel
 
-## Panel types
+## Library
 
-::: timber_design_populator.panel_types.PanelType
+::: timber_design_populator.library.Library
 
-::: timber_design_populator.panel_types.get_panel_type
+::: timber_design_populator.library.LibraryEntry
 
-::: timber_design_populator.panel_types.list_panel_types
+::: timber_design_populator.library.JointDetailRules
 
-::: timber_design_populator.panel_types.load_panel_type
+::: timber_design_populator.library.JointDetailRule
 
-::: timber_design_populator.panel_types.list_panel_type_files
+::: timber_design_populator.library.default_library
 
-::: timber_design_populator.panel_types.write_panel_type_files
+::: timber_design_populator.workflow.populators_for_model
 
-::: timber_design_populator.panel_types.save_panel_type
+## Buildups
 
-::: timber_design_populator.panel_types.stud_wall_type
+::: timber_design_populator.buildups.Buildup
 
-::: timber_design_populator.panel_types.stud_wall_layers
+::: timber_design_populator.buildups.get_buildup
 
-::: timber_design_populator.panel_types.framed_detail_sets
+::: timber_design_populator.buildups.list_buildups
 
-::: timber_design_populator.panel_types.dataholz
+::: timber_design_populator.buildups.load_buildup
+
+::: timber_design_populator.buildups.list_buildup_files
+
+::: timber_design_populator.buildups.write_buildup_files
+
+::: timber_design_populator.buildups.save_buildup
+
+::: timber_design_populator.buildups.stud_wall_type
+
+::: timber_design_populator.buildups.stud_wall_layers
+
+::: timber_design_populator.buildups.framed_detail_sets
+
+::: timber_design_populator.buildups.dataholz
 
 ---
 
@@ -103,7 +117,7 @@ Each built-in set is one way to build a feature, not the only one.
 ## Connection details
 
 A panel joint carries a detail; at the populate stage the detail computes each panel's half
-from both panel types, and its detail set expands it in that panel's populator.
+from both buildups, and its detail set expands it in that panel's populator.
 
 ::: timber_design_populator.panel_joint_details.add_panel_joint_details
 

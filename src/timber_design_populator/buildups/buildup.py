@@ -2,13 +2,14 @@ from __future__ import annotations
 
 from archkit.elements import LayerRole
 from archkit.elements import LayerStructure
+from archkit.elements import PanelType
 from compas.data import Data
 from compas.data.encoders import cls_from_dtype
 
 from timber_design_populator.populator import PanelPopulator
 
 
-class PanelType(Data):
+class Buildup(Data):
     """A named panel buildup: its cross-section, how each layer is built, and how its features are built.
 
     A wall, floor or roof type such as the buildups of a catalogue (e.g. dataholz.eu):
@@ -35,8 +36,10 @@ class PanelType(Data):
         Panel-wide agent prototypes.  Their layers are paths in *layer_structure*, or names:
         a layer's name (e.g. ``"battens"``) or, for a root layer, its role (``"core"``).
         Names are resolved to paths here.
-    default_detail_sets : dict[type, :class:`~timber_design_populator.DetailAgentSet`], optional
+    default_detail_sets : dict[type, :class:`~timber_design_populator.DetailAgentSet` | str], optional
         The detail set per feature type, see :class:`~timber_design_populator.PanelPopulator`.
+        A string names a ``feature_detail`` entry of a :class:`~timber_design_populator.Library`,
+        resolved when a populator is made.
     standard_beam_width : float, optional
         The populator's default beam width.
     joint_rule_overrides : list, optional
@@ -49,6 +52,10 @@ class PanelType(Data):
         Properties as the source states them, e.g. ``{"U": 0.27, "REI": "REI 60"}``.  Recorded,
         not checked: a type that follows a catalogue buildup in geometry and materials does not
         verify its fire, sound or thermal performance.
+    category : str, optional
+        What the buildup is for, one of archkit's :class:`~archkit.elements.PanelType` values:
+        ``"wall"``, ``"floor"``, ``"roof"`` or ``"generic"`` (the default).  A host such as Revit
+        makes a wall, floor or roof type of it.
 
     Raises
     ------
@@ -69,6 +76,7 @@ class PanelType(Data):
             "max_distance": self.max_distance,
             "reference": self.reference,
             "attributes": self.attributes,
+            "category": self.category,
         }
 
     @classmethod
@@ -88,8 +96,10 @@ class PanelType(Data):
         max_distance=None,
         reference=None,
         attributes=None,
+        category=None,
     ):
         super().__init__(name=name)
+        self.category = category or PanelType.GENERIC
         self.layer_structure = layer_structure or LayerStructure()
         self.default_detail_sets = dict(default_detail_sets) if default_detail_sets else {}
         self.standard_beam_width = standard_beam_width
@@ -101,7 +111,7 @@ class PanelType(Data):
         self._check_detail_sets()
 
     def __repr__(self):
-        return "PanelType({!r}, {} layers, {} agents)".format(self.name, len(self.layer_paths()), len(self.agents))
+        return "Buildup({!r}, {} layers, {} agents)".format(self.name, len(self.layer_paths()), len(self.agents))
 
     # ------------------------------------------------------------------
     # layers
@@ -145,7 +155,7 @@ class PanelType(Data):
                 path = self.layer_structure.get_path_for_role(name_or_path)
             if path is not None:
                 return tuple(path)
-        raise ValueError("Panel type {!r} has no layer {!r}; its layers are {}.".format(self.name, name_or_path, self._layer_names()))
+        raise ValueError("Buildup {!r} has no layer {!r}; its layers are {}.".format(self.name, name_or_path, self._layer_names()))
 
     def _layer_names(self):
         names = []
@@ -161,7 +171,7 @@ class PanelType(Data):
     def _bound(self, agent):
         """A clone of *agent* whose layers are paths of this type's layers."""
         if agent.IS_DETAIL:
-            raise ValueError("{} is a detail agent; detail sets create these.  A panel type takes panel-wide agents.".format(type(agent).__name__))
+            raise ValueError("{} is a detail agent; detail sets create these.  A buildup takes panel-wide agents.".format(type(agent).__name__))
         agent = agent.clone()
         agent.element_layer_paths = [self.layer_path(p) for p in agent.element_layer_paths]
         agent.trimming_layer_paths = [self.layer_path(p) for p in agent.trimming_layer_paths]
@@ -169,6 +179,8 @@ class PanelType(Data):
 
     def _check_detail_sets(self):
         for feature_type, detail_set in self.default_detail_sets.items():
+            if isinstance(detail_set, str):  # a library name, checked when it is resolved
+                continue
             if not issubclass(feature_type, tuple(type(detail_set).FEATURE_TYPES)):
                 raise ValueError("{} does not build {} features.".format(type(detail_set).__name__, feature_type.__name__))
 
@@ -190,7 +202,7 @@ class PanelType(Data):
         """
         self.check_thickness(panel)
         panel.layer_structure = self.layer_structure.copy()
-        panel.attributes["panel_type"] = self.name
+        panel.attributes["buildup"] = self.name
 
     def populator(self, panel):
         """A :class:`~timber_design_populator.PanelPopulator` that builds *panel* as this type: ``PanelPopulator(panel, self)``.
@@ -224,11 +236,11 @@ class PanelType(Data):
 
         Returns
         -------
-        :class:`PanelType`
+        :class:`Buildup`
         """
         sets = dict(self.default_detail_sets)
         sets.update(default_detail_sets or {})
-        return PanelType(
+        return Buildup(
             name or self.name,
             self.layer_structure.copy(),
             agents=[agent.clone() for agent in self.agents] + list(agents or []),
@@ -238,12 +250,13 @@ class PanelType(Data):
             max_distance=max_distance if max_distance is not None else self.max_distance,
             reference=self.reference,
             attributes=self.attributes,
+            category=self.category,
         )
 
     def check_thickness(self, panel):
         """Raise ``ValueError`` if the type has a fixed :attr:`thickness` and *panel* is not that thick."""
         if self.thickness is not None and abs(panel.thickness - self.thickness) > 1e-3:
-            raise ValueError("Panel type {!r} is {} thick; panel {!r} is {}.".format(self.name, self.thickness, panel.name, panel.thickness))
+            raise ValueError("Buildup {!r} is {} thick; panel {!r} is {}.".format(self.name, self.thickness, panel.name, panel.thickness))
 
     def check_panel(self, panel):
         """Raise ``ValueError`` if *panel* lacks a layer the type's agents build."""
@@ -258,4 +271,4 @@ class PanelType(Data):
         walk(panel.layers)
         missing = sorted({p for agent in self.agents for p in agent.element_layer_paths + agent.trimming_layer_paths} - have)
         if missing:
-            raise ValueError("Panel {!r} has no layer at {} for panel type {!r}: apply the type to the panel first.".format(panel.name, ", ".join(map(str, missing)), self.name))
+            raise ValueError("Panel {!r} has no layer at {} for buildup {!r}: apply the type to the panel first.".format(panel.name, ", ".join(map(str, missing)), self.name))

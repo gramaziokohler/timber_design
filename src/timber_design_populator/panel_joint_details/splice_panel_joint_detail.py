@@ -60,11 +60,11 @@ class SplicePanelJointDetail(PanelJointDetail):
                 return normal if component > 0 else -normal
         return normal
 
-    def detail_sets(self, joint, panel_type_a, panel_type_b):
+    def detail_sets(self, joint, buildup_a, buildup_b):
         point = joint.splice_plane.point
         direction = self.splice_direction(joint)
-        slots_a = root_slots(joint.panel_a, panel_type_a)
-        slots_b = root_slots(joint.panel_b, panel_type_b)
+        slots_a = root_slots(joint.panel_a, buildup_a)
+        slots_b = root_slots(joint.panel_b, buildup_b)
         result = []
         for interface, panel, slots, partner_slots in (
             (joint.interface_a, joint.panel_a, slots_a, slots_b),

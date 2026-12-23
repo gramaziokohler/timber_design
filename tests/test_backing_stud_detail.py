@@ -72,7 +72,7 @@ def _solve(main, cross, joint_type, detail=None, **joint_kwargs):
         panel.apply_edge_extensions()
     for joint in panel_joints:
         joint.add_features()
-    assert add_panel_joint_details(copy, {str(pop.panel.guid): pop.panel_type for pop in populators}) == []
+    assert add_panel_joint_details(copy, {str(pop.panel.guid): pop.buildup for pop in populators}) == []
     for pop in populators:
         pop.populate_elements()
         pop.join_elements()

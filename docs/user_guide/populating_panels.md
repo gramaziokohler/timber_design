@@ -114,7 +114,7 @@ panel.layer_structure = LayerStructure(
 ```
 
 In Grasshopper, build the structure with `AK: Panel Layer Definition`, refine
-it with `AK: Subdivide Layer`, and connect it to a panel type's `layer_structure`
+it with `AK: Subdivide Layer`, and connect it to a buildup's `layer_structure`
 input (`CT: Custom Panel Type`).  These components, the other panel components and the panel feature
 components come with archkit (its `archkit` Yak package).
 
@@ -195,9 +195,9 @@ on its sloped inner face, from the usual joint rules.  Square edges get the same
 beams as with `EdgeAgent`.
 
 ```python
-from timber_design_populator import FasciaEdgeAgent, PanelPopulator, PanelType, StudAgent
+from timber_design_populator import FasciaEdgeAgent, PanelPopulator, Buildup, StudAgent
 
-roof = PanelType(
+roof = Buildup(
     "roof",
     panel.layer_structure,
     agents=[FasciaEdgeAgent(panel.core_layer, flush_cuts=True), StudAgent(panel.core_layer, stud_spacing=600)],
@@ -235,9 +235,9 @@ opening framing, backing studs) rely on that category.  Unlike plain boards,
 studs are trimmed by the framing boundary (`EdgeAgent`), and the first one is
 one spacing from the panel origin, where the edge stud is.
 
-## Panel types
+## Buildups
 
-A `PanelType` names a whole buildup, e.g. an exterior wall from a catalogue
+A `Buildup` names a whole buildup, e.g. an exterior wall from a catalogue
 such as [dataholz.eu](https://www.dataholz.eu/bauteile/aussenwand.htm):
 
 - its cross-section, a `LayerStructure` whose layers carry a `material` and
@@ -253,9 +253,9 @@ a panel the cross-section (a design step: panel joints then see the real
 layers), and `populator` makes the populator that builds it.
 
 ```python
-from timber_design_populator import get_panel_type
+from timber_design_populator import get_buildup
 
-wall = get_panel_type("awrhho05b")      # timber frame, ventilated, timber cladding
+wall = get_buildup("awrhho05b")      # timber frame, ventilated, timber cladding
 wall.apply(panel)                       # the panel must be wall.thickness (247) thick
 populator = wall.populator(panel)       # agents=, default_detail_sets= etc. add or replace
 ```
@@ -264,30 +264,30 @@ The built-in types are `stud_wall` (any cross-section with a core) and, after
 dataholz.eu, `awrhho05b`, `awrhhi01a` (with an installation layer) and
 `awmhhi01a` (solid timber: a CLT core whose openings are cut through with
 `CutThroughDetailSet`, not framed).  Their factories take parameters, e.g.
-`get_panel_type("awrhho05b", stud_spacing=400)`.  Values a catalogue leaves open
+`get_buildup("awrhho05b", stud_spacing=400)`.  Values a catalogue leaves open
 (cladding board widths, some spacings) are such parameters.  A type's
 `reference` names its source and `attributes` keep the properties the source
 states (U-value, fire rating): recorded, not verified.
 
 The dataholz types also ship as JSON files in
-`timber_design_populator/panel_types/data/`, with their factories' defaults:
-`load_panel_type("awrhho05b")` reads one by name, and `list_panel_type_files()`
+`timber_design_populator/buildups/data/`, with their factories' defaults:
+`load_buildup("awrhho05b")` reads one by name, and `list_buildup_files()`
 lists them.  After changing one of those factories, regenerate the files with
-`write_panel_type_files()`; a test fails while they differ.
+`write_buildup_files()`; a test fails while they differ.
 
 Make your own from a layer structure and agents, and share it as JSON:
 
 ```python
 from archkit.elements import LayerDefinition, LayerStructure
-from timber_design_populator import BoardAgent, EdgeAgent, PanelType, PlateAgent, StudAgent
-from timber_design_populator import framed_detail_sets, save_panel_type
+from timber_design_populator import BoardAgent, EdgeAgent, Buildup, PlateAgent, StudAgent
+from timber_design_populator import framed_detail_sets, save_buildup
 
 layers = LayerStructure([
     LayerDefinition("exterior", 30, sublayer_defs=[LayerDefinition("battens", 30, material="spruce")]),
     LayerDefinition("core", 160, material="C24", attributes={"fill": "mineral wool"}),
     LayerDefinition("interior", 15, material="OSB"),
 ])
-wall = PanelType(
+wall = Buildup(
     "my_wall",
     layers,
     agents=[BoardAgent("battens", board_width=50, spacing=625, category="batten"),
@@ -295,7 +295,7 @@ wall = PanelType(
     default_detail_sets=framed_detail_sets(),
     standard_beam_width=60,
 )
-save_panel_type(wall, "my_wall.json")
+save_buildup(wall, "my_wall.json")
 ```
 
 `stud_panel(panel, ...)` is the `stud_wall` type for the panel's own layers.
@@ -386,7 +386,7 @@ panel.merge_layer_structure(model)
 from timber_design_populator.detail_sets import FramedOpeningDetailSet
 
 board, battens = panel.exterior_layer.sublayers
-wall = PanelType(
+wall = Buildup(
     "my_wall",
     panel.layer_structure,
     agents=[
@@ -402,11 +402,11 @@ wall = PanelType(
 populator = PanelPopulator(panel, wall)
 ```
 
-A populator is always built from a `PanelType`: `PanelPopulator(panel, panel_type)`
-(or `panel_type.populator(panel)`).  The type's `agents=` take panel-wide agents
+A populator is always built from a `Buildup`: `PanelPopulator(panel, buildup)`
+(or `buildup.populator(panel)`).  The type's `agents=` take panel-wide agents
 only; a detail agent there is refused (put it in a detail set instead).  For a
 variant of a type, e.g. one more agent or another beam width for one panel, use
-`panel_type.derive(agents=[...], standard_beam_width=...)`.
+`buildup.derive(agents=[...], standard_beam_width=...)`.
 
 Agents run in order of `priority` (lower first), and agents with the same
 priority keep the order given, detail agents after the panel-wide ones.
@@ -454,21 +454,21 @@ The same workflow as components:
 
 1. `AK: Panel From Outline` (or another panel component) with its features.  Panels have
    no layers yet, and features do not need them.
-2. A panel type: `CT: Stud Wall Panel Type` (exterior and interior sheeting
+2. A buildup: `CT: Stud Wall Panel Type` (exterior and interior sheeting
    thicknesses, stud spacing and widths), `CT: Custom Panel Type` (a layer
    structure from `AK: Panel Layer Definition` / `AK: Subdivide Layer`, the
    layer agents that build it and detail sets) or `CT: Panel Type From JSON`.
    The first two can save the type as JSON.  The dataholz.eu types ship as
    JSON: give `CT: Panel Type From JSON` their name (`awrhho05b`, ...; see
    its `available` output).
-3. `CT: Create Populator` (panel, panel type) makes the populator that
+3. `CT: Create Populator` (panel, buildup) makes the populator that
    builds the panel as its type.  The panel itself goes into `CT: Model`
    without layers: `CT: Populate Model` gives it the type's layers, re-runs
-   the panel joints, resolves their details from the panel types, and
+   the panel joints, resolves their details from the buildups, and
    populates.
    For a custom stack, `CT: Layer Agent` makes the agents for
    `CT: Custom Panel Type`; `AK: Decompose LayerStructure` gives the layer
-   paths.  `CT: Detail Agent Set` makes detail sets for a panel type's
+   paths.  `CT: Detail Agent Set` makes detail sets for a buildup's
    `detail_sets` or a feature component's `detail_set`.  `CT: Panel Joint
    Detail` makes a connection detail (`LGenericPanelJointDetail`,
    `TGenericPanelJointDetail`) for a panel joint rule's `detail` input.
@@ -548,7 +548,7 @@ What a panel joint does depends on the stage:
   creates a `PanelConnectionInterface` on each.  It knows nothing about layers
   or populators.  It can carry a *detail*, which it only stores and serializes.
 - **When populating** (`CT: Populate Model`), the panels' types are known.
-  `add_panel_joint_details(model, panel_types)` asks each joint's detail for
+  `add_panel_joint_details(model, buildups)` asks each joint's detail for
   each panel's half, computed from both panels' envelopes and both types' layer
   slots (`LayerStructure.resolve`), in each panel's own frame, and puts it on
   that panel's interface as a detail set.  The populator builds the interface
@@ -577,7 +577,7 @@ joints and the populators:
 ```python
 from timber_design_populator import add_panel_joint_details
 
-errors = add_panel_joint_details(model, {str(pop.panel.guid): pop.panel_type for pop in populators})
+errors = add_panel_joint_details(model, {str(pop.panel.guid): pop.buildup for pop in populators})
 ```
 
 Built-in details (`timber_design_populator.panel_joint_details`), each with its
@@ -586,7 +586,7 @@ detail set:
 - `LGenericPanelJointDetail` (on a `PanelLButtJoint`) → `LGenericPanelJointDetailSet`:
     - `stagger_layers=True`: staggers exterior, core and interior.  The main
       panel's core butts against the cross panel's core, while the cladding
-      layers wrap the corner the other way round.  Both panel types need all
+      layers wrap the corner the other way round.  Both buildups need all
       three role layers; a missing one is reported by the populator.
     - `backing_studs=False`: gives the cross panel a backing stud under the
       inside corner.
@@ -595,7 +595,7 @@ detail set:
       edge lands on) a backing stud centred on each inside corner.
 
 A detail on a joint it does not build (`SUPPORTED_JOINTS`), or a joint whose
-panel has no panel type, is reported and skipped.
+panel has no buildup, is reported and skipped.
 
 Backing studs: `backing_stud_width` defaults to the populator's
 `standard_beam_width`; `backing_stud_inset` moves the studs from the partner's
@@ -610,7 +610,7 @@ the core, which then places its studs against the staggered layers.
 A new connection detail is a new detail/detail set pair: subclass
 `PanelJointDetail`, list the joints it builds in `SUPPORTED_JOINTS`, take its
 parameters as constructor arguments (returned from `__data__`), and implement
-`detail_sets(joint, panel_type_a, panel_type_b)` to return each panel's half,
+`detail_sets(joint, buildup_a, buildup_b)` to return each panel's half,
 in that panel's local frame, as your own `PanelJointDetailSet`.  Export it from
 `timber_design_populator/panel_joint_details/__init__.py`, so it loads from
 JSON with its joint.

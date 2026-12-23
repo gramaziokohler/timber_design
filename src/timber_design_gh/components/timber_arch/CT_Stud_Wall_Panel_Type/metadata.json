@@ -3,7 +3,7 @@
     "nickname": "StudWallPanelType",
     "category": "Timber Arch",
     "subcategory": "05 Populator",
-    "description": "A stud wall PanelType: exterior and interior sheeting layers of the given thicknesses, each a plate, and a core that fills the rest of the panel, framed with edge beams and studs. Features are framed.",
+    "description": "A stud wall Buildup: exterior and interior sheeting layers of the given thicknesses, each a plate, and a core that fills the rest of the panel, framed with edge beams and studs. Features are framed.",
     "exposure": 2,
     "ghpython": {
         "isAdvancedMode": true,
@@ -65,7 +65,7 @@
             },
             {
                 "name": "detail_sets",
-                "description": "(Optional) Detail sets (CT: Detail Agent Set): how features of the types they build are made in this panel type.",
+                "description": "(Optional) Detail sets (CT: Detail Agent Set): how features of the types they build are made in this buildup.",
                 "typeHintID": "none",
                 "scriptParamAccess": 1
             },
@@ -85,7 +85,7 @@
         "outputParameters": [
             {
                 "name": "panel_type",
-                "description": "PanelType. Connect to CT: Create Populator."
+                "description": "Buildup. Connect to CT: Create Populator."
             },
             {
                 "name": "info",

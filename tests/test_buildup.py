@@ -1,4 +1,4 @@
-"""PanelType: a named buildup applied to panels, and the built-in library."""
+"""Buildup: a named buildup applied to panels, and the built-in library."""
 
 import os
 
@@ -22,14 +22,14 @@ from timber_design_populator import BoardAgent
 from timber_design_populator import CutThroughDetailSet
 from timber_design_populator import FramedOpeningDetailSet
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import PlateAgent
 from timber_design_populator import StudAgent
 from timber_design_populator import VoidFramingDetailAgent
-from timber_design_populator import get_panel_type
-from timber_design_populator import list_panel_types
-from timber_design_populator import load_panel_type
-from timber_design_populator import save_panel_type
+from timber_design_populator import get_buildup
+from timber_design_populator import list_buildups
+from timber_design_populator import load_buildup
+from timber_design_populator import save_buildup
 from timber_design_populator import stud_panel
 
 LENGTH, HEIGHT = 4000.0, 2700.0
@@ -40,15 +40,15 @@ def _panel(thickness):
     return Panel.from_outline_thickness(outline, thickness)
 
 
-def _build(panel_type, thickness=None, make_features=None):
-    panel = _panel(thickness or panel_type.thickness or 200.0)
-    panel_type.apply(panel)
+def _build(buildup, thickness=None, make_features=None):
+    panel = _panel(thickness or buildup.thickness or 200.0)
+    buildup.apply(panel)
     for feature in make_features(panel) if make_features else []:
         panel.add_feature(feature)
     model = ArchModel()
     model.add_element(panel)
     panel.merge_layer_structure(model)
-    pop = panel_type.populator(panel)
+    pop = buildup.populator(panel)
     pop.populate_elements()
     pop.join_elements()
     pop.process_joinery()
@@ -64,7 +64,7 @@ def _type():
             LayerDefinition("interior", 15, material="OSB"),
         ]
     )
-    return PanelType(
+    return Buildup(
         "test_wall",
         layers,
         agents=[BoardAgent("battens", board_width=50, spacing=625, category="batten"), StudAgent("core", stud_spacing=625), PlateAgent("interior")],
@@ -80,39 +80,39 @@ def _type():
 
 
 def test_agents_refer_to_layers_by_path_after_construction():
-    panel_type = _type()
-    assert [a.element_layer_paths for a in panel_type.agents] == [[(0, 0)], [(1,)], [(2,)]]
+    buildup = _type()
+    assert [a.element_layer_paths for a in buildup.agents] == [[(0, 0)], [(1,)], [(2,)]]
     with pytest.raises(ValueError):
-        PanelType("bad", LayerStructure(), agents=[PlateAgent("cladding")])  # no such layer
+        Buildup("bad", LayerStructure(), agents=[PlateAgent("cladding")])  # no such layer
     with pytest.raises(ValueError):
-        PanelType("bad", LayerStructure(), agents=[VoidFramingDetailAgent(layer=(0,))])  # detail agents come from detail sets
+        Buildup("bad", LayerStructure(), agents=[VoidFramingDetailAgent(layer=(0,))])  # detail agents come from detail sets
     with pytest.raises(ValueError):
-        PanelType("bad", LayerStructure(), default_detail_sets={Niche: FramedOpeningDetailSet()})
+        Buildup("bad", LayerStructure(), default_detail_sets={Niche: FramedOpeningDetailSet()})
 
 
 def test_the_type_round_trips_through_json(tmp_path):
-    panel_type = _type()
-    for copy in (json_loads(json_dumps(panel_type)), _saved_and_loaded(panel_type, tmp_path)):
-        assert type(copy) is PanelType and copy.name == "test_wall" and copy.reference == {"source": "test"}
+    buildup = _type()
+    for copy in (json_loads(json_dumps(buildup)), _saved_and_loaded(buildup, tmp_path)):
+        assert type(copy) is Buildup and copy.name == "test_wall" and copy.reference == {"source": "test"}
         assert type(copy.default_detail_sets[Opening]) is FramedOpeningDetailSet
         assert [type(a) for a in copy.agents] == [BoardAgent, StudAgent, PlateAgent]
         assert copy.agents[0].element_layer_paths == [(0, 0)] and copy.layer_structure.layer_defs[1].material == "C24"
 
 
-def _saved_and_loaded(panel_type, tmp_path):
+def _saved_and_loaded(buildup, tmp_path):
     filepath = os.path.join(str(tmp_path), "type.json")
-    save_panel_type(panel_type, filepath)
-    return load_panel_type(filepath)
+    save_buildup(buildup, filepath)
+    return load_buildup(filepath)
 
 
 def test_apply_sets_the_cross_section_and_checks_the_thickness():
     panel = _panel(200)
     _type().apply(panel)
-    assert panel.attributes["panel_type"] == "test_wall"
+    assert panel.attributes["buildup"] == "test_wall"
     assert [layer.name for layer in panel.layers] == ["exterior", "core", "interior"]
     assert panel.layers[1].thickness == pytest.approx(155) and panel.layers[1].attributes["material"] == "C24"
     with pytest.raises(ValueError):
-        get_panel_type("awrhho05b").apply(_panel(200))  # 247 thick
+        get_buildup("awrhho05b").apply(_panel(200))  # 247 thick
 
 
 def test_the_populator_brings_the_types_layers():
@@ -129,7 +129,7 @@ def test_the_populator_brings_the_types_layers():
     assert [layer.name for layer in panel.layers] == ["exterior", "core", "interior"]
     assert {"batten", "stud"} <= {b.attributes.get("category") for b in model.elements() if isinstance(b, Beam)}
     with pytest.raises(ValueError):
-        get_panel_type("awrhho05b").populator(_panel(200))  # 247 thick
+        get_buildup("awrhho05b").populator(_panel(200))  # 247 thick
 
 
 def test_a_type_builds_its_layers():
@@ -141,14 +141,14 @@ def test_a_type_builds_its_layers():
 
 def test_a_derived_type_adds_agents_and_replaces_settings():
     panel = _panel(200)
-    panel_type = _type()
-    panel_type.apply(panel)
-    derived = panel_type.derive(name="variant", default_detail_sets={Opening: CutThroughDetailSet()}, standard_beam_width=80, agents=[PlateAgent("battens")])
+    buildup = _type()
+    buildup.apply(panel)
+    derived = buildup.derive(name="variant", default_detail_sets={Opening: CutThroughDetailSet()}, standard_beam_width=80, agents=[PlateAgent("battens")])
     pop = PanelPopulator(panel, derived)
-    assert pop.panel_type is derived and derived.name == "variant" and derived.reference == {"source": "test"}
+    assert pop.buildup is derived and derived.name == "variant" and derived.reference == {"source": "test"}
     assert type(pop.default_detail_sets[Opening]) is CutThroughDetailSet and pop.standard_beam_width == 80
     assert len(pop.agents) == 4 and derived.agents[-1].element_layer_paths == [(0, 0)]
-    assert type(panel_type.default_detail_sets[Opening]) is FramedOpeningDetailSet and len(panel_type.agents) == 3  # the type is unchanged
+    assert type(buildup.default_detail_sets[Opening]) is FramedOpeningDetailSet and len(buildup.agents) == 3  # the type is unchanged
 
 
 # =============================================================================
@@ -171,13 +171,13 @@ def test_stud_panel_builds_the_stud_wall_type():
 # =============================================================================
 
 
-@pytest.mark.parametrize("name", list_panel_types())
+@pytest.mark.parametrize("name", list_buildups())
 def test_every_built_in_type_populates_a_wall_with_a_window(name):
     def window(panel):
         outline = Polyline([Point(1200, 900, 0), Point(2400, 900, 0), Point(2400, 2100, 0), Point(1200, 2100, 0), Point(1200, 900, 0)])
         return [Opening.from_outline_panel(outline, panel)]
 
-    pop, model = _build(get_panel_type(name), make_features=window)
+    pop, model = _build(get_buildup(name), make_features=window)
     assert pop.debug_info.feature_errors == []
     assert [e for e in pop.debug_info.joint_errors] == []
     layers = [e for e in model.elements() if isinstance(e, Layer)]
@@ -195,7 +195,7 @@ def test_a_stud_wall_builds_its_layers_from_the_sheeting_thicknesses():
     assert wall.thickness is None  # fits any panel
     assert [type(a).__name__ for a in wall.agents] == ["PlateAgent", "PlateAgent", "EdgeAgent", "StudAgent"]
     assert [d.name for d in stud_wall_layers(interior_sheeting_thickness=12.5).layer_defs] == ["core", "interior"]
-    assert get_panel_type("stud_wall", exterior_sheeting_thickness=15).agents[0].element_layer_paths == [(0,)]
+    assert get_buildup("stud_wall", exterior_sheeting_thickness=15).agents[0].element_layer_paths == [(0,)]
     with pytest.raises(ValueError):
         stud_wall_type(_type().layer_structure, exterior_sheeting_thickness=15)
     _, model = _build(wall, 200)
@@ -213,40 +213,40 @@ def _without_guids(value):
 
 
 def test_the_shipped_json_files_are_the_factories_defaults():
-    """Regenerate them with write_panel_type_files() after changing a factory."""
+    """Regenerate them with write_buildup_files() after changing a factory."""
     import json
 
-    from timber_design_populator.panel_types.library import BUNDLED_TYPES
-    from timber_design_populator import list_panel_type_files
+    from timber_design_populator.buildups.builtin import BUNDLED_TYPES
+    from timber_design_populator import list_buildup_files
 
-    files = list_panel_type_files()
+    files = list_buildup_files()
     assert sorted(files) == sorted(BUNDLED_TYPES)
     for name, path in files.items():
         shipped = json.load(open(path, encoding="utf-8"))
-        assert _without_guids(shipped) == _without_guids(json.loads(json_dumps(get_panel_type(name)))), name
-        assert load_panel_type(name).name == name  # by name, too
+        assert _without_guids(shipped) == _without_guids(json.loads(json_dumps(get_buildup(name)))), name
+        assert load_buildup(name).name == name  # by name, too
 
 
 def test_written_files_load_and_build(tmp_path):
-    from timber_design_populator import write_panel_type_files
+    from timber_design_populator import write_buildup_files
 
-    paths = write_panel_type_files(str(tmp_path))
+    paths = write_buildup_files(str(tmp_path))
     assert len(paths) == 3
-    _, model = _build(load_panel_type(paths[0]))
+    _, model = _build(load_buildup(paths[0]))
     assert any(isinstance(e, Beam) and e.attributes.get("category") == "cladding" for e in model.elements())
 
 
 def test_dataholz_types_cite_their_entry():
     for name in ("awrhho05b", "awrhhi01a", "awmhhi01a"):
-        panel_type = get_panel_type(name)
-        assert panel_type.reference["source"] == "dataholz.eu" and panel_type.reference["id"] == name
-        assert name in panel_type.reference["url"]
+        buildup = get_buildup(name)
+        assert buildup.reference["source"] == "dataholz.eu" and buildup.reference["id"] == name
+        assert name in buildup.reference["url"]
 
 
 def test_library_factories_take_parameters():
-    assert get_panel_type("awrhho05b", stud_spacing=400).agents[4].stud_spacing == 400
+    assert get_buildup("awrhho05b", stud_spacing=400).agents[4].stud_spacing == 400
     with pytest.raises(KeyError):
-        get_panel_type("no_such_type")
+        get_buildup("no_such_type")
 
 
 # =============================================================================
@@ -267,37 +267,38 @@ class _Env:
         self.Component = _Component()
 
 
-def test_gh_resolve_panel_type(monkeypatch):
+def test_gh_resolve_buildup(monkeypatch):
     import timber_design_gh.ghcomponent_helpers as helpers
 
     monkeypatch.setattr(helpers, "Grasshopper", _FakeGrasshopper, raising=False)
     env = _Env()
-    assert helpers.resolve_panel_type(env, _type()).name == "test_wall"
-    assert helpers.resolve_panel_type(env, "awrhho05b") is None  # names go through CT: Panel Type From JSON
-    assert helpers.resolve_panel_type(env, None) is None
+    assert helpers.resolve_buildup(env, _type()).name == "test_wall"
+    assert helpers.resolve_buildup(env, "awrhho05b").name == "awrhho05b"  # a library name
+    assert helpers.resolve_buildup(env, "nope") is None
+    assert helpers.resolve_buildup(env, None) is None
     assert len(env.Component.messages) == 2
 
 
-def test_gh_resolve_panel_type_recreates_a_type_from_a_reloaded_module(monkeypatch):
-    """After a module reload, upstream components hold PanelTypes of the previous class object."""
+def test_gh_resolve_buildup_recreates_a_type_from_a_reloaded_module(monkeypatch):
+    """After a module reload, upstream components hold Buildups of the previous class object."""
     import timber_design_gh.ghcomponent_helpers as helpers
     import timber_design_populator
 
-    class Reloaded(PanelType):  # stands in for the current class, which the old object is not an instance of
+    class Reloaded(Buildup):  # stands in for the current class, which the old object is not an instance of
         pass
 
     monkeypatch.setattr(helpers, "Grasshopper", _FakeGrasshopper, raising=False)
-    monkeypatch.setattr(timber_design_populator, "PanelType", Reloaded)
+    monkeypatch.setattr(timber_design_populator, "Buildup", Reloaded)
     stale = _type()
-    resolved = helpers.resolve_panel_type(_Env(), stale)
+    resolved = helpers.resolve_buildup(_Env(), stale)
     assert resolved is not stale and resolved.name == "test_wall" and len(resolved.agents) == 3
 
 
-def test_gh_describe_panel_type():
-    from timber_design_gh.ghcomponent_helpers import describe_panel_type
+def test_gh_describe_buildup():
+    from timber_design_gh.ghcomponent_helpers import describe_buildup
 
-    info = describe_panel_type(get_panel_type("awrhho05b"))
-    assert info.startswith("awrhho05b (247") and "BoardAgent" in info and "Opening -> FramedOpeningDetailSet" in info
+    info = describe_buildup(get_buildup("awrhho05b"))
+    assert info.startswith("awrhho05b wall (247") and "BoardAgent" in info and "Opening -> FramedOpeningDetailSet" in info
 
 
 def test_features_made_before_the_layers_are_built_on_them():
@@ -318,13 +319,13 @@ def test_features_made_before_the_layers_are_built_on_them():
     ]
     added, skipped, messages = add_feature_definitions(panel, definitions)
     assert len(added) == 3 and not skipped and not messages
-    panel_type = get_panel_type("awrhho05b")
+    buildup = get_buildup("awrhho05b")
     panel = panel.copy()
-    panel_type.apply(panel)
+    buildup.apply(panel)
     model = ArchModel()
     model.add_element(panel)
     panel.merge_layer_structure(model)
-    pop = panel_type.populator(panel)
+    pop = buildup.populator(panel)
     pop.populate_elements()
     pop.join_elements()
     pop.process_joinery()

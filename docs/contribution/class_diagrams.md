@@ -24,7 +24,7 @@ classDiagram
 
     class PanelPopulator {
         +panel : Panel
-        +panel_type : PanelType
+        +buildup : Buildup
         +layer_structure : LayerStructure
         +agents : list[PopulatorAgent]
         +model : ArchModel
@@ -45,7 +45,7 @@ classDiagram
         stud_panel(panel, standard_beam_width, stud_spacing, ...) PanelPopulator
     }
 
-    class PanelType {
+    class Buildup {
         +name : str
         +layer_structure : LayerStructure
         +agents : list[PopulatorAgent]
@@ -53,7 +53,7 @@ classDiagram
         +reference : dict
         +apply(panel)
         +populator(panel) PanelPopulator
-        +derive(...) PanelType
+        +derive(...) Buildup
     }
 
     class Panel {
@@ -74,9 +74,9 @@ classDiagram
         +center_height : float
     }
 
-    stud_panel ..> PanelType : builds stud_wall
-    PanelPopulator --> PanelType : built as
-    PanelType ..> Panel : applies layer structure
+    stud_panel ..> Buildup : builds stud_wall
+    PanelPopulator --> Buildup : built as
+    Buildup ..> Panel : applies layer structure
     PanelPopulator --> Panel : populates
     PanelPopulator "1" *-- "1..*" PopulatorAgent : clones and drives
     PanelPopulator ..> ConnectionSolver2D : finds joint clusters
@@ -230,7 +230,7 @@ Notes:
   one, or nothing.  An agent never trims its own elements.
 - **Detail agents take explicit inputs.**  They never derive anything from the
   feature (it is only a tag); a detail set derives their frames, boundaries,
-  cuts, planes and positions.  A `PanelType` refuses detail agents among its
+  cuts, planes and positions.  A `Buildup` refuses detail agents among its
   panel-wide agents.
 - **Priority.**  Agents run in order of `priority` (class `PRIORITY` unless
   given), stable, so equal priorities keep their order; detail agents come
@@ -301,8 +301,8 @@ classDiagram
 A panel joint (`archkit.connections`) only joins panels: it shapes their
 envelopes and creates a `PanelConnectionInterface` on each, without layers.  It
 carries an optional `detail`, which it only stores and serializes.  At the populate
-stage, `add_panel_joint_details(model, panel_types)` asks each detail for each panel's
-half, computed from both panels and both panel types, and sets it (in that panel's
+stage, `add_panel_joint_details(model, buildups)` asks each detail for each panel's
+half, computed from both panels and both buildups, and sets it (in that panel's
 local frame) as the `detail_set` of the panel's interface.  One module per detail in
 `timber_design_populator/panel_joint_details/`.
 
@@ -319,7 +319,7 @@ classDiagram
     class PanelTButtJoint
     class PanelJointDetail {
         +SUPPORTED_JOINTS
-        +detail_sets(joint, panel_type_a, panel_type_b)
+        +detail_sets(joint, buildup_a, buildup_b)
     }
     class LGenericPanelJointDetail {
         +stagger_layers : bool
@@ -338,7 +338,7 @@ classDiagram
     PanelJoint o-- PanelJointDetail : detail
     PanelJointDetail <|-- LGenericPanelJointDetail
     PanelJointDetail <|-- TGenericPanelJointDetail
-    PanelJointDetail ..> PanelType : reads layer slots
+    PanelJointDetail ..> Buildup : reads layer slots
     LGenericPanelJointDetail ..> LGenericPanelJointDetailSet : creates per panel
     TGenericPanelJointDetail ..> TGenericPanelJointDetailSet : creates per panel
     LGenericPanelJointDetailSet --o PanelConnectionInterface : detail_set

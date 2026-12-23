@@ -1,0 +1,40 @@
+{
+    "name": "Library",
+    "nickname": "Library",
+    "category": "Timber Arch",
+    "subcategory": "05 Populator",
+    "description": "The library of named buildups, feature details, joint details and joint detail rules. Names are looked up in the given folder, then in the folder timber_design_library next to this .gh file, then in the user folder, then in the built-in entries; the first that has a name wins.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "folder",
+                "description": "Optional: a library folder searched before the project folder.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "reload",
+                "description": "Read the folders again, e.g. after adding files by hand.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "library",
+                "description": "Library. Connect to CT: Library Item, CT: Save To Library or CT: Populate From Library."
+            },
+            {
+                "name": "entries",
+                "description": "Every entry: kind, name and where it comes from."
+            },
+            {
+                "name": "folders",
+                "description": "The library folders, first searched first."
+            }
+        ]
+    }
+}

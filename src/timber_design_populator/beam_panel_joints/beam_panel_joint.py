@@ -23,7 +23,7 @@ class BeamPanelJoint(Joint):
 
     The joint creates a :class:`~archkit.panel_features.BeamConnectionInterface` on the panel: the
     beam's footprint on the panel face it stands on.  Like a panel joint, it carries a ``detail``
-    and never reads it: at the populate stage, once the panel's panel type is known,
+    and never reads it: at the populate stage, once the panel's buildup is known,
     :func:`~timber_design_populator.add_panel_joint_details` turns the detail into a detail set on
     the interface, which the panel's populator builds (e.g. a bearing pocket under the column).
 

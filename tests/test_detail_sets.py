@@ -18,7 +18,7 @@ from archkit.panel_features import OpeningType
 from timber_design_populator import EdgeAgent
 from timber_design_populator import LayerCutDetailAgent
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import PlateAgent
 from timber_design_populator import VoidFramingDetailAgent
 from timber_design_populator.detail_sets import DetailAgentSet
@@ -49,7 +49,7 @@ def _populated(detail_set, opening_type=OpeningType.WINDOW, structure=True):
         layer = panel.layer_for_role(role)
         if layer is not None:
             agents.append(PlateAgent(layer))
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=agents, standard_beam_width=60.0))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=agents, standard_beam_width=60.0))
     pop.populate_elements()
     return pop, opening
 
@@ -181,7 +181,7 @@ def test_a_panel_without_a_core_is_reported():
     model.add_element(panel)
     panel.merge_layer_structure(model)
     panel.add_feature(Opening.from_outline_panel(_outline(1000, 900, 2200, 2100), panel, detail_set=FramedOpeningDetailSet()))
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, standard_beam_width=60.0))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, standard_beam_width=60.0))
     pop.populate_elements()
     assert any("no core layer" in e.message for e in pop.debug_info.feature_errors)
 
@@ -210,7 +210,7 @@ def test_sets_are_expanded_only_when_populating():
     model = ArchModel()
     model.add_element(panel)
     panel.merge_layer_structure(model)
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, standard_beam_width=60.0))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, standard_beam_width=60.0))
     assert _set_agents(pop, opening) == []
     pop.populate_elements()
     assert len(_set_agents(pop, opening)) == 4  # framing + a cut per role layer

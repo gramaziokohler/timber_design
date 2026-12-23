@@ -51,17 +51,35 @@ from .workflow import inherit_populators
 from .workflow import populate_model
 from .workflow import subdivide_and_join
 
-from .panel_types import PanelType
-from .panel_types import framed_detail_sets
-from .panel_types import get_panel_type
-from .panel_types import list_panel_types
-from .panel_types import list_panel_type_files
-from .panel_types import write_panel_type_files
-from .panel_types import load_panel_type
-from .panel_types import save_panel_type
-from .panel_types import stud_wall_layers
-from .panel_types import stud_wall_type
-from .panel_types import stud_panel
+from .buildups import Buildup
+from .buildups import framed_detail_sets
+from .buildups import get_buildup
+from .buildups import list_buildups
+from .buildups import list_buildup_files
+from .buildups import write_buildup_files
+from .buildups import load_buildup
+from .buildups import save_buildup
+from .buildups import stud_wall_layers
+from .buildups import stud_wall_type
+from .buildups import stud_panel
+from .buildups.deprecated import PanelType
+from .buildups.deprecated import PANEL_TYPES
+from .buildups.deprecated import get_panel_type
+from .buildups.deprecated import list_panel_types
+from .buildups.deprecated import list_panel_type_files
+from .buildups.deprecated import write_panel_type_files
+from .buildups.deprecated import load_panel_type
+from .buildups.deprecated import save_panel_type
+
+from .library import Library
+from .library import LibraryEntry
+from .library import JointDetailRule
+from .library import JointDetailRules
+from .library import default_library
+from .library import project_library_path
+from .library import user_library_path
+
+from .workflow import populators_for_model
 
 __author__ = ["Chen Kasirer"]
 __copyright__ = "Gramazio Kohler Research"
@@ -73,16 +91,32 @@ __version__ = "0.3.1"
 __all__ = [
     "PanelPopulator",
     "stud_panel",
-    "PanelType",
+    "Buildup",
     "framed_detail_sets",
+    "get_buildup",
+    "list_buildups",
+    "list_buildup_files",
+    "write_buildup_files",
+    "load_buildup",
+    "save_buildup",
+    "stud_wall_layers",
+    "stud_wall_type",
+    "PanelType",
+    "PANEL_TYPES",
     "get_panel_type",
     "list_panel_types",
     "list_panel_type_files",
     "write_panel_type_files",
     "load_panel_type",
     "save_panel_type",
-    "stud_wall_layers",
-    "stud_wall_type",
+    "Library",
+    "LibraryEntry",
+    "JointDetailRule",
+    "JointDetailRules",
+    "default_library",
+    "project_library_path",
+    "user_library_path",
+    "populators_for_model",
     "AgentBoundaryType",
     "PopulatorAgent",
     "EdgeAgent",

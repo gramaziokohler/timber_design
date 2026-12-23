@@ -1,14 +1,14 @@
 # r: timber_design>=0.3.1
-"""A stud wall PanelType: exterior and interior sheeting of the given thicknesses, framing in the core."""
+"""A stud wall Buildup: exterior and interior sheeting of the given thicknesses, framing in the core."""
 
 import Grasshopper
 import System
 
-from timber_design_gh import describe_panel_type
+from timber_design_gh import describe_buildup
 from timber_design_gh import error
 from timber_design_gh import feature_defaults_by_type
 from timber_design_gh import remark
-from timber_design_populator import save_panel_type
+from timber_design_populator import save_buildup
 from timber_design_populator import stud_wall_type
 
 
@@ -42,9 +42,9 @@ class StudWallPanelTypeComponent(Grasshopper.Kernel.GH_ScriptInstance):
                 default_detail_sets=feature_defaults_by_type(detail_sets),
             )
             if filepath and save:
-                save_panel_type(panel_type, filepath)
+                save_buildup(panel_type, filepath)
                 remark(ghenv.Component, "Saved to {}.".format(filepath))
         except (ValueError, TypeError, IOError, OSError) as e:
             error(ghenv.Component, str(e))
             return None, None
-        return panel_type, describe_panel_type(panel_type)
+        return panel_type, describe_buildup(panel_type)

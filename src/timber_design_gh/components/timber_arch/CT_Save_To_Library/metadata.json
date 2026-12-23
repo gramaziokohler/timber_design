@@ -1,0 +1,56 @@
+{
+    "name": "Save To Library",
+    "nickname": "SaveToLibrary",
+    "category": "Timber Arch",
+    "subcategory": "05 Populator",
+    "description": "Save a buildup, detail set, panel joint detail or joint detail rules as a named library entry: one JSON file in the folder of its kind. By default to the project library, the folder timber_design_library next to this .gh file. Names are ids: models and Revit types refer to entries by name.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "item",
+                "description": "A Buildup (e.g. from CT: Custom Panel Type), a detail set, a panel joint detail or joint detail rules.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "name",
+                "description": "The entry's name. Default: the item's own name (a buildup's).",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "description",
+                "description": "Optional: what the entry is for.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "folder",
+                "description": "Optional: the library folder. Default: the project library next to this file.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "save",
+                "description": "Write the file.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "overwrite",
+                "description": "Replace an entry of that name in that folder.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "filepath",
+                "description": "The file written."
+            }
+        ]
+    }
+}

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* Renamed `PanelType` to `Buildup` and `timber_design_populator.panel_types` to `timber_design_populator.buildups`, with the functions (`get_buildup`, `list_buildups`, `load_buildup`, `save_buildup`, `list_buildup_files`, `write_buildup_files`, `BUILDUPS`) and the populator's `buildup` attribute and argument. `Buildup.apply()` sets `panel.attributes["buildup"]`. The old names are deprecated aliases, and files saved as `timber_design_populator.panel_types/PanelType` still load. The Grasshopper components keep their names and inputs.
+* `get_buildup()` and `list_buildups()` go through the default library, so they also find the buildups of the user library.
 * Moved the Grasshopper components that need only archkit to archkit's `archkit_gh` package and its `archkit` Yak package, renamed from `CT: ` to `AK: ` and on an "ArchKit" tab: `CT_Panel`, `CT_Panel_From_Brep`, `CT_Panel_From_Frame_And_Dimensions`, `CT_Panel_From_Outline`, `CT_Panel_From_Top_Bottom`, `CT_Panel_Layer_Definition`, `CT_Subdivide_Layer`, `CT_Decompose_LayerStructure`, `CT_Panel_Opening`, `CT_Panel_Niche`, `CT_Panel_MEP_Penetration` and `CT_Panel_Linear_Service`. `CT_Panel` is merged into `AK_Panel_From_Outline`, which has its `identify_doors` input. `timber_design_gh.panel_feature_helpers` is now `archkit_gh.panel_feature_helpers`; `curve_to_compas_polyline` and `add_panel_feature_definitions` moved to `archkit_gh`. The `timber_arch` Yak package needs the `archkit` one installed.
 * Moved `timber_design_arch` out into the separate archkit package. Import from `archkit` instead of `timber_design_arch`; the JSON data of the bundled panel types was updated accordingly. archkit does not depend on compas_timber: it builds on compas_joining (placeholder name), on which compas_timber builds too.
 * `ArchModel` is now a `compas_joining.JointModel`, not a `TimberModel`. It has no `beams` / `plates`: use `model.find_all_elements_of_type(Beam)`. Panels are plate-like, so `compute_topologies()` also finds candidates between panels and compas_timber plates.
@@ -18,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+* The library (`timber_design_populator.library`): named buildups, feature details, joint details and joint detail rules, looked up in the project folder `timber_design_library` next to the .gh or .rvt file, the user folder and the built-in entries. `Library`, `LibraryEntry`, `default_library()`, `project_library_path()`, `user_library_path()`.
+* Models may name what the library holds: a buildup in `panel.attributes["buildup"]`, detail sets in a buildup's `default_detail_sets` and a feature's `detail_set`, and a panel joint's `detail`. `PanelPopulator` takes a buildup name and a `library`; `populate_model()` and `add_panel_joint_details()` take a `library` and `joint_rules`. Names that do not resolve are reported as feature errors.
+* `JointDetailRules` and `JointDetailRule`: pick the detail of a panel joint without one by the buildups (name or category) of its panels and its topology or class. Built-in rules `generic`.
+* `populators_for_model()`: a populator per panel for the buildup it names.
+* `Buildup.category`: `wall`, `floor`, `roof` or `generic`, for hosts such as Revit.
+* Grasshopper components `CT: Library`, `CT: Library Item`, `CT: Save To Library` and `CT: Populate From Library`. `CT: Create Populator` and `CT: Panel Type From JSON` take library buildup names.
 * `CompositeRule`: bundles multiple pairwise joint rules into a single `CompositeJoint` for clusters of 3+ elements (TOPO_Y, TOPO_K, etc.).
 * `CT_Composite_Joint_Rule` Grasshopper component with TOPO_Y / TOPO_K context menu.
 * COMPAS Data serialization (`__data__` / `__from_data__`) for `JointRule`, `DirectRule`, `CategoryRule`, `TopologyRule`, `CompositeRule`.

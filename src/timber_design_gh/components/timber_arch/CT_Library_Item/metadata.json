@@ -1,0 +1,46 @@
+{
+    "name": "Library Item",
+    "nickname": "LibraryItem",
+    "category": "Timber Arch",
+    "subcategory": "05 Populator",
+    "description": "A buildup, feature detail, joint detail or joint detail rules from the library, by name. Models can also just name them: a panel's 'buildup' attribute, a feature's detail_set or a joint's detail may be a library name.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "library",
+                "description": "Optional: from CT: Library. Default: the library of this file.",
+                "typeHintID": "none",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "name",
+                "description": "The entry's name (see 'names').",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "kind",
+                "description": "Optional: buildup, feature_detail, joint_detail or joint_rules. Needed only when entries of two kinds share the name; also filters 'names'.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "item",
+                "description": "A fresh copy of the entry: a Buildup (to CT: Create Populator), a detail set, a panel joint detail or joint detail rules."
+            },
+            {
+                "name": "info",
+                "description": "The entry's description and contents."
+            },
+            {
+                "name": "names",
+                "description": "The names of the entries (of the kind, if given)."
+            }
+        ]
+    }
+}

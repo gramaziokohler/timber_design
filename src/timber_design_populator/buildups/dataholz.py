@@ -1,6 +1,6 @@
 """Exterior wall buildups after the dataholz.eu catalogue (https://www.dataholz.eu/bauteile/aussenwand.htm).
 
-Each function returns a :class:`~timber_design_populator.PanelType` that follows one catalogue
+Each function returns a :class:`~timber_design_populator.Buildup` that follows one catalogue
 buildup's layers, thicknesses and materials, with ``reference`` naming the entry.  Layers run
 from the exterior (the panel's ``outline_a`` side) to the interior.  Membranes and the
 insulation between members are layer attributes (``membrane_a``/``membrane_b`` on the layer's
@@ -8,7 +8,7 @@ outer/inner face, ``fill``), not elements.  Values the catalogue leaves open (cl
 widths, batten spacings it does not state) are parameters with common defaults.
 
 The ``attributes`` (U-value, fire rating) are as the catalogue states them for its reference
-variant.  A panel type records them; it does not verify them.  See the catalogue entry for
+variant.  A buildup records them; it does not verify them.  See the catalogue entry for
 the conditions they hold under.
 """
 
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from archkit.elements import LayerDefinition
 from archkit.elements import LayerStructure
+from archkit.elements import PanelType
 from archkit.panel_features import LinearService
 from archkit.panel_features import MEPPenetration
 from archkit.panel_features import Niche
@@ -32,7 +33,7 @@ from timber_design_populator.populator_agents.edge_agent import EdgeAgent
 from timber_design_populator.populator_agents.plate_agent import PlateAgent
 from timber_design_populator.populator_agents.stud_agent import StudAgent
 
-from .panel_type import PanelType
+from .buildup import Buildup
 
 URL = "https://www.dataholz.eu/bauteile/aussenwand/detail/kz/{}.htm"
 
@@ -89,10 +90,21 @@ def awrhho05b(stud_spacing=625, stud_width=60, batten_spacing=625, cladding_boar
         StudAgent("core", stud_width=stud_width, stud_spacing=stud_spacing),
         PlateAgent("interior"),
     ]
-    return PanelType(name, layers, agents=agents, default_detail_sets=_framed_sets(), standard_beam_width=stud_width, reference=_reference("awrhho05b"), attributes={"U": 0.27})
+    return Buildup(
+        name,
+        layers,
+        agents=agents,
+        default_detail_sets=_framed_sets(),
+        standard_beam_width=stud_width,
+        reference=_reference("awrhho05b"),
+        attributes={"U": 0.27},
+        category=PanelType.WALL,
+    )
 
 
-def awrhhi01a(stud_spacing=625, stud_width=60, batten_spacing=625, installation_spacing=400, installation_batten_width=50, cladding_board_width=146, cladding_gap=4, name="awrhhi01a"):
+def awrhhi01a(
+    stud_spacing=625, stud_width=60, batten_spacing=625, installation_spacing=400, installation_batten_width=50, cladding_board_width=146, cladding_gap=4, name="awrhhi01a"
+):
     """Timber frame exterior wall, ventilated, with an installation layer, timber cladding.
 
     Exterior to interior: timber cladding 24 on battens 30/50, gypsum fibre board 12.5 with a
@@ -122,7 +134,16 @@ def awrhhi01a(stud_spacing=625, stud_width=60, batten_spacing=625, installation_
         BoardAgent("installation", board_width=installation_batten_width, spacing=installation_spacing, direction=Vector(1, 0, 0), category="installation_batten"),
         PlateAgent("lining"),
     ]
-    return PanelType(name, layers, agents=agents, default_detail_sets=_framed_sets(), standard_beam_width=stud_width, reference=_reference("awrhhi01a"), attributes={"U": 0.22})
+    return Buildup(
+        name,
+        layers,
+        agents=agents,
+        default_detail_sets=_framed_sets(),
+        standard_beam_width=stud_width,
+        reference=_reference("awrhhi01a"),
+        attributes={"U": 0.22},
+        category=PanelType.WALL,
+    )
 
 
 def awmhhi01a(i_joist_spacing=625, batten_spacing=625, installation_spacing=625, cladding_board_width=146, cladding_gap=4, name="awmhhi01a"):
@@ -165,4 +186,13 @@ def awmhhi01a(i_joist_spacing=625, batten_spacing=625, installation_spacing=625,
         PlateAgent("lining"),
     ]
     detail_sets = {Opening: cut, MEPPenetration: cut, LinearService: LinearServiceDetailSet()}
-    return PanelType(name, layers, agents=agents, default_detail_sets=detail_sets, standard_beam_width=60, reference=_reference("awmhhi01a"), attributes={"U": 0.12, "REI": "REI 90 (inside), REI 60 (outside)"})
+    return Buildup(
+        name,
+        layers,
+        agents=agents,
+        default_detail_sets=detail_sets,
+        standard_beam_width=60,
+        reference=_reference("awmhhi01a"),
+        attributes={"U": 0.12, "REI": "REI 90 (inside), REI 60 (outside)"},
+        category=PanelType.WALL,
+    )

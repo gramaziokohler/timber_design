@@ -3,7 +3,7 @@
     "nickname": "CustomPanelType",
     "category": "Timber Arch",
     "subcategory": "05 Populator",
-    "description": "Assemble a PanelType from a layer structure, the agents that build its layers and detail sets.",
+    "description": "Assemble a Buildup from a layer structure, the agents that build its layers and detail sets.",
     "exposure": 2,
     "ghpython": {
         "isAdvancedMode": true,
@@ -29,7 +29,7 @@
             },
             {
                 "name": "detail_sets",
-                "description": "(Optional) Detail sets (CT: Detail Agent Set): how features of the types they build are made in this panel type.",
+                "description": "(Optional) Detail sets (CT: Detail Agent Set): how features of the types they build are made in this buildup.",
                 "typeHintID": "none",
                 "scriptParamAccess": 1
             },
@@ -55,7 +55,7 @@
         "outputParameters": [
             {
                 "name": "panel_type",
-                "description": "PanelType. Connect to CT: Create Populator."
+                "description": "Buildup. Connect to CT: Create Populator."
             },
             {
                 "name": "info",

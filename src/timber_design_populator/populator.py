@@ -62,10 +62,11 @@ class PanelPopulator:
     ----------
     panel : :class:`archkit.elements.Panel`
         The source panel in the caller's model space (or its guid).
-    panel_type : :class:`~timber_design_populator.PanelType`
+    buildup : :class:`~timber_design_populator.Buildup` or str
         How the panel is built: its layer structure, the panel-wide agents that build each
         layer, the default detail set per feature type, and the populator settings below.
         The populator takes its own copies, so one type serves any number of populators.
+        A string names a buildup of *library*.
 
         - **agents**: ordered; the order sets joint precedence (an earlier agent's rules are
           tried first on a cluster).  The populator orders them by
@@ -79,11 +80,14 @@ class PanelPopulator:
         - **max_distance**: the maximum gap for finding and creating joints in
           :meth:`join_elements`.  ``None`` resolves to ``0.1``.
         - **layer_structure**: see :attr:`layer_structure`.
+    library : :class:`~timber_design_populator.Library`, optional
+        Resolves names: the buildup's, its default detail sets' and the features' ``detail_set`` names.
+        Default: :func:`~timber_design_populator.default_library`.
 
     Raises
     ------
     ValueError
-        If *panel_type* has a fixed thickness and *panel* is not that thick.
+        If *buildup* has a fixed thickness and *panel* is not that thick.
 
     Attributes
     ----------
@@ -105,7 +109,7 @@ class PanelPopulator:
     max_distance : float
         Maximum gap distance applied to all joint candidate finding and
         creation in :meth:`join_elements`.
-    panel_type : :class:`~timber_design_populator.PanelType`
+    buildup : :class:`~timber_design_populator.Buildup`
         The type the panel is built as.
     layer_structure : :class:`~archkit.elements.LayerStructure`
         A copy of the type's cross-section.  Given to the panel by
@@ -116,41 +120,71 @@ class PanelPopulator:
     --------
     Typical usage::
 
-        from timber_design_populator import PanelPopulator, get_panel_type
+        from timber_design_populator import PanelPopulator, get_buildup
 
-        populator = PanelPopulator(panel, get_panel_type("stud_wall", stud_spacing=625.0))
+        populator = PanelPopulator(panel, get_buildup("stud_wall", stud_spacing=625.0))
         populator.populate_elements()
         populator.join_elements()
         populator.process_joinery()
         populator.merge_with_model(model)
     """
 
-    def __init__(self, panel, panel_type):
+    def __init__(self, panel, buildup, library=None):
+        self._library = library
+        if isinstance(buildup, str):
+            buildup = self.library.get(buildup, "buildup")
         # duck-typed, not isinstance: in Grasshopper the panel may come from an earlier import of the module
         is_panel = hasattr(panel, "guid") and hasattr(panel, "thickness")
         if is_panel:
-            panel_type.check_thickness(panel)
-        self.panel_type = panel_type
+            buildup.check_thickness(panel)
+        self.buildup = buildup
         self.model = None
-        self.layer_structure = panel_type.layer_structure.copy()
+        self.layer_structure = buildup.layer_structure.copy()
         self.debug_info = DebugInfomation()
         self._layer_warnings = []  # from apply_layer_structure, reported by the next populate_elements
-        self.max_distance = panel_type.max_distance if panel_type.max_distance is not None else 0.1
+        self.max_distance = buildup.max_distance if buildup.max_distance is not None else 0.1
         self.panel = panel
         self.panel_guid = panel.guid if is_panel else panel
-        self.default_detail_sets = dict(panel_type.default_detail_sets)
-        self.standard_beam_width = panel_type.standard_beam_width
-        self.agents, self._agent_errors = _panel_wide_agents(panel_type.agents)
+        self.default_detail_sets, self._detail_set_errors = self._resolve_detail_sets(buildup.default_detail_sets)
+        self.standard_beam_width = buildup.standard_beam_width
+        self.agents, self._agent_errors = _panel_wide_agents(buildup.agents)
         self._feature_agents = []
         self._feature_sets = []
         self._bind_feature_agents()
         self._resolve_beam_widths(self.standard_beam_width)
         self._sort_agents()
-        self.joint_rule_overrides = list(panel_type.joint_rule_overrides)
+        self.joint_rule_overrides = list(buildup.joint_rule_overrides)
+
+    @property
+    def library(self):
+        """The :class:`~timber_design_populator.Library` that resolves names."""
+        if self._library is None:
+            from timber_design_populator.library import default_library
+
+            self._library = default_library()
+        return self._library
+
+    @property
+    def panel_type(self):
+        """Deprecated: :attr:`buildup`."""
+        return self.buildup
 
     # ------------------------------------------------------------------
     # Initialization methods
     # ------------------------------------------------------------------
+
+    def _resolve_detail_sets(self, detail_sets):
+        """*detail_sets* with names resolved in :attr:`library`, and an error per name that does not resolve."""
+        resolved, errors = {}, []
+        for feature_type, detail_set in detail_sets.items():
+            if isinstance(detail_set, str):
+                try:
+                    detail_set = self.library.get(detail_set, "feature_detail")
+                except KeyError as e:
+                    errors.append(FeatureApplicationError(None, None, "Buildup {!r}: {} {} features get no detail.".format(self.buildup.name, e.args[0], feature_type.__name__)))
+                    continue
+            resolved[feature_type] = detail_set
+        return resolved, errors
 
     def _resolve_beam_widths(self, standard_beam_width):
         """Fill any unset per-category beam widths on every agent with *standard_beam_width*.
@@ -187,12 +221,12 @@ class PanelPopulator:
         self.apply_layer_structure()
 
     def apply_layer_structure(self):
-        """Give :attr:`panel` the panel type's :attr:`layer_structure`, and add its layers to the panel's model.
+        """Give :attr:`panel` the buildup's :attr:`layer_structure`, and add its layers to the panel's model.
 
-        The panel type always wins: layers the panel already has in its model are replaced
+        The buildup always wins: layers the panel already has in its model are replaced
         when they are not the type's (with a warning in :attr:`debug_info`, reported by the next
         :meth:`populate_elements`), and kept when they are, e.g. after
-        :meth:`~timber_design_populator.PanelType.apply` or an earlier call.  Keeping them keeps
+        :meth:`~timber_design_populator.Buildup.apply` or an earlier call.  Keeping them keeps
         the joint extensions already applied to them.  Call it before the panel joints re-run
         their extensions, so the layers follow the joint envelope.
 
@@ -207,9 +241,7 @@ class PanelPopulator:
         if panel.layers:
             if _structure_key(panel.layer_structure) == _structure_key(self.layer_structure):
                 return False
-            message = "Panel {!r} had layers in the model that are not those of its panel type {!r}; they were replaced by the type's layers.".format(
-                panel.name, self.panel_type.name
-            )
+            message = "Panel {!r} had layers in the model that are not those of its buildup {!r}; they were replaced by the type's layers.".format(panel.name, self.buildup.name)
             self._layer_warnings.append(FeatureApplicationError(None, None, message))
             for layer in list(panel.layers):
                 _remove_subtree(panel.model, layer)
@@ -241,6 +273,12 @@ class PanelPopulator:
             detail_set = feature.detail_set if feature.detail_set is not None else self.default_detail_sets.get(type(feature))
             if detail_set is None:
                 continue
+            if isinstance(detail_set, str):
+                try:
+                    detail_set = self.library.get(detail_set, "feature_detail")
+                except KeyError as e:
+                    errors.append(FeatureApplicationError(None, None, "{}: {} Skipped.".format(type(feature).__name__, e.args[0])))
+                    continue
             problem = _cannot_build(detail_set, feature)
             if problem:
                 errors.append(FeatureApplicationError(None, None, problem))
@@ -298,6 +336,7 @@ class PanelPopulator:
         self._layer_warnings = []
         # model extracted here to ensure the latest version of panel and layer geometry
         self.debug_info.add_feature_error(self._agent_errors)
+        self.debug_info.add_feature_error(self._detail_set_errors)
         self.debug_info.add_feature_error(self._bind_feature_agents())
         self.model = self._build_populator_model()
         self.debug_info.add_feature_error(self._expand_feature_sets())

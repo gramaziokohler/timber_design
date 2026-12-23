@@ -1,6 +1,6 @@
 """Cross-panel geometry for the panel joint details.
 
-Computed from each panel's envelope and its :class:`~timber_design_populator.PanelType`'s layer
+Computed from each panel's envelope and its :class:`~timber_design_populator.Buildup`'s layer
 slots (:meth:`~archkit.elements.LayerStructure.resolve`), so the panels need no layers.
 Everything is returned in one panel's local frame (its populator space): the detail sees both
 panels, and hands each one its half in its own coordinates.
@@ -31,9 +31,9 @@ STAGGER_ROLES = (LayerRole.EXTERIOR, LayerRole.CORE, LayerRole.INTERIOR)
 # ------------------------------------------------------------------
 
 
-def root_slots(panel, panel_type):
-    """``{role: LayerSlot}`` of the root layers *panel_type* gives *panel*."""
-    slots = panel_type.layer_structure.resolve(panel.thickness)
+def root_slots(panel, buildup):
+    """``{role: LayerSlot}`` of the root layers *buildup* gives *panel*."""
+    slots = buildup.layer_structure.resolve(panel.thickness)
     return {slot.role: slot for slot in slots if len(slot.layer_path) == 1 and slot.role is not None}
 
 
@@ -55,7 +55,7 @@ def slice_planes(panel, slot):
 # ------------------------------------------------------------------
 
 
-def layer_stagger(panel, panel_type, partner, partner_type, edge_index, main):
+def layer_stagger(panel, buildup, partner, partner_type, edge_index, main):
     """The extension of each of *panel*'s role layers at *edge_index*, against *partner*'s layers.
 
     Each pair of same-role layers is butt-jointed on its own, like a plate L-butt: the layer that
@@ -67,7 +67,7 @@ def layer_stagger(panel, panel_type, partner, partner_type, edge_index, main):
     ----------
     panel, partner : :class:`~archkit.elements.Panel`
         In a model, their envelopes shaped by the joint.
-    panel_type, partner_type : :class:`~timber_design_populator.PanelType`
+    buildup, partner_type : :class:`~timber_design_populator.Buildup`
         The types the panels are built as.
     edge_index : int
         *panel*'s edge at the joint.
@@ -81,7 +81,7 @@ def layer_stagger(panel, panel_type, partner, partner_type, edge_index, main):
         and a message per role layer missing on either panel.
     """
     to_local = panel.modeltransformation.inverse()
-    slots = root_slots(panel, panel_type)
+    slots = root_slots(panel, buildup)
     partner_slots = root_slots(partner, partner_type)
     extensions = []
     messages = []
@@ -113,13 +113,13 @@ def _butt_plane(outline, edge_index, partner_planes, butts):
     return near if butts else far
 
 
-def backing_stud_lines(panel, panel_type, partner, inset=0.0):
+def backing_stud_lines(panel, buildup, partner, inset=0.0):
     """Where backing studs go in *panel*'s core: centred on each line where a face of *partner* meets it.
 
     Parameters
     ----------
     panel : :class:`~archkit.elements.Panel`
-    panel_type : :class:`~timber_design_populator.PanelType`
+    buildup : :class:`~timber_design_populator.Buildup`
         The type *panel* is built as: where its core lies.
     partner : :class:`~archkit.elements.Panel`
         Only its envelope is used.
@@ -132,7 +132,7 @@ def backing_stud_lines(panel, panel_type, partner, inset=0.0):
         A point on each stud line (at the core's mid-height) and the stud direction, in *panel*'s
         local frame; ``None`` when the type has no core or *partner* is parallel to *panel*.
     """
-    core = root_slots(panel, panel_type).get(LayerRole.CORE)
+    core = root_slots(panel, buildup).get(LayerRole.CORE)
     if core is None:
         return None
     to_local = panel.modeltransformation.inverse()

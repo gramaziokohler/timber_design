@@ -19,7 +19,7 @@ from archkit.model import ArchModel
 from timber_design_populator import EdgeAgent
 from timber_design_populator import FasciaEdgeAgent
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import StudAgent
 from timber_design_populator.connections_2d import Beam2D
 from timber_design_populator.connections_2d import TiltedBeam2D
@@ -48,7 +48,7 @@ def _populate(edge_agent_type=FasciaEdgeAgent, rise=RISE, merge=False, **kwargs)
     model.add_element(panel)
     panel.merge_layer_structure(model)
     agents = [edge_agent_type(panel.core_layer, **kwargs), StudAgent(panel.core_layer, stud_spacing=600)]
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=agents, standard_beam_width=WIDTH))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=agents, standard_beam_width=WIDTH))
     pop.populate_elements()
     pop.join_elements()
     pop.process_joinery()

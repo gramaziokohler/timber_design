@@ -539,44 +539,97 @@ def get_guid_and_geometry(obj):
     return guid, geometry
 
 
-def resolve_panel_type(ghenv, panel_type):
-    """The PanelType given to ``CT: Create Populator``, or ``None`` (with an error on the component).
+def component_library(ghenv, library=None):
+    """*library*, or else the library of the component's document: its project folder (if saved), the user folder and the built-in entries.
 
     Parameters
     ----------
     ghenv : object
         The component's ``ghenv``.
-    panel_type : :class:`~timber_design_populator.PanelType`
-        From ``CT: Stud Wall Panel Type``, ``CT: Custom Panel Type`` or ``CT: Panel Type From JSON``.
+    library : :class:`~timber_design_populator.Library`, optional
 
     Returns
     -------
-    :class:`~timber_design_populator.PanelType` or None
+    :class:`~timber_design_populator.Library`
+    """
+    from timber_design_populator import Library
+
+    library = getattr(library, "Value", library)
+    if library is not None:
+        return library
+    path = document_path(ghenv)
+    return Library.for_file(path) if path else Library.default()
+
+
+def document_path(ghenv):
+    """The file path of the component's Grasshopper document, or ``None`` if it was never saved."""
+    try:
+        doc = ghenv.Component.OnPingDocument()
+        return doc.FilePath if doc is not None and doc.FilePath else None
+    except AttributeError:
+        return None
+
+
+def describe_library_item(item):
+    """A readable summary of a library item: :func:`describe_buildup` for a buildup, its type and parameters otherwise."""
+    from timber_design_populator import Buildup
+    from timber_design_populator import JointDetailRules
+
+    if isinstance(item, Buildup):
+        return describe_buildup(item)
+    if isinstance(item, JointDetailRules):
+        return "\n".join(["{} rules".format(item.name)] + ["  {}".format(rule) for rule in item.rules])
+    params = ", ".join("{}={!r}".format(k, v) for k, v in sorted(getattr(item, "__data__", {}).items()))
+    return "{}({})".format(type(item).__name__, params)
+
+
+def resolve_buildup(ghenv, buildup, library=None):
+    """The Buildup given to ``CT: Create Populator``, or ``None`` (with an error on the component).
+
+    Parameters
+    ----------
+    ghenv : object
+        The component's ``ghenv``.
+    buildup : :class:`~timber_design_populator.Buildup` or str
+        From ``CT: Stud Wall Panel Type``, ``CT: Custom Panel Type``, ``CT: Library Item``, or the
+        name of a buildup of *library*.
+    library : :class:`~timber_design_populator.Library`, optional
+        Default: :func:`component_library`.
+
+    Returns
+    -------
+    :class:`~timber_design_populator.Buildup` or None
     """
     from compas.data import json_dumps
     from compas.data import json_loads
 
-    from timber_design_populator import PanelType
+    from timber_design_populator import Buildup
 
-    panel_type = getattr(panel_type, "Value", panel_type)
-    if isinstance(panel_type, PanelType):
-        return panel_type
-    if type(panel_type).__name__ == "PanelType" and hasattr(panel_type, "__data__"):
+    buildup = getattr(buildup, "Value", buildup)
+    if isinstance(buildup, Buildup):
+        return buildup
+    if isinstance(buildup, str) and buildup.strip():
+        try:
+            return component_library(ghenv, library).get(buildup.strip(), "buildup")
+        except KeyError as e:
+            error(ghenv.Component, e.args[0])
+            return None
+    if type(buildup).__name__ == "Buildup" and hasattr(buildup, "__data__"):
         # made by a component that still holds an earlier import of the module (e.g. after the
         # modules were reloaded): re-create it with the current classes
-        return json_loads(json_dumps(panel_type))
-    if panel_type is None:
-        error(ghenv.Component, "Give a panel type: from CT: Stud Wall Panel Type, CT: Custom Panel Type or CT: Panel Type From JSON.")
+        return json_loads(json_dumps(buildup))
+    if buildup is None:
+        error(ghenv.Component, "Give a buildup: from CT: Stud Wall Panel Type, CT: Custom Panel Type or CT: Panel Type From JSON.")
     else:
-        error(ghenv.Component, "{!r} is not a PanelType: make one with a panel type component (a library type: CT: Panel Type From JSON).".format(panel_type))
+        error(ghenv.Component, "{!r} is not a Buildup: make one with a buildup component (a library type: CT: Panel Type From JSON).".format(buildup))
     return None
 
 
-def describe_panel_type(panel_type):
-    """A readable summary of *panel_type*: thickness, source, layers, agents and detail sets."""
-    lines = ["{} ({})".format(panel_type.name, "{} thick".format(panel_type.thickness) if panel_type.thickness else "fills the panel")]
-    if panel_type.reference:
-        lines.append("after: " + ", ".join(str(v) for v in panel_type.reference.values()))
+def describe_buildup(buildup):
+    """A readable summary of *buildup*: thickness, source, layers, agents and detail sets."""
+    lines = ["{} {} ({})".format(buildup.name, getattr(buildup, "category", ""), "{} thick".format(buildup.thickness) if buildup.thickness else "fills the panel")]
+    if buildup.reference:
+        lines.append("after: " + ", ".join(str(v) for v in buildup.reference.values()))
 
     def walk(defs, depth):
         for d in defs:
@@ -585,11 +638,11 @@ def describe_panel_type(panel_type):
             lines.append((text + (" [{}]".format(extras) if extras else "")).rstrip())
             walk(d.sublayer_defs, depth + 1)
 
-    walk(panel_type.layer_structure.layer_defs, 1)
-    for agent in panel_type.agents:
+    walk(buildup.layer_structure.layer_defs, 1)
+    for agent in buildup.agents:
         lines.append("  {} on {}".format(type(agent).__name__, agent.layer_path))
-    for feature_type, detail_set in panel_type.default_detail_sets.items():
-        lines.append("  {} -> {}".format(feature_type.__name__, type(detail_set).__name__))
+    for feature_type, detail_set in buildup.default_detail_sets.items():
+        lines.append("  {} -> {}".format(feature_type.__name__, detail_set if isinstance(detail_set, str) else type(detail_set).__name__))
     return "\n".join(lines)
 
 
@@ -701,3 +754,10 @@ def kwargs_by_input_name(ghenv, args, names):
     """
     accepted = set(names)
     return {param.Name: val for param, val in zip(ghenv.Component.Params.Input, args) if val is not None and param.Name in accepted}
+
+
+#: Deprecated: :func:`resolve_buildup`.
+resolve_panel_type = resolve_buildup
+
+#: Deprecated: :func:`describe_buildup`.
+describe_panel_type = describe_buildup

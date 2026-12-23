@@ -14,9 +14,57 @@ from timber_design_rules import JointRuleSolver
 
 from .panel_joint_details import add_panel_joint_details
 
+#: The panel attribute that names a panel's buildup, and the one it had before.
+BUILDUP_ATTRIBUTE = "buildup"
+_OLD_BUILDUP_ATTRIBUTE = "panel_type"
+
+
+def buildup_name(panel):
+    """The name of *panel*'s buildup: ``panel.attributes["buildup"]`` (or the older ``"panel_type"``), or ``None``."""
+    return panel.attributes.get(BUILDUP_ATTRIBUTE) or panel.attributes.get(_OLD_BUILDUP_ATTRIBUTE)
+
+
+def populators_for_model(model, library=None, default=None):
+    """A populator per panel of *model*, for the buildup its ``attributes["buildup"]`` names.
+
+    This is how a model that only names its buildups, e.g. one from Revit, gets populated:
+    the names are resolved in *library*.  Panels that were subdivided get none (their pieces do,
+    if they name a buildup or inherit it through :func:`inherit_populators`).
+
+    Parameters
+    ----------
+    model : :class:`~archkit.model.ArchModel`
+    library : :class:`~timber_design_populator.Library`, optional
+        Default: :func:`~timber_design_populator.default_library`.
+    default : str or :class:`~timber_design_populator.Buildup`, optional
+        For panels that name no buildup.  Default: they get no populator.
+
+    Returns
+    -------
+    tuple[list[:class:`~timber_design_populator.PanelPopulator`], list[str]]
+        The populators, and one message per panel that got none, and why.
+    """
+    from .library import default_library
+    from .populator import PanelPopulator
+
+    library = library or default_library()
+    populators, messages = [], []
+    for panel in model.panels:
+        if panel.attributes.get("subdivided"):
+            continue
+        buildup = buildup_name(panel) or default
+        if buildup is None:
+            messages.append("Panel {!r} names no buildup; it is not populated.".format(panel.name))
+            continue
+        try:
+            populators.append(PanelPopulator(panel, buildup, library=library))
+        except (KeyError, ValueError) as e:
+            messages.append("Panel {!r}: {}".format(panel.name, e.args[0] if e.args else e))
+    return populators, messages
+
 
 def inherit_populators(model, populators):
-    """*populators*, with each one whose panel was subdivided replaced by one per piece, with the same panel type.
+    """*populators*, with each one whose panel was subdivided replaced by one per piece, with the same buildup.
 
     A subdivided panel stays in the model as the group of its pieces, which are its children (see
     :func:`archkit.subdivision.subdivide_model`), so populators can be made for the full-size panels. A piece also
@@ -35,7 +83,7 @@ def inherit_populators(model, populators):
             pieces = [child for child in panel.children if isinstance(child, Panel)]
         else:
             pieces = [p for p in model.panels if p.attributes.get("divided_from") == guid]
-        result.extend(type(pop)(piece, pop.panel_type) for piece in pieces)
+        result.extend(type(pop)(piece, pop.buildup, library=pop._library) for piece in pieces)
     return result
 
 
@@ -87,16 +135,16 @@ def subdivide_and_join(model, subdivision_rules, joint_rules, max_distance=None,
     return model, debug_info, messages
 
 
-def populate_model(model, populators, copy=True):
+def populate_model(model, populators, copy=True, library=None, joint_rules=None):
     """Populate the panels of *model* with their populators, after restoring the model's joints.
 
     1. Copy *model* (unless *copy* is off) and bind each populator to the copy's panel, which
-       gives it its panel type's layers.
+       gives it its buildup's layers.
     2. Re-run the joints, whose extensions and interfaces (on panels) and joinery features (on
        beams) are not serialized: the panel joints first (extensions, edge extensions, interfaces),
        then every other joint, e.g. the beam-to-panel joints, which cut the columns and put their
        footprints on the slabs.
-    3. Resolve every joint's detail into detail sets on the interfaces, now that the panel types
+    3. Resolve every joint's detail into detail sets on the interfaces, now that the buildups
        are known (:func:`~timber_design_populator.add_panel_joint_details`).
     4. Populate, join, process and merge each panel.
 
@@ -108,6 +156,8 @@ def populate_model(model, populators, copy=True):
         One per panel to populate.  A populator of a panel that was subdivided populates each of its pieces.
     copy : bool, optional
         Work on a copy of *model*, so it can be populated again.  Default ``True``.
+    library, joint_rules : optional
+        See :func:`~timber_design_populator.add_panel_joint_details`.
 
     Returns
     -------
@@ -132,8 +182,8 @@ def populate_model(model, populators, copy=True):
     if other_joints:
         debug_info.add_joint_error(model.process_joinery(other_joints))
 
-    panel_types = {str(pop.panel.guid): pop.panel_type for pop in populators}
-    debug_info.add_feature_error(add_panel_joint_details(model, panel_types))
+    buildups = {str(pop.panel.guid): pop.buildup for pop in populators}
+    debug_info.add_feature_error(add_panel_joint_details(model, buildups, library=library, joint_rules=joint_rules))
 
     for pop in populators:
         pop.populate_elements()

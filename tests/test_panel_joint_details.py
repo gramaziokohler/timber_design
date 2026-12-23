@@ -29,7 +29,7 @@ from timber_design_populator import EdgeAgent
 from timber_design_populator import LayerExtensionDetailAgent
 from timber_design_populator import LGenericPanelJointDetail
 from timber_design_populator import PanelPopulator
-from timber_design_populator import PanelType
+from timber_design_populator import Buildup
 from timber_design_populator import PlateAgent
 from timber_design_populator import StudAgent
 from timber_design_populator import add_panel_joint_details
@@ -87,7 +87,7 @@ def _ct_model(structure=True, joint_type=PanelLButtJoint, detail=True, **detail_
 
 def _ct_populate_model(model, populators, errors=None):
     """What CT: Populate Model does: copy the model, bind the populators (they bring their layers), re-run the panel joints on the copy,
-    resolve the joint details from the populators' panel types, populate.  Detail errors go to *errors*."""
+    resolve the joint details from the populators' buildups, populate.  Detail errors go to *errors*."""
     copy = json_loads(json_dumps(model))
     for pop in populators:
         pop.update_panel_from_model(copy)
@@ -98,7 +98,7 @@ def _ct_populate_model(model, populators, errors=None):
         panel.apply_edge_extensions()
     for joint in panel_joints:
         joint.add_features()
-    detail_errors = add_panel_joint_details(copy, {str(pop.panel.guid): pop.panel_type for pop in populators})
+    detail_errors = add_panel_joint_details(copy, {str(pop.panel.guid): pop.buildup for pop in populators})
     if errors is not None:
         errors.extend(detail_errors)
     for pop in populators:
@@ -161,7 +161,7 @@ def test_at_model_level_the_joint_carries_the_detail_and_the_interfaces_have_no_
         assert interface.detail_set is None
 
 
-def test_the_model_needs_no_layers_or_panel_types():
+def test_the_model_needs_no_layers_or_buildups():
     """CT: Model only joins the panels: a joint with a detail is made on bare panels."""
     panel_a, panel_b = _corner_panels(structure=False)
     model = ArchModel()
@@ -172,10 +172,10 @@ def test_the_model_needs_no_layers_or_panel_types():
     assert panel_a.layers == [] and len(panel_a.interfaces) == 1
 
 
-def test_the_panel_type_replaces_other_layers_in_the_model_with_a_warning():
-    """The model's panels carry a core-only structure; the panel type (three role layers) wins, and says so."""
+def test_the_buildup_replaces_other_layers_in_the_model_with_a_warning():
+    """The model's panels carry a core-only structure; the buildup (three role layers) wins, and says so."""
     model, panel_a, panel_b = _ct_model(structure=False)
-    wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
+    wall = Buildup("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
     populators = [PanelPopulator(panel, wall) for panel in (panel_a, panel_b)]
     copy = _ct_populate_model(model, populators)
     for pop in populators:
@@ -190,7 +190,7 @@ def test_the_panel_type_replaces_other_layers_in_the_model_with_a_warning():
 
 def test_layers_that_are_the_types_are_kept_without_a_warning():
     panel, _ = _corner_panels(structure=False)
-    wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
+    wall = Buildup("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
     wall.apply(panel)
     model = _model([panel])
     before = [str(layer.guid) for layer in panel.layers]
@@ -229,11 +229,11 @@ def test_a_detail_on_a_joint_it_does_not_build_is_reported_and_skipped():
     assert all(i.detail_set is None for panel in copy.panels for i in panel.interfaces)
 
 
-def test_a_panel_without_a_panel_type_is_reported_and_the_detail_skipped():
+def test_a_panel_without_a_buildup_is_reported_and_the_detail_skipped():
     model, panel_a, _ = _ct_model()
     errors = []
     copy = _ct_populate_model(model, [_stud_panel(panel_a)], errors)  # no populator for panel_b
-    assert len(errors) == 1 and "no panel type" in errors[0].message
+    assert len(errors) == 1 and "no buildup" in errors[0].message
     assert copy[str(panel_a.guid)].interfaces[0].detail_set is None
 
 
@@ -285,7 +285,7 @@ def test_missing_layers_are_reported_by_each_panel():
 
 def test_a_populator_built_from_explicit_agents_builds_the_detail_too():
     def explicit(panel):
-        return PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=[EdgeAgent(panel.core_layer)], standard_beam_width=60.0))
+        return PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=[EdgeAgent(panel.core_layer)], standard_beam_width=60.0))
 
     copy, populators, panel_a, panel_b = _populate_both(make_populator=explicit)
     old_main, old_cross = _old_layer_butt()
@@ -319,7 +319,7 @@ def test_repeated_solves_give_the_same_layers():
             _assert_same_outlines(getattr(second[str(panel.guid)], role), getattr(first[str(panel.guid)], role))
 
 
-def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them():
+def test_panels_enter_the_model_without_layers_and_their_buildup_brings_them():
     """The GH workflow: CT: Model gets bare panels; the populators carry the type's layers."""
     panel_a, panel_b = _corner_panels(structure=False)
     model = ArchModel()
@@ -327,11 +327,11 @@ def test_panels_enter_the_model_without_layers_and_their_panel_type_brings_them(
         model.add_element(panel)  # no layers in the model
     PanelLButtJoint.create(model, panel_a, panel_b, topology=JointTopology.TOPO_EDGE_EDGE, a_segment_index=EDGE_A, b_segment_index=EDGE_B, detail=LGenericPanelJointDetail())
     model.process_joinery()
-    wall = PanelType("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
+    wall = Buildup("wall", _structure(), agents=[EdgeAgent("core")], standard_beam_width=60.0)
     populators = [wall.populator(panel) for panel in (panel_a, panel_b)]
     copy = _ct_populate_model(model, populators)
     for pop in populators:
-        assert pop.debug_info.feature_errors == []  # the detail found all three role layers in the panel type
+        assert pop.debug_info.feature_errors == []  # the detail found all three role layers in the buildup
     old_main, old_cross = _old_layer_butt()
     for panel, old in ((panel_a, old_main), (panel_b, old_cross)):
         for role in ROLES:
@@ -365,7 +365,7 @@ def test_equal_priorities_keep_the_given_order():
     _model([panel])
     stud, plate_a, plate_b = StudAgent(panel.core_layer), PlateAgent(panel.exterior_layer), PlateAgent(panel.interior_layer)
     edge = EdgeAgent(panel.core_layer)
-    pop = PanelPopulator(panel, PanelType("test", panel.layer_structure, agents=[stud, plate_a, edge, plate_b], standard_beam_width=60.0))
+    pop = PanelPopulator(panel, Buildup("test", panel.layer_structure, agents=[stud, plate_a, edge, plate_b], standard_beam_width=60.0))
     assert [type(a) for a in pop.agents] == [EdgeAgent, StudAgent, PlateAgent, PlateAgent]
     assert [a.layer_path for a in pop.agents[2:]] == [plate_a.layer_path, plate_b.layer_path]
 
@@ -409,7 +409,7 @@ def _core_edge_reach(first, second):
     edge_index = panel_a.interfaces[0].edge_index
     core_path = panel_a.layer_structure.get_path_for_role("core")
     panel_a.interfaces[0].detail_set = _TwoExtensions(first, second)
-    pop = PanelPopulator(panel_a, PanelType("test", panel_a.layer_structure, agents=[EdgeAgent(panel_a.core_layer)], standard_beam_width=60.0))
+    pop = PanelPopulator(panel_a, Buildup("test", panel_a.layer_structure, agents=[EdgeAgent(panel_a.core_layer)], standard_beam_width=60.0))
     before, outward = _edge(panel_a.core_layer, edge_index)
     before = before.transformed(panel_a.modeltransformation.inverse())
     outward = outward.transformed(panel_a.modeltransformation.inverse())

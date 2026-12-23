@@ -17,7 +17,7 @@
             },
             {
                 "name": "detail",
-                "description": "Optional panel joint detail (CT: Panel Joint Detail): how the joint is built inside the panels, resolved at CT: Populate Model from the panels' panel types. Without one, the layers fill the joint envelope.",
+                "description": "Optional panel joint detail (CT: Panel Joint Detail): how the joint is built inside the panels, resolved at CT: Populate Model from the panels' buildups. Without one, the layers fill the joint envelope.",
                 "typeHintID": "none",
                 "scriptParamAccess": 0
             }

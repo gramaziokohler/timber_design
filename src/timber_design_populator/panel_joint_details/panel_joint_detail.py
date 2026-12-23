@@ -10,7 +10,7 @@ class PanelJointDetail(Data):
 
     A :class:`~archkit.connections.PanelJoint` only shapes the panel envelopes and
     creates an interface on each panel; it carries a detail in its ``detail`` and never reads it.
-    Once the panels' :class:`~timber_design_populator.PanelType`\\ s are known (the populate
+    Once the panels' :class:`~timber_design_populator.Buildup`\\ s are known (the populate
     stage, see :func:`add_panel_joint_details`), the detail does the cross-panel calculation with
     both panels and both types in view, and returns each panel's half as a
     :class:`~timber_design_populator.detail_sets.PanelJointDetailSet` in that panel's local frame.
@@ -53,14 +53,14 @@ class PanelJointDetail(Data):
             return "{} builds {}, not {}.".format(type(self).__name__, names, type(joint).__name__)
         return None
 
-    def detail_sets(self, joint, panel_type_a, panel_type_b):
+    def detail_sets(self, joint, buildup_a, buildup_b):
         """Each panel's half of the detail.
 
         Parameters
         ----------
         joint : :class:`~archkit.connections.PanelJoint`
             With its envelope applied and its interfaces created.
-        panel_type_a, panel_type_b : :class:`~timber_design_populator.PanelType`
+        buildup_a, buildup_b : :class:`~timber_design_populator.Buildup`
             The types ``joint.panel_a`` and ``joint.panel_b`` are built as.
 
         Returns
@@ -71,7 +71,7 @@ class PanelJointDetail(Data):
         raise NotImplementedError
 
 
-def add_panel_joint_details(model, panel_types):
+def add_panel_joint_details(model, buildups, library=None, joint_rules=None):
     """Put each panel's half of its joints' details on its interfaces, as detail sets.
 
     Run it at the populate stage: after the joints have shaped the envelopes and created their
@@ -86,9 +86,16 @@ def add_panel_joint_details(model, panel_types):
     Parameters
     ----------
     model : :class:`~archkit.model.ArchModel`
-    panel_types : dict[str, :class:`~timber_design_populator.PanelType`]
+    buildups : dict[str, :class:`~timber_design_populator.Buildup`]
         The type of each panel, by panel guid (``str(panel.guid)``), e.g.
-        ``{str(pop.panel.guid): pop.panel_type for pop in populators}``.
+        ``{str(pop.panel.guid): pop.buildup for pop in populators}``.
+    library : :class:`~timber_design_populator.Library`, optional
+        Resolves a joint's ``detail`` given by name (a ``joint_detail`` entry), and *joint_rules*
+        given by name.  Default: :func:`~timber_design_populator.default_library`.  The joint keeps
+        the name, so the model still refers to the library entry.
+    joint_rules : :class:`~timber_design_populator.JointDetailRules` or str, optional
+        Picks the detail of a panel joint that has none, by the buildups of its panels and its
+        topology (e.g. ``"generic"``).  Default: none, such joints get no detail.
 
     Returns
     -------
@@ -98,18 +105,25 @@ def add_panel_joint_details(model, panel_types):
     from timber_design_populator.beam_panel_joints import BeamPanelJoint
 
     errors = []
+    resolver = _DetailResolver(library, joint_rules, errors)
     detailed_footprints = {}  # panel guid -> centres of the beam footprints already detailed, panel-local
     for joint in model.joints:
         if isinstance(joint, BeamPanelJoint):
-            _add_beam_panel_detail(joint, panel_types, detailed_footprints, errors)
+            _add_beam_panel_detail(joint, resolver.detail(joint, joint.detail), buildups, detailed_footprints, errors)
             continue
-        if not isinstance(joint, PanelJoint) or joint.detail is None:
+        if not isinstance(joint, PanelJoint):
             continue
-        problem = _cannot_detail(joint, panel_types)
+        detail = joint.detail
+        if detail is None:
+            detail = resolver.rule_detail(joint, buildups.get(str(joint.panel_a.guid)), buildups.get(str(joint.panel_b.guid)))
+        detail = resolver.detail(joint, detail)
+        if detail is None:
+            continue
+        problem = _cannot_detail(joint, detail, buildups)
         if problem:
             errors.append(FeatureApplicationError(None, None, "{}: {} Detail skipped.".format(joint, problem)))
             continue
-        set_a, set_b = joint.detail.detail_sets(joint, panel_types[str(joint.panel_a.guid)], panel_types[str(joint.panel_b.guid)])
+        set_a, set_b = detail.detail_sets(joint, buildups[str(joint.panel_a.guid)], buildups[str(joint.panel_b.guid)])
         joint.interface_a.detail_set = set_a
         joint.interface_b.detail_set = set_b
     return errors
@@ -118,10 +132,46 @@ def add_panel_joint_details(model, panel_types):
 SHARED_FOOTPRINT_TOLERANCE = 1.0  # beam footprints closer than this (model units) on one panel share a detail
 
 
-def _add_beam_panel_detail(joint, panel_types, detailed_footprints, errors):
-    if joint.detail is None:
+class _DetailResolver(object):
+    """Resolves joint detail names and picks details by joint detail rules, for :func:`add_panel_joint_details`."""
+
+    def __init__(self, library, joint_rules, errors):
+        self._library = library
+        self.errors = errors
+        self.rules = None
+        if joint_rules is not None:
+            try:
+                self.rules = self.library.resolve(joint_rules, "joint_rules")
+            except KeyError as e:
+                errors.append(FeatureApplicationError(None, None, "{} Joints without a detail get none.".format(e.args[0])))
+
+    @property
+    def library(self):
+        if self._library is None:
+            from timber_design_populator.library import default_library
+
+            self._library = default_library()
+        return self._library
+
+    def rule_detail(self, joint, buildup_a, buildup_b):
+        if self.rules is None:
+            return None
+        return self.rules.detail_for(joint, buildup_a, buildup_b)
+
+    def detail(self, joint, detail):
+        if not isinstance(detail, str):
+            return detail
+        try:
+            return self.library.get(detail, "joint_detail")
+        except KeyError as e:
+            self.errors.append(FeatureApplicationError(None, None, "{}: {} Detail skipped.".format(joint, e.args[0])))
+            return None
+
+
+def _add_beam_panel_detail(joint, detail, buildups, detailed_footprints, errors):
+    if detail is None:
         return
-    problem = _cannot_detail_beam_joint(joint, panel_types)
+    problem = _cannot_detail_beam_joint(joint, detail, buildups)
     if problem:
         errors.append(FeatureApplicationError(None, None, "{}: {} Detail skipped.".format(joint, problem)))
         return
@@ -130,32 +180,32 @@ def _add_beam_panel_detail(joint, panel_types, detailed_footprints, errors):
     done = detailed_footprints.setdefault(panel_guid, [])
     if any(abs(center[0] - other[0]) <= SHARED_FOOTPRINT_TOLERANCE and abs(center[1] - other[1]) <= SHARED_FOOTPRINT_TOLERANCE for other in done):
         return
-    joint.interface.detail_set = joint.detail.panel_detail_set(joint, panel_types[panel_guid])
+    joint.interface.detail_set = detail.panel_detail_set(joint, buildups[panel_guid])
     done.append(center)
 
 
-def _cannot_detail_beam_joint(joint, panel_types):
-    if not hasattr(joint.detail, "panel_detail_set"):
-        return "{!r} is not a beam-to-panel joint detail.".format(joint.detail)
-    problem = joint.detail.check_joint(joint)
+def _cannot_detail_beam_joint(joint, detail, buildups):
+    if not hasattr(detail, "panel_detail_set"):
+        return "{!r} is not a beam-to-panel joint detail.".format(detail)
+    problem = detail.check_joint(joint)
     if problem:
         return problem
     if joint.interface is None:
         return "the joint has no interface; run its add_features() first."
-    if str(joint.panel.guid) not in panel_types:
-        return "no panel type for {} (the panel needs a populator).".format(joint.panel.name)
+    if str(joint.panel.guid) not in buildups:
+        return "no buildup for {} (the panel needs a populator).".format(joint.panel.name)
     return None
 
 
-def _cannot_detail(joint, panel_types):
-    if not isinstance(joint.detail, PanelJointDetail):
-        return "{!r} is not a panel joint detail.".format(joint.detail)
-    problem = joint.detail.check_joint(joint)
+def _cannot_detail(joint, detail, buildups):
+    if not isinstance(detail, PanelJointDetail):
+        return "{!r} is not a panel joint detail.".format(detail)
+    problem = detail.check_joint(joint)
     if problem:
         return problem
     if joint.interface_a is None or joint.interface_b is None:
         return "the joint has no interfaces; run its add_features() first."
-    missing = [panel.name for panel in joint.panels if str(panel.guid) not in panel_types]
+    missing = [panel.name for panel in joint.panels if str(panel.guid) not in buildups]
     if missing:
-        return "no panel type for {} (each panel needs a populator).".format(", ".join(map(str, missing)))
+        return "no buildup for {} (each panel needs a populator).".format(", ".join(map(str, missing)))
     return None

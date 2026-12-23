@@ -3,7 +3,7 @@
     "nickname": "PanelTypeFromJSON",
     "category": "Timber Arch",
     "subcategory": "05 Populator",
-    "description": "Read a PanelType from a JSON file: a library type shipped with timber_design (e.g. the dataholz.eu buildups awrhho05b, awrhhi01a, awmhhi01a), or a file written by CT: Custom Panel Type, CT: Stud Wall Panel Type or save_panel_type().",
+    "description": "Read a Buildup from a JSON file: a library type shipped with timber_design (e.g. the dataholz.eu buildups awrhho05b, awrhhi01a, awmhhi01a), or a file written by CT: Custom Panel Type, CT: Stud Wall Panel Type or save_buildup().",
     "exposure": 2,
     "ghpython": {
         "isAdvancedMode": true,
@@ -19,7 +19,7 @@
         "outputParameters": [
             {
                 "name": "panel_type",
-                "description": "PanelType. Connect to CT: Create Populator."
+                "description": "Buildup. Connect to CT: Create Populator."
             },
             {
                 "name": "info",

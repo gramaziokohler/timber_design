@@ -12,7 +12,7 @@ from timber_design_populator import user_library_path
 
 
 class LibraryComponent(Grasshopper.Kernel.GH_ScriptInstance):
-    def RunScript(self, folder: str, reload: bool):
+    def RunScript(self, folder: str, reload: bool, write_catalog: bool):
         paths = []
         if folder:
             paths.append(folder.strip())
@@ -27,5 +27,20 @@ class LibraryComponent(Grasshopper.Kernel.GH_ScriptInstance):
             warning(ghenv.Component, message)
         for kind, name, winner, hidden in library.shadowed:
             remark(ghenv.Component, "{} {!r} from {} hides the one from {}.".format(kind, name, winner, hidden))
+        if write_catalog:
+            if path or folder:
+                remark(ghenv.Component, "Wrote the buildup catalog for Revit to {}.".format(_write(library)))
+            else:
+                warning(ghenv.Component, "Save the file first: the catalog goes to its project library.")
         entries = ["{} {} ({})".format(kind, name, source) for kind, name, source in library.entries()]
         return library, entries, library.paths
+
+
+def _write(library):
+    import os
+
+    from timber_design_populator.library import CATALOG_FILE
+
+    filepath = os.path.join(library.paths[0], CATALOG_FILE)
+    library.write_catalog(filepath)
+    return filepath

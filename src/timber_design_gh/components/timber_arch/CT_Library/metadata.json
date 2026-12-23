@@ -20,6 +20,12 @@
                 "description": "Read the folders again, e.g. after adding files by hand.",
                 "typeHintID": "bool",
                 "scriptParamAccess": 0
+            },
+            {
+                "name": "write_catalog",
+                "description": "Write the buildups as buildup_catalog.pb to the first library folder (the project library), for the Revit add-in's Load Buildups.",
+                "typeHintID": "bool",
+                "scriptParamAccess": 0
             }
         ],
         "outputParameters": [

@@ -28,6 +28,9 @@ KIND_FOLDERS = {
 #: The name of the project library folder next to a .gh or .rvt file, see :meth:`Library.for_file`.
 PROJECT_FOLDER = "timber_design_library"
 
+#: The file name of the buildup catalog a host such as Revit reads, in a library folder, see :meth:`Library.write_catalog`.
+CATALOG_FILE = "buildup_catalog.pb"
+
 #: Overrides the user library folder when set.
 USER_LIBRARY_ENV = "TIMBER_DESIGN_LIBRARY"
 
@@ -380,6 +383,28 @@ class Library(object):
         self.reload()
         return filepath
 
+    def write_catalog(self, filepath=None, names=None):
+        """Write the buildups as a catalog for a host such as Revit: names, categories and layers, without agents.
+
+        The Revit add-in makes a wall, floor or roof type of each buildup in the catalog of the project library.
+
+        Parameters
+        ----------
+        filepath : str, optional
+            Default: :data:`CATALOG_FILE` in the first of :attr:`paths`.
+        names : list[str], optional
+            Default: every buildup.  A buildup of a built-in factory is written with its defaults.
+
+        Returns
+        -------
+        :class:`archkit.exchange.exchange_pb2.BuildupCatalog`
+        """
+        if filepath is None:
+            if not self.paths:
+                raise ValueError("This library has no folder to write the catalog to; give a file path.")
+            filepath = os.path.join(self.paths[0], CATALOG_FILE)
+        return _write_catalog(self, filepath, names if names is not None else self.names(BUILDUP))
+
     def write_builtin(self, path):
         """Write every built-in entry, with its factory's defaults, to the folder *path* (e.g. to start a project library from them).
 
@@ -401,6 +426,28 @@ class Library(object):
             json_dump(entry, filepath, pretty=True)
             written.append(filepath)
         return written
+
+
+def _write_catalog(library, filepath, names):
+    from archkit.exchange import PRECISION
+    from archkit.exchange import buildup_to_pb
+    from archkit.exchange import exchange_pb2
+    from archkit.exchange import write_exchange
+
+    catalog = exchange_pb2.BuildupCatalog()
+    catalog.header.schema_version = 1
+    catalog.header.unit = "mm"
+    catalog.header.precision = PRECISION
+    catalog.header.source = "timber_design"
+    catalog.header.library = os.path.dirname(os.path.abspath(filepath))
+    for name in sorted(names):
+        buildup = library.get(name, BUILDUP)
+        buildup_to_pb(name, buildup.layer_structure, catalog.buildups.add(), category=buildup.category, reference=buildup.reference, description=library.describe(name, BUILDUP))
+    folder = os.path.dirname(os.path.abspath(filepath))
+    if not os.path.isdir(folder):
+        os.makedirs(folder)
+    write_exchange(catalog, filepath)
+    return catalog
 
 
 def _check_name(name):

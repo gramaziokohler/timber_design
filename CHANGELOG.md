@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Models may name what the library holds: a buildup in `panel.attributes["buildup"]`, detail sets in a buildup's `default_detail_sets` and a feature's `detail_set`, and a panel joint's `detail`. `PanelPopulator` takes a buildup name and a `library`; `populate_model()` and `add_panel_joint_details()` take a `library` and `joint_rules`. Names that do not resolve are reported as feature errors.
 * `JointDetailRules` and `JointDetailRule`: pick the detail of a panel joint without one by the buildups (name or category) of its panels and its topology or class. Built-in rules `generic`.
 * `populators_for_model()`: a populator per panel for the buildup it names.
-* `Buildup.category`: `wall`, `floor`, `roof` or `generic`, for hosts such as Revit.
+* `Buildup.category`: `wall`, `slab`, `roof` or `generic`, for hosts such as Revit.
 * Grasshopper components `CT: Library`, `CT: Library Item`, `CT: Save To Library` and `CT: Populate From Library`. `CT: Create Populator` and `CT: Panel Type From JSON` take library buildup names.
 * `CompositeRule`: bundles multiple pairwise joint rules into a single `CompositeJoint` for clusters of 3+ elements (TOPO_Y, TOPO_K, etc.).
 * `CT_Composite_Joint_Rule` Grasshopper component with TOPO_Y / TOPO_K context menu.

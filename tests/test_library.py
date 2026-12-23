@@ -239,6 +239,25 @@ def test_project_and_user_folders(tmp_path, monkeypatch):
     assert Library.for_file(str(gh)).paths == [str(tmp_path / "job" / PROJECT_FOLDER), str(tmp_path / "user")]
 
 
+def test_the_catalog_for_revit_has_every_buildup_with_its_layers(folder):
+    from archkit.exchange import layer_structure_from_pb
+    from archkit.exchange import read_buildup_catalog
+
+    library = Library([folder])
+    library.save(_buildup(category="wall"), description="A test wall")
+    catalog = library.write_catalog()
+    path = os.path.join(folder, "buildup_catalog.pb")
+    assert read_buildup_catalog(path) == catalog
+    by_name = {b.name: b for b in catalog.buildups}
+    assert set(by_name) == set(library.names("buildup"))
+    mine = by_name["my_wall"]
+    assert (mine.category, mine.description, mine.HasField("thickness")) == ("wall", "A test wall", False)
+    assert [d.name for d in layer_structure_from_pb(mine.layers).layer_defs] == ["exterior", "core", "interior"]
+    assert by_name["awrhho05b"].thickness == 247.0 and by_name["awrhho05b"].reference["source"] == "dataholz.eu"
+    library.write_catalog()
+    assert open(path, "rb").read() == catalog.SerializeToString(deterministic=True)  # the same bytes every time
+
+
 # =============================================================================
 # names in buildups, populators and features
 # =============================================================================
@@ -300,9 +319,9 @@ def test_a_feature_detail_name_that_does_not_resolve_is_reported():
 
 
 def test_the_category_round_trips_and_is_kept_by_derive():
-    buildup = _buildup(category="floor")
-    assert json_loads(json_dumps(buildup)).category == "floor"
-    assert buildup.derive(name="x").category == "floor"
+    buildup = _buildup(category="slab")
+    assert json_loads(json_dumps(buildup)).category == "slab"
+    assert buildup.derive(name="x").category == "slab"
     assert _buildup().category == "generic"
 
 
@@ -411,13 +430,13 @@ class _LJoint(PanelLButtJoint):
 
 
 def test_the_most_specific_rule_wins():
-    wall, other, floor = _buildup("wall_a", category="wall"), _buildup("wall_b", category="wall"), _buildup("slab", category="floor")
+    wall, other, floor = _buildup("wall_a", category="wall"), _buildup("wall_b", category="wall"), _buildup("slab", category="slab")
     rules = JointDetailRules(
         [
             JointDetailRule(detail="any"),
             JointDetailRule("wall", "wall", detail="wall_wall"),
             JointDetailRule("wall_a", "wall", detail="a_wall"),
-            JointDetailRule("wall", "floor", detail="wall_floor", topology="EDGE_FACE"),
+            JointDetailRule("wall", "slab", detail="wall_floor", topology="EDGE_FACE"),
             JointDetailRule(detail="l_any", joint_type="PanelLButtJoint"),
         ]
     )

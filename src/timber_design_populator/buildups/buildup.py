@@ -54,8 +54,8 @@ class Buildup(Data):
         verify its fire, sound or thermal performance.
     category : str, optional
         What the buildup is for, one of archkit's :class:`~archkit.elements.PanelType` values:
-        ``"wall"``, ``"floor"``, ``"roof"`` or ``"generic"`` (the default).  A host such as Revit
-        makes a wall, floor or roof type of it.
+        ``"wall"``, ``"slab"``, ``"roof"`` or ``"generic"`` (the default).  A host such as Revit
+        makes a wall, floor or roof type of it (a slab is a floor).
 
     Raises
     ------

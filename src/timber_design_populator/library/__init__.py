@@ -6,6 +6,7 @@ Every class is exported here: compas serializes a library entry as
 
 from .library import BUILDUP
 from .library import BUILTIN
+from .library import CATALOG_FILE
 from .library import FEATURE_DETAIL
 from .library import JOINT_DETAIL
 from .library import JOINT_RULES
@@ -26,6 +27,7 @@ from .joint_detail_rules import topology_name
 __all__ = [
     "BUILDUP",
     "BUILTIN",
+    "CATALOG_FILE",
     "FEATURE_DETAIL",
     "JOINT_DETAIL",
     "JOINT_RULES",
